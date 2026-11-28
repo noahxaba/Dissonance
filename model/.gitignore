@@ -1,0 +1,4 @@
+outputs/
+fake_data/
+__pycache__/
+*.csv
