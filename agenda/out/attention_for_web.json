@@ -1,0 +1,178 @@
+[
+ {
+  "country": "DK",
+  "theme": "immigration",
+  "period": "2015-2018",
+  "parl_att": 9.6,
+  "pub_att": 30.5,
+  "halves": "2016H2-2018H2",
+  "n_speeches": 38168,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "FR",
+  "theme": "immigration",
+  "period": "2015-2018",
+  "parl_att": 4.0,
+  "pub_att": 29.3,
+  "halves": "2017H2-2018H2",
+  "n_speeches": 39503,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "UK",
+  "theme": "immigration",
+  "period": "2015-2018",
+  "parl_att": 3.9,
+  "pub_att": 22.9,
+  "halves": "2016H2-2018H2",
+  "n_speeches": 42797,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "DK",
+  "theme": "immigration",
+  "period": "2019-2022",
+  "parl_att": 12.5,
+  "pub_att": 21.0,
+  "halves": "2019H1-2022H1",
+  "n_speeches": 55636,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "ES",
+  "theme": "immigration",
+  "period": "2019-2022",
+  "parl_att": 2.8,
+  "pub_att": 13.5,
+  "halves": "2021H1-2022H2",
+  "n_speeches": 7999,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "FR",
+  "theme": "immigration",
+  "period": "2019-2022",
+  "parl_att": 0.9,
+  "pub_att": 25.0,
+  "halves": "2019H1-2022H1",
+  "n_speeches": 59650,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "IT",
+  "theme": "immigration",
+  "period": "2019-2022",
+  "parl_att": 1.0,
+  "pub_att": 13.0,
+  "halves": "2021H1-2022H1",
+  "n_speeches": 2753,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "UK",
+  "theme": "immigration",
+  "period": "2019-2022",
+  "parl_att": 3.9,
+  "pub_att": 15.2,
+  "halves": "2019H1-2022H2",
+  "n_speeches": 52112,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "DK",
+  "theme": "energy",
+  "period": "2015-2018",
+  "parl_att": 4.1,
+  "pub_att": 3.6,
+  "halves": "2016H2-2018H2",
+  "n_speeches": 38168,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "FR",
+  "theme": "energy",
+  "period": "2015-2018",
+  "parl_att": 1.7,
+  "pub_att": 2.0,
+  "halves": "2017H2-2018H2",
+  "n_speeches": 39503,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "UK",
+  "theme": "energy",
+  "period": "2015-2018",
+  "parl_att": 1.5,
+  "pub_att": 2.2,
+  "halves": "2016H2-2018H2",
+  "n_speeches": 42797,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "DK",
+  "theme": "energy",
+  "period": "2019-2022",
+  "parl_att": 2.3,
+  "pub_att": 9.0,
+  "halves": "2019H1-2022H1",
+  "n_speeches": 55636,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "ES",
+  "theme": "energy",
+  "period": "2019-2022",
+  "parl_att": 7.3,
+  "pub_att": 20.5,
+  "halves": "2021H1-2022H2",
+  "n_speeches": 7999,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "FR",
+  "theme": "energy",
+  "period": "2019-2022",
+  "parl_att": 2.2,
+  "pub_att": 4.2,
+  "halves": "2019H1-2022H1",
+  "n_speeches": 59650,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "IT",
+  "theme": "energy",
+  "period": "2019-2022",
+  "parl_att": 2.6,
+  "pub_att": 9.5,
+  "halves": "2021H1-2022H1",
+  "n_speeches": 2753,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ },
+ {
+  "country": "UK",
+  "theme": "energy",
+  "period": "2019-2022",
+  "parl_att": 2.0,
+  "pub_att": 9.3,
+  "halves": "2019H1-2022H2",
+  "n_speeches": 52112,
+  "source": "ParlaCAP speeches; YouGov EuroTrack top-two issues",
+  "simulated": false
+ }
+]

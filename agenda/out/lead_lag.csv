@@ -1,0 +1,6 @@
+lag_halfyears,meaning,rho,p_value,n_pairs
+-2,parliament leads,0.011,0.8184,429
+-1,parliament leads,0.216,0.0,494
+0,same half-year,0.208,0.0,559
+1,public leads,0.13,0.0038,494
+2,public leads,-0.016,0.7396,429
