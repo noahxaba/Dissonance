@@ -4,11 +4,11 @@
    Keep the quotes "..." and the commas at the end of lines.
    ===================================================================== */
 window.CONTENT = {
-  siteTitle: "Parliament vs Public",
-  tagline: "Mapping the representation gap in Europe",
+  siteTitle: "Dissonance",
+  tagline: "Parliament vs Public: mapping the representation gap in Europe",
 
   hero: {
-    kicker: "Hi!ckathon 2026 · Team 57",
+    kicker: "Dissonance · Parliament vs Public",
     title: "Does your parliament talk about what you care about?",
     subtitle:
       "We compare what national parliaments say with what the public thinks, theme by theme, and show the gap on a map.",
@@ -175,5 +175,5 @@ window.CONTENT = {
   },
 
   footer:
-    "Team 57 · Hi!PARIS Hi!ckathon 2026. Parliament data: ParlaMint (CC BY 4.0). Map: Natural Earth.",
+    "Dissonance · Team 57 · Hi!PARIS Hi!ckathon 2026. Parliament data: ParlaMint (CC BY 4.0). Map: Natural Earth.",
 };

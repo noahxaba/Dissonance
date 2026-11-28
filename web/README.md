@@ -1,4 +1,4 @@
-# Site « Parliament vs Public »
+# Site « Dissonance » (Parliament vs Public)
 
 Site statique (HTML, CSS, JavaScript), sans serveur ni installation. Il s'ouvre en double-cliquant sur `index.html`, et Vercel le met en ligne tel quel.
 
@@ -35,7 +35,7 @@ Double-clique sur `web/index.html`. Pour voir la version téléphone dans Chrome
 4. **Root Directory** : clique **Edit** et choisis `web`.
 5. **Framework Preset** : `Other`. Ne remplis rien d'autre (pas de commande de build).
 6. Clique **Deploy**. Une minute plus tard, tu as une adresse du type `hickathon-team57.vercel.app`.
-7. Pour une adresse plus jolie : **Settings**, **Domains**, puis modifie le nom en `parliament-vs-public.vercel.app` si libre.
+7. Pour une adresse plus jolie : **Settings**, **Domains**, puis modifie le nom en `dissonance.vercel.app` (ou `dissonance-eu.vercel.app`) si libre.
 
 Ensuite, **chaque modification fusionnée sur `main` est remise en ligne automatiquement**. Chaque pull request reçoit aussi une adresse de prévisualisation, pratique pour tester avant de fusionner.
 
