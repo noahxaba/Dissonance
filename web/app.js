@@ -15,6 +15,7 @@
     if (html) e.innerHTML = html;
     return e;
   };
+  const prop = (theme, c) => C.themes[theme].proposition.replace(/\{country\}/g, c ? C.countries[c] : C.mapCountryWord);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* ---------- State (kept in the URL so a link opens the same view) ---------- */
@@ -152,7 +153,7 @@
     }
     $("#legend").innerHTML = legendHTML(state.measure);
     $("#measure-help").textContent = C.measures[state.measure].help + " Hatching marks simulated or low data.";
-    $("#map-proposition").innerHTML = `Proposition: <b>“${esc(C.themes[state.theme].proposition)}”</b>`;
+    $("#map-proposition").innerHTML = `Proposition: <b>“${esc(prop(state.theme))}”</b>`;
     document.querySelectorAll(".badge-sim").forEach((b) => (b.hidden = !anySimulated()));
     document.querySelectorAll("#theme-seg button").forEach((b) => b.classList.toggle("on", b.dataset.t === state.theme));
   }
@@ -211,7 +212,7 @@
     $("#country-picker").querySelectorAll("button").forEach((b) => (b.onclick = () => openCountry(b.dataset.c, false)));
     if (!r) { $("#country-verdict").innerHTML = ""; $("#country-cards").innerHTML = `<div class="empty">No data for this selection.</div>`; return; }
     const e = evaluate(r), K = C.country;
-    $("#country-verdict").innerHTML = verdictBox(e, { title: `${state.period} · “${C.themes[state.theme].proposition}”` });
+    $("#country-verdict").innerHTML = verdictBox(e, { title: `${state.period} · “${prop(state.theme, c)}”` });
     const maxAtt = Math.max(r.parl_att, r.pub_att, 10) * 1.1;
     $("#country-cards").innerHTML = `
       <div class="card"><h3>${esc(K.attentionTitle)}</h3>

@@ -32,13 +32,16 @@ window.CONTENT = {
   themes: {
     immigration: {
       label: "Immigration",
-      proposition: "Immigration levels should be reduced",
+      proposition: "Immigration levels in {country} should be reduced",
     },
     energy: {
       label: "Energy",
-      proposition: "Energy bills should be capped by the state",
+      proposition: "{country} should generate more of its electricity from nuclear power",
     },
   },
+
+  // {country} is replaced by the country name (or by mapCountryWord on the map).
+  mapCountryWord: "[country]",
 
   countries: {
     UK: "United Kingdom",
@@ -163,7 +166,7 @@ window.CONTENT = {
   method: {
     title: "Method",
     paragraphs: [
-      "For each country and theme we fix one proposition, for example \"Immigration levels should be reduced\". Every speech is labelled support, oppose, neutral or irrelevant.",
+      "For each country and theme we fix one proposition, for example \"Immigration levels in the UK should be reduced\". Every speech is labelled support, oppose, neutral or irrelevant.",
       "Attention compares the share of parliament speeches on a theme with the share of people who name it a top issue in surveys.",
       "Temperature uses valence (positive or negative language) and arousal (calm or heated language), predicted by our model.",
       "A gap is called only when the difference is larger than the margin of error. Otherwise we say it is too close to call.",

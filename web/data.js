@@ -6,6 +6,9 @@
    Column meaning (all percentages are 0 to 100):
    parl_att   share of parliament speeches on the theme
    pub_att    share of the public naming the theme a top issue
+   Propositions (texts in content.js):
+     immigration: "Immigration levels in [country] should be reduced"
+     energy:      "[country] should generate more of its electricity from nuclear power" (ESS question)
    gov_sup / gov_opp   government-side speeches supporting / opposing the proposition
    opp_sup / opp_opp   opposition-side speeches supporting / opposing
    gov_share  share of theme speeches given by the government side (0 to 1)
