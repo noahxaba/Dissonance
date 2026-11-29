@@ -172,6 +172,8 @@ ${lines.map(l => `<div><h3>${esc(l.name)}</h3><p>Best fit</p><ul class="c">${l.b
     if (h) console.warn(co.id, 'overflows the page', h);
     await q.pdf({ path: path.join(OUT, co.id + '.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
     if (process.env.PNG) await q.screenshot({ path: path.join(process.env.PNG, co.id + '.png'), fullPage: true });
+    /* image preview for the in-site viewer (report.html), so phones never get stuck on a bare PDF */
+    await q.screenshot({ path: path.join(OUT, co.id + '.jpg'), type: 'jpeg', quality: 82, fullPage: true });
     console.log('wrote', co.id + '.pdf'); await q.close();
   }
   await b.close();
