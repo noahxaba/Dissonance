@@ -1,5 +1,6 @@
 # hickathon-team57
 
+
 Team 57 at the Hi!PARIS Hi!ckathon 2026 (ENSTA Paris, 27 to 30 November 2026).
 Theme: **AI and democracy**. We predict two emotion scores (valence and arousal)
 for parliamentary speeches, then use them to say something about democratic debate.
