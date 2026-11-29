@@ -51,7 +51,7 @@
       <div class="three">
         <div><b>Attention</b><span>Share of speeches on an issue, against the share of people who call it a priority.</span></div>
         <div><b>Position</b><span>For, against or neutral on a fixed proposal, such as “reduce immigration”.</span></div>
-        <div><b>Emotional gap</b><span>Do people and MPs speak about it with the same tone and the same intensity?</span></div>
+        <div><b>Polarisation</b><span>How many people speak about it with a strongly negative or strongly positive tone, against MPs.</span></div>
       </div>
       <a class="cta big" href="index.html">Open the map</a>
     </section>
@@ -94,8 +94,8 @@
       <ol class="steps">
         <li><b>One vote per country.</b> France, 8 July 2025 (detention of convicted foreigners). Italy, 15 May 2025 (the Albania centres). United Kingdom, 12 May 2025 (a binding cap on visas).</li>
         <li><b>Two sets of texts.</b> The speeches made on that vote, and 1,480 YouTube comments posted in the week before and after it, kept only when they express emotion.</li>
-        <li><b>Emotional gap.</b> Every text scored for tone (valence) and intensity (arousal) by a published multilingual model. We compare the public and parliament on each, then average the two.</li>
-        <li><b>Alignment.</b> The distance between public support in YouGov surveys and the share of MPs who voted in favour.</li>
+        <li><b>Polarisation.</b> Every text scored for tone (valence) and intensity (arousal) by a published multilingual model. Polarisation is the share of texts with a strongly charged tone, for the public and for parliament.</li>
+        <li><b>Alignment.</b> The distance between public support in YouGov surveys and the share of MPs who voted in favour, in percentage points.</li>
       </ol>
       <p class="aside">Limits we state openly: Germany is missing on the parliament side, the UK has only six speeches on its vote, comments are not a sample of a whole country, and France and Italy compare broader survey questions with specific votes.</p>
     </section>
@@ -105,7 +105,7 @@
     <section class="m-block">
       <p class="num">04</p>
       <h2>The maths, step by step.</h2>
-      <p>Vitor built the immigration pipeline. Here is every step, in order. <b>Every score on the map runs from 0 to 1</b>, real or simulated.</p>
+      <p>Vitor built the immigration pipeline. Here is every step, in order. On the map, the real figures are shown as <b>simple percentages</b>; the simulated ones run from 0 to 1.</p>
       <ol class="steps math">
         <li><b>Keep only emotional comments.</b> A zero-shot classifier (mDeBERTa, natural language inference) reads each YouTube comment. We keep it only if the model is at least 70% sure it expresses an emotion.
           <div class="eq">keep the comment &nbsp;if&nbsp; P(emotion) ≥ 0.70</div></li>
@@ -117,18 +117,18 @@
         <li><b>Measure the distance.</b> For each draw we compute the Wasserstein-1 distance between the public profile and the parliament profile: how far, on average, you would have to move the texts on the 0 to 1 scale to turn one profile into the other.
           <div class="eq">W = 0.1 × Σ<sub>k=1…9</sub> | F<sub>public</sub>(k) − F<sub>parliament</sub>(k) |</div>
           F(k) is the share of texts below bin boundary k. We report the median of the 6,000 values and the 95% credible interval. The direction (who is more positive, who is more heated) is kept separately as the signed difference of means.</li>
-        <li><b>One emotional gap.</b> We combine the two distances into the single number shown on the map.
-          <div class="eq">Emotional gap = ( W<sub>tone</sub> + W<sub>intensity</sub> ) / 2</div></li>
+        <li><b>Polarisation, the number on the map.</b> A text is strongly charged when its tone score is below 0.3 (very negative) or above 0.7 (very positive). We count the share of such texts, for the public and for parliament.
+          <div class="eq">Polarisation = share of texts with tone &lt; 0.3 + share with tone &gt; 0.7</div></li>
         <li><b>Alignment.</b> Public support from YouGov surveys against the share of MPs who voted in favour.
-          <div class="eq">Alignment gap = | public in favour − MPs in favour | &nbsp;(both as fractions of 1)</div></li>
+          <div class="eq">Alignment gap = | % of the public in favour − % of MPs in favour | &nbsp;(in points)</div></li>
       </ol>
-      <h3 class="sub">Why everything lands between 0 and 1.</h3>
+      <h3 class="sub">What the real numbers say.</h3>
       <div class="cards">
-        <div><b>Emotional gap</b><span>Both scores already live on a 0 to 1 scale, so the furthest two profiles can be is 1. The average of two numbers between 0 and 1 stays between 0 and 1. No rescaling needed.</span></div>
-        <div><b>Alignment gap</b><span>Percentages are divided by 100. 41% of the public against 23% of MPs gives |0.41 − 0.23| = 0.18.</span></div>
-        <div><b>Simulated scores</b><span>The demo indicators are built on a 0 to 100 scale and divided by 100, so they read the same way.</span></div>
+        <div><b>France: 45% vs 14%</b><span>45% of YouTube comments on the July 2025 vote are strongly charged, against 14% of the speeches. The public is about three times more polarised.</span></div>
+        <div><b>Italy: 41% vs 12%</b><span>Same pattern on the May 2025 vote on the Albania centres.</span></div>
+        <div><b>United Kingdom: 18 points</b><span>41% of people backed a fixed cap on arrivals; 23% of MPs voted for a binding cap on visas. Polarisation is close (41% vs 38%), but only six speeches are available.</span></div>
       </div>
-      <p class="aside">How to read it: 0 means the two voices match exactly, 1 means they are as far apart as possible. Real gaps are small (France 0.07, Italy 0.06, United Kingdom 0.11 for the emotional gap), so the map reaches its darkest colour at 0.25.</p>
+      <p class="aside">The 0.3 and 0.7 thresholds are the outer three bins of the ten-bin profiles. The Wasserstein distances of step 5 stay in the detail view, with their 95% intervals, for anyone who wants the full comparison.</p>
     </section>
 
     <!-- 5. Simulated method -->
