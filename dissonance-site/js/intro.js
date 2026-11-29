@@ -27,7 +27,7 @@
   function centreShift() { const full = mark.getBoundingClientRect().width, dW = mark.querySelector('svg').getBoundingClientRect().width; return (full - dW) / 2; }
   mark.style.setProperty('--shift', centreShift() + 'px');
 
-  /* A short dissonant chord (a minor second, whose two notes beat against each other), quiet and only after the visitor's click */
+  /* A short dissonant chord (a minor second, whose two notes beat against each other), quiet and played if the browser allows sound */
   function chord() {
     try {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -58,22 +58,28 @@
   async function begin() {
     if (started) return; started = true;
     intro.classList.add('on');
-    if (reduced) { write(1); intro.classList.add('word'); mark.style.setProperty('--shift', '0px'); return; }
+    if (reduced) { write(1); intro.classList.add('word'); mark.style.setProperty('--shift', '0px'); setTimeout(leave, 1200); return; }
     await wait(250);
     await tween(1500, easeInOut, write);                                     /* 1. the pen writes the D in one stroke; its end stops short of its start */
     chord();
     await tremble(1300);                                                     /* 2. the two ends tremble, out of tune, then settle */
     intro.classList.add('word'); mark.style.setProperty('--shift', '0px');  /* 3. the rest of the name arrives */
+    await wait(1900);                                                        /* 4. a beat to read the line, then the site opens by itself */
+    leave();
   }
+  let left = false;
   function leave() {
+    if (left) return; left = true;
     try { sessionStorage.setItem('dissonance-intro', 'seen'); } catch (e) {}
     intro.classList.add('leaving');
     setTimeout(() => intro.classList.add('gone'), reduced ? 0 : 1150);
   }
-  intro.addEventListener('click', e => { if (e.target.closest('#intro-enter, #intro-skip')) return; begin(); });
-  intro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!started) begin(); else if (intro.classList.contains('word')) leave(); } if (e.key === 'Escape') leave(); });
-  $('intro-enter').addEventListener('click', leave);
-  $('intro-skip').addEventListener('click', leave);
+  /* plays by itself on load and opens the site when done; a click or a key skips straight to the site */
+  intro.addEventListener('click', leave);
+  intro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { e.preventDefault(); leave(); } });
+  /* safety net: never leave a visitor stuck on the opening screen */
+  setTimeout(leave, 9000);
   addEventListener('resize', () => { if (!intro.classList.contains('word')) mark.style.setProperty('--shift', centreShift() + 'px'); });
   intro.focus();
+  begin();
 })();
