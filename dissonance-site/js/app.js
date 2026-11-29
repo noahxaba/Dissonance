@@ -28,7 +28,10 @@ const legend01 = (lo, hi) => `<span>0 · ${lo}</span><span class="bar grad" styl
 const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const IG = ['--ig1','--ig2','--ig3','--ig4'].map(cssv), OV = ['--ov1','--ov2','--ov3','--ov4'].map(cssv), TUNE = cssv('--tune');
 /* representation gap colour: in tune below 20, then red when parliament ignores the issue, blue when it over-debates it */
-const gapColor = (s, under) => color(s);
+/* colour scales follow the observed range, so the middle colour sits in the middle of the data */
+const GAP_MAX = 45, POL_LO = 20, POL_HI = 70;
+const gapColor = (s, under) => ramp(s / GAP_MAX);
+const polColor = s => ramp((s - POL_LO) / (POL_HI - POL_LO));
 const HOVER = matchMedia('(hover: hover)').matches;
 const fmt = n => n.toLocaleString('en-GB');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -62,21 +65,26 @@ for (const t of TOPICS) {
   GAP[t.id] = {}; POL[t.id] = {};
   for (const c of CODES) {
     const bias = (rnd(c) - 0.5) * 30;
-    const g = trajectory(t.id + c, Math.round(clamp(t.base + bias * 0.9 + (rnd(t.id + c) - 0.5) * 62, 4, 96)), 16);
-    const peopleNow = 8 + rnd(c + t.id + 'p') * 36;
+    /* simulated scores are calibrated on the range of our real measurements: real gaps between the public and
+       parliament run from about 0.1 to 0.25 (immigration), so simulated gaps stay between about 0.05 and 0.45 */
+    const g = trajectory(t.id + c, Math.round(clamp(t.base + bias * 0.9 + (rnd(t.id + c) - 0.5) * 62, 4, 96)), 16).map(v => Math.round(4 + v * 0.42));
+    const peopleNow = 22 + rnd(c + t.id + 'p') * 26;
     const people = g.map((s, k) => Math.round(clamp(peopleNow + (rnd(t.id + c + 'pp' + k) - 0.5) * 14 - (NOW - k) * 1.1, 3, 50)));
     const under = rnd(t.id + c + 'd') > 0.3;
-    const parl = g.map((s, k) => Math.max(1, Math.round(under ? people[k] * (1 - s / 118) : people[k] * (1 + s / 85))));
+    if (under) g.forEach((v, k) => { people[k] = Math.max(people[k], v + 4); });
+    /* the gap score is the distance between the two shares: |people − parliament|, in points out of 100 */
+    const parl = g.map((s, k) => under ? Math.max(1, people[k] - s) : Math.min(95, people[k] + s));
     GAP[t.id][c] = { traj: g, people, parl, under };
-    const p = trajectory(t.id + c + 'pol', Math.round(clamp(t.pol + (rnd(c + 'pb') - 0.5) * 26 + (rnd(t.id + c + 'pl') - 0.5) * 46, 4, 96)), 14);
+    /* real polarisation (share of strongly charged comments) is 0.41 to 0.45, so simulated values sit around 0.25 to 0.70 */
+    const p = trajectory(t.id + c + 'pol', Math.round(clamp(t.pol + (rnd(c + 'pb') - 0.5) * 26 + (rnd(t.id + c + 'pl') - 0.5) * 46, 4, 96)), 14).map(v => Math.round(22 + v * 0.5));
     const lean = (rnd(t.id + c + 'lean') - 0.5);
     const split = p.map((s, k) => { const und = Math.round(clamp(30 - s * 0.24 + (rnd(t.id + c + 'u' + k) - 0.5) * 8, 4, 38)); const rest = 100 - und; const fr = Math.round(rest * clamp(0.5 + lean * (1 - s / 100) * 0.95, 0.08, 0.92)); return [fr, rest - fr, und]; });
     POL[t.id][c] = { traj: p, split };
   }
 }
 const MODES = {
-  gap: { name: 'Representation gap', short: 'Gap', icon: 'gap', lede: 'Pick an issue and slide through thirty years. Each score runs from 0 (parliament in tune with its citizens) to 1 (full dissonance). The higher and darker a country, the bigger the gap.', label: s => s < 20 ? 'In tune' : s < 40 ? 'Slightly out of tune' : s < 60 ? 'Out of tune' : s < 80 ? 'Badly out of tune' : 'Deeply out of tune', data: GAP, unit: 'gap score, from 0 to 1' },
-  pol: { name: 'Polarisation', short: 'Polarisation', icon: 'split', lede: 'Pick an issue and slide through thirty years. The higher a country rises, the more its citizens are split into opposite camps.', label: s => s < 20 ? 'Consensus' : s < 40 ? 'Mostly agreed' : s < 60 ? 'Split' : s < 80 ? 'Polarised' : 'Deeply polarised', data: POL, unit: 'polarisation score, from 0 to 1' }
+  gap: { name: 'Representation gap', short: 'Gap', icon: 'gap', lede: 'Pick an issue and slide through thirty years. Each score runs from 0 (parliament in tune with its citizens) to 1 (full dissonance). The higher and darker a country, the bigger the gap.', label: s => s < 10 ? 'In tune' : s < 18 ? 'Slightly out of tune' : s < 27 ? 'Out of tune' : s < 36 ? 'Badly out of tune' : 'Deeply out of tune', data: GAP, unit: 'gap score, from 0 to 1' },
+  pol: { name: 'Polarisation', short: 'Polarisation', icon: 'split', lede: 'Pick an issue and slide through thirty years. The higher a country rises, the more its citizens are split into opposite camps.', label: s => s < 32 ? 'Consensus' : s < 41 ? 'Mostly agreed' : s < 50 ? 'Split' : s < 59 ? 'Polarised' : 'Deeply polarised', data: POL, unit: 'polarisation score, from 0 to 1' }
 };
 function basis(seed, k) {
   const sp = Math.round((250 + rnd(seed + 'n' + k) * 2600) * (0.45 + 0.55 * k / NOW)), resp = Math.round(520 + rnd(seed + 'r' + k) * 1100);
@@ -245,14 +253,14 @@ const M = () => MODES[S.mode];
 const val = (t, c, k) => M().data[t][c].traj[k];
 const avg = (t, k) => Math.round(CODES.reduce((a, c) => a + val(t, c, k), 0) / CODES.length);
 const underMajority = t => CODES.filter(c => GAP[t][c].under).length >= CODES.length / 2;
-const colOf = (t, c, k) => S.mode === 'gap' ? gapColor(val(t, c, k), GAP[t][c].under) : color(val(t, c, k));
-const colAvg = (t, k) => S.mode === 'gap' ? gapColor(avg(t, k), underMajority(t)) : color(avg(t, k));
+const colOf = (t, c, k) => S.mode === 'gap' ? gapColor(val(t, c, k), GAP[t][c].under) : polColor(val(t, c, k));
+const colAvg = (t, k) => S.mode === 'gap' ? gapColor(avg(t, k), underMajority(t)) : polColor(avg(t, k));
 const direction = (t, c) => GAP[t][c].under ? 'Parliament ignores it' : 'Parliament over-debates it';
 const mean = f => Math.round(CODES.reduce((a, x) => a + f(x), 0) / CODES.length);
 function euBasis(t, k) { let sp = 0, resp = 0; for (const c of CODES) { const b = basis(t + c + S.mode, k); sp += b.sp; resp += b.resp; } return { sp, resp, m: 2 }; }
 function legendHTML() {
-  if (S.mode === 'gap') return legend01('in tune', 'out of tune');
-  return legend01('consensus', 'polarised');
+  if (S.mode === 'gap') return `<span>0 · in tune</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>0.45 and more · out of tune</span>`;
+  return `<span>0.20 · consensus</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>0.70 · polarised</span>`;
 }
 const tabs = lampBar(document.getElementById('tabs'), [{ id: 'citizens', label: 'Citizens', icon: 'people' }, { id: 'companies', label: 'Companies', icon: 'building' }, { id: 'more', label: 'Method', icon: 'info' }], { onSelect: id => { if (id === 'more') location.href = 'method.html'; else location.hash = id; } });
 let modeBar = null, modeKind = '';
@@ -298,7 +306,7 @@ function renderCitizens() {
   yearEl.value = k; yearEl.style.setProperty('--p', (k / NOW * 100) + '%'); document.getElementById('yearbig').textContent = Y;
   [...ticksEl.children].forEach((b, i) => b.classList.toggle('on', i === k));
   ensureCitMap();
-  citMap.paint(c => val(S.topic, c, k), S.country, c => colOf(S.topic, c, k)); citChip();
+  citMap.paint(c => val(S.topic, c, k), S.country, c => colOf(S.topic, c, k), { scale: S.mode === 'gap' ? 2 : 1.5 }); citChip();
 
   const det = document.getElementById('cit-detail');
   if (!S.country) {
@@ -330,7 +338,7 @@ function renderCitizens() {
       <h2>${t.name} <span>in ${NAMES[c]}, ${Y}.</span></h2>
       <div class="figure"><b data-count="${s}">${f2(s)}</b><span>${m.unit}</span></div>
       ${basisLine(basis(S.topic + c + S.mode, k), 'speeches')}
-      <span class="tag" style="background:${colOf(S.topic, c, k)}">${m.label(s)}${S.mode === 'gap' && s >= 20 ? ' · ' + direction(S.topic, c).toLowerCase() : ''}</span>${body}`, c + S.mode);
+      <span class="tag" style="background:${colOf(S.topic, c, k)}">${m.label(s)}${S.mode === 'gap' && s >= 10 ? ' · ' + direction(S.topic, c).toLowerCase() : ''}</span>${body}`, c + S.mode);
     document.getElementById('cit-back').addEventListener('click', () => { S.country = null; renderCitizens(); });
   }
   det.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { S.country = b.dataset.c; renderCitizens(); }));
@@ -338,8 +346,8 @@ function renderCitizens() {
   const tr = document.getElementById('cit-trend'), traj = S.country ? M().data[S.topic][S.country].traj : YEARS.map((y, i) => avg(S.topic, i));
   const first = traj[0], dlt = traj[NOW] - first;
   swap(tr, `<h2>Thirty years <span>of ${m.name.toLowerCase()} in ${S.country ? NAMES[S.country] : 'Europe'}.</span></h2>
-    ${S.country ? chart(traj, k, v => S.mode === 'gap' ? gapColor(v, GAP[S.topic][S.country].under) : color(v))
-      : chart(traj, k, v => S.mode === 'gap' ? gapColor(v, underMajority(S.topic)) : color(v), [0.25, 0.75].map(q => YEARS.map((y, i) => { const vs = CODES.map(c => val(S.topic, c, i)).sort((a, b) => a - b); return vs[Math.floor(q * (vs.length - 1))]; })))}
+    ${S.country ? chart(traj, k, v => S.mode === 'gap' ? gapColor(v, GAP[S.topic][S.country].under) : polColor(v))
+      : chart(traj, k, v => S.mode === 'gap' ? gapColor(v, underMajority(S.topic)) : polColor(v), [0.25, 0.75].map(q => YEARS.map((y, i) => { const vs = CODES.map(c => val(S.topic, c, i)).sort((a, b) => a - b); return vs[Math.floor(q * (vs.length - 1))]; })))}
     <div class="pair"><div class="kv"><span>In ${YEARS[0]}</span><b>${f2(first)}</b></div><div class="kv"><span>Change since ${YEARS[0]}</span><b>${sf2(dlt)}</b></div></div>
     <p class="note">${S.country ? '' : 'The shaded band holds the middle half of the 30 countries. '}${HOVER ? 'Click' : 'Tap'} a year on the line to move the whole map to it.</p>`, 'tr' + (S.country || 'eu') + S.mode + S.topic);
   tr.querySelectorAll('.pt').forEach(g => { const go = () => { stopPlay(); S.yi = Number(g.dataset.k); renderCitizens(); }; g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
@@ -377,7 +385,7 @@ function realVal(c) {
 }
 function realColor(c) {
   const v = realVal(c); if (v === null) return NODATA;
-  return S.rmode === 'align' ? ramp(v / 25) : ramp(v / 60); /* full colour at 25 points apart, or 60% charged */
+  return S.rmode === 'align' ? gapColor(v) : polColor(v); /* same colour scales as the simulated issues */
 }
 function realTag(c) {
   const d = REAL[c]; if (!d) return 'No real data yet';
@@ -387,7 +395,7 @@ function realTag(c) {
 }
 const realLabel = v => f2(v);
 const REAL_LEDE = {
-  align: 'Real data on immigration. Do people support tougher measures as much as their MPs voted for them? 0 means they agree exactly, 1 means they are completely apart.',
+  align: 'Real data on immigration. Do people back tougher measures as much as their MPs voted for them? 0 means perfect alignment. 1 would mean total opposite: everyone in favour and no MP, or the reverse.',
   emotion: 'Real data on immigration. How polarised is the debate? Share of YouTube comments with a strongly negative or strongly positive tone, from 0 (none) to 1 (all of them).'
 };
 function realChip() {
@@ -422,10 +430,10 @@ const histLegend = '<div class="hist-legend"><span><i class="k-yt"></i>YouTube c
 function renderReal() {
   const rm = S.rmode; modeBar.set(rm);
   document.getElementById('mode-lede').textContent = REAL_LEDE[rm];
-  document.getElementById('cit-legend').innerHTML = `<span>${rm === 'align' ? '0 · aligned' : '0 · calm'}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>${rm === 'align' ? '0.25 and more apart' : '0.60 and more charged'}</span><span class="nodata"><i></i>No real data</span>`;
+  document.getElementById('cit-legend').innerHTML = `<span>${rm === 'align' ? '0 · aligned' : '0.20 · calm'}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>${rm === 'align' ? '0.45 and more · far apart' : '0.70 · charged'}</span><span class="nodata"><i></i>No real data</span>`;
   ensureCitMap();
   if (S.country && !REAL[S.country]) S.country = null;
-  citMap.paint(realVal, S.country, c => realColor(c), { scale: rm === 'align' ? 3 : 1.5, label: realLabel }); realChip();
+  citMap.paint(realVal, S.country, c => realColor(c), { scale: rm === 'align' ? 2 : 1.5, label: realLabel }); realChip();
   const det = document.getElementById('cit-detail'), tr = document.getElementById('cit-trend');
   const have = Object.keys(REAL);
   if (!S.country) {
@@ -441,7 +449,8 @@ function renderReal() {
       const ps = parlSupport(p);
       const srcs = (p.surveys || [{ label: p.surveyLabel, support: p.surveySupport, url: p.surveyUrl }]).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} (${s.support}%)</a>`).join(' · ');
       const votes = (p.measures || [{ label: p.proposal, for: p.votesFor, against: p.votesAgainst, url: p.voteUrl }]).map(m => `<a href="${m.url}" target="_blank" rel="noopener">${m.label} (${m.for} for, ${m.against} against)</a>`).join(' · ');
-      body = `<div class="figure"><b>${f2(v)}</b><span>gap between the public and its MPs, from 0 (agree) to 1</span></div>
+      body = `<div class="figure"><b>${f2(v)}</b><span>alignment gap · 0 = perfectly aligned, 1 = total opposite</span></div>
+        <p class="explain"><b>How to read ${f2(v)}:</b> ${Math.round(p.surveySupport)}% of the public is in favour, against ${Math.round(parlSupport(p))}% of MPs. They are ${Math.round(v)} points apart out of 100, so the gap is ${f2(v)}. The closer to 0, the better the public and its MPs are aligned.</p>
         <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
         <div class="cmp">
           <div><div class="cmp-label"><span>Share of the public in favour</span><b>${f2(p.surveySupport)}</b></div><div class="track"><i class="fill" style="width:${p.surveySupport}%;background:var(--ink)"></i></div></div>

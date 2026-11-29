@@ -333,3 +333,5 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 .report-cta i { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; flex: none; }
 .report-cta i svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 700px) { .report-cta { padding: 14px 16px; gap: 12px; border-radius: 22px; } .report-cta img { width: 42px; height: 42px; } .report-cta .rc-text b { font-size: 17px; } .report-cta .rc-text > span { font-size: 12px; } .report-cta i { width: 36px; height: 36px; } }
+.explain { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); background: #fff; border-radius: 16px; padding: 12px 14px; }
+.explain b { color: var(--ink); }

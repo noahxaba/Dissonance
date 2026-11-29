@@ -44,7 +44,7 @@ function report(D, co) {
   const hardest = [...lines].sort((a, b) => b.avg - a.avg)[0];
   const topics = [...new Map(lines.map(l => [l.topic.id, l.topic])).values()];
   const citizen = topics.map(t => {
-    const under = CODES.filter(c => GAP[t.id][c].under && GAP[t.id][c].traj[NOW] >= 50);
+    const under = CODES.filter(c => GAP[t.id][c].under && GAP[t.id][c].traj[NOW] >= 25);
     return { t, under, avg: Math.round(CODES.reduce((s, c) => s + GAP[t.id][c].traj[NOW], 0) / CODES.length) };
   });
 
