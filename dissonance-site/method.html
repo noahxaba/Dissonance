@@ -120,7 +120,8 @@
         <li><b>Polarisation, the number on the map.</b> A text is strongly charged when its tone score is below 0.3 (very negative) or above 0.7 (very positive). We count the share of such texts, for the public and for parliament.
           <div class="eq">Polarisation = share of texts with tone &lt; 0.3 + share with tone &gt; 0.7</div></li>
         <li><b>Alignment.</b> Public support from YouGov surveys against the share of MPs who voted in favour.
-          <div class="eq">Alignment gap = | share of the public in favour − share of MPs in favour | &nbsp;(shares from 0 to 1)</div></li>
+          <div class="eq">Alignment gap = | share of the public in favour − share of MPs in favour | &nbsp;(shares from 0 to 1)</div>
+          0 means the public and its MPs are perfectly aligned. 1 would mean total opposite: the whole public in favour and no MP, or the reverse. In the United Kingdom, 0.41 of the public backs a cap and 0.23 of MPs voted for one: 18 points apart out of 100, so 0.18.</li>
       </ol>
       <h3 class="sub">What the real numbers say.</h3>
       <div class="cards">
@@ -142,6 +143,7 @@
         <div><b>Political friction for companies</b><span>Tone of parliament on an activity combined with public support for it. A description of the climate, never advice.</span></div>
       </div>
       <p class="aside">Every simulated figure is labelled as such and shown with a sample size and a margin of error, so the product already behaves as it would with real data. Replacing them means running the immigration pipeline on more issues, countries and votes.</p>
+      <p class="aside">The simulated figures are calibrated on what we really measured: real gaps between the public and parliament run from about 0.10 to 0.25, so simulated gaps stay between about 0.05 and 0.45; real polarisation is 0.41 to 0.45, so simulated polarisation sits between about 0.25 and 0.70. Colours follow that range, so the middle colour sits in the middle of the data.</p>
     </section>
 
     <section class="m-block rules">
