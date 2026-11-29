@@ -1,0 +1,34 @@
+/*
+ * Dissonance — Hi!ckathon #7 (2026), "AI & Democracy".
+ * The present code is developed during a contest called « HI!CKATHON » organized at the request of
+ * HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center.
+ * License: GNU LGPL v3 (https://www.gnu.org/licenses/lgpl-3.0.html)
+ *
+ * All figures shown by this site are SIMULATED to show how the tool works. No member of parliament is ever named.
+ */
+/* Opening screen: the D writes itself, its two half-bars miss each other, then it trembles. */
+.intro { position: fixed; inset: 0; z-index: 100; background: #FFFFFF; display: grid; place-items: center; cursor: pointer; transition: transform 1.1s cubic-bezier(.76,0,.24,1); padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(16px, env(safe-area-inset-left, 0px)); }
+.intro.leaving { transform: translateY(-100%); }
+.intro.gone { display: none; }
+.intro-stage { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.intro-mark { --h: clamp(56px, min(24vh, 16vw), 240px); display: flex; align-items: baseline; color: #1D1D1F; transform: translateX(var(--shift, 0px)); transition: transform 1s cubic-bezier(.16,1,.3,1); }
+.intro-mark svg { height: var(--h); width: auto; display: block; overflow: visible; }
+/* the pen: each stroke is drawn by moving its dash offset from 1 (hidden) to 0 (written) */
+.intro-mark .pen { fill: none; stroke: currentColor; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+.intro-mark .knob { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.intro-word { font-family: 'Inter Tight', 'Inter', 'Helvetica Neue', Arial, sans-serif; font-weight: 700; font-size: calc(var(--h) * .825); letter-spacing: -0.02em; line-height: 1; margin-left: calc(var(--h) * .05); display: inline-flex; }
+.intro-word span { display: inline-block; opacity: 0; transform: translateY(.18em); filter: blur(6px); transition: opacity .6s ease, transform .8s cubic-bezier(.16,1,.3,1), filter .6s ease; transition-delay: calc(var(--i) * 55ms); }
+.intro.word .intro-word span { opacity: 1; transform: none; filter: none; }
+.intro-line { font-family: 'Inter Tight', 'Inter', Arial, sans-serif; font-weight: 600; font-size: clamp(18px, 2.2vw, 26px); letter-spacing: -0.02em; color: #1D1D1F; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity .8s ease, transform .9s cubic-bezier(.16,1,.3,1); margin: 0; }
+.intro-line span { color: #86868B; }
+.intro.word .intro-line { opacity: 1; transform: none; transition-delay: .55s; }
+.intro-enter { opacity: 0; transform: translateY(8px); transition: opacity .6s ease .95s, transform .8s cubic-bezier(.16,1,.3,1) .95s; background: #1D1D1F; color: #fff; border: 0; border-radius: 999px; padding: 13px 24px; font: 500 15px 'Inter', Arial, sans-serif; cursor: pointer; pointer-events: none; }
+.intro.word .intro-enter { opacity: 1; transform: none; pointer-events: auto; }
+.intro-enter:hover { background: #000; }
+.intro-hint { position: absolute; bottom: calc(40px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; font: 500 13px 'Inter', Arial, sans-serif; color: #6E6E73; letter-spacing: .01em; transition: opacity .5s ease; margin: 0; }
+.intro-hint i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #1D1D1F; margin-right: 9px; vertical-align: 1px; }
+@keyframes breathe { 0%,100% { transform: scale(.7); opacity: .45; } 50% { transform: scale(1); opacity: 1; } }
+.intro.on .intro-hint { opacity: 0; }
+.intro-skip { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); background: none; border: 0; font: 500 13px 'Inter', Arial, sans-serif; color: #6E6E73; cursor: pointer; padding: 10px; }
+.intro-skip:hover { color: #1D1D1F; }
+@media (prefers-reduced-motion: reduce) { .intro, .intro * { transition: none !important; animation: none !important; } }

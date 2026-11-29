@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" role="img" aria-label="Dissonance">
+  <!-- Big D drawn from Inter Tight; the rest of the word is Inter Tight Bold text (font must be available) -->
+  <g transform="translate(14 8) scale(0.2507)"><path d="M0 0 H320 C510 0 652 120 652 363 C652 606 510 726 320 726 H0 V621 H310 C450 621 532 520 532 363 C532 206 450 105 310 105 H0 Z" fill="currentColor"/><path d="M60 0 V120 C60 195 290 175 290 245 V470" fill="none" stroke="currentColor" stroke-width="120"/><path d="M60 726 V400" fill="none" stroke="currentColor" stroke-width="120"/><circle cx="290" cy="470" r="80" fill="currentColor"/><circle cx="60" cy="400" r="80" fill="currentColor"/></g>
+  <text x="190" y="190" font-family="'Inter Tight', Inter, Arial, sans-serif" font-weight="700" font-size="150" letter-spacing="-2" fill="currentColor">issonance</text>
+</svg>
