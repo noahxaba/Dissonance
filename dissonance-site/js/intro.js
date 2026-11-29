@@ -23,9 +23,18 @@
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const write = p => pen.style.strokeDashoffset = String(1 - p);
 
-  /* Centre the D alone, then let it slide left as the rest of the word arrives */
-  function centreShift() { const full = mark.getBoundingClientRect().width, dW = mark.querySelector('svg').getBoundingClientRect().width; return (full - dW) / 2; }
+  /* First "D × Hi! PARIS" is centred; then the partner fades and the D slides left as the rest of the word arrives */
+  const collab = $('intro-collab');
+  function centreShift() {
+    const full = mark.getBoundingClientRect().width, dW = mark.querySelector('svg').getBoundingClientRect().width;
+    collab.style.left = dW + 'px';
+    return (full - dW - collab.getBoundingClientRect().width) / 2;
+  }
   mark.style.setProperty('--shift', centreShift() + 'px');
+  /* the partner logo and the fonts may arrive after this script: centre again once they do */
+  const recentre = () => { if (!intro.classList.contains('word')) mark.style.setProperty('--shift', centreShift() + 'px'); };
+  collab.querySelector('img').addEventListener('load', recentre);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(recentre);
 
   /* A short dissonant chord (a minor second, whose two notes beat against each other), quiet and played if the browser allows sound */
   function chord() {
@@ -60,9 +69,12 @@
     intro.classList.add('on');
     if (reduced) { write(1); intro.classList.add('word'); mark.style.setProperty('--shift', '0px'); setTimeout(leave, 1200); return; }
     await wait(250);
+    mark.style.setProperty('--shift', centreShift() + 'px'); intro.classList.add('collab');                                           /* "× Hi! PARIS" appears beside the D as it is written */
     await tween(1500, easeInOut, write);                                     /* 1. the pen writes the D in one stroke; its end stops short of its start */
     chord();
     await tremble(1300);                                                     /* 2. the two ends tremble, out of tune, then settle */
+    await wait(500);
+    intro.classList.remove('collab'); await wait(380);                       /* the partner steps back */
     intro.classList.add('word'); mark.style.setProperty('--shift', '0px');  /* 3. the rest of the name arrives */
     await wait(1900);                                                        /* 4. a beat to read the line, then the site opens by itself */
     leave();

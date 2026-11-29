@@ -95,7 +95,7 @@
         <li><b>One vote per country.</b> France, 8 July 2025 (detention of convicted foreigners). Italy, 15 May 2025 (the Albania centres). United Kingdom, 12 May 2025 (a binding cap on visas).</li>
         <li><b>Two sets of texts.</b> The speeches made on that vote, and 1,480 YouTube comments posted in the week before and after it, kept only when they express emotion.</li>
         <li><b>Polarisation.</b> Every text scored for tone (valence) and intensity (arousal) by a published multilingual model. Polarisation is the share of texts with a strongly charged tone, for the public and for parliament.</li>
-        <li><b>Alignment.</b> The distance between public support in YouGov surveys and the share of MPs who voted in favour, in percentage points.</li>
+        <li><b>Alignment.</b> The distance between public support in YouGov surveys and the share of MPs who voted in favour, from 0 to 1.</li>
       </ol>
       <p class="aside">Limits we state openly: Germany is missing on the parliament side, the UK has only six speeches on its vote, comments are not a sample of a whole country, and France and Italy compare broader survey questions with specific votes.</p>
     </section>
@@ -105,7 +105,7 @@
     <section class="m-block">
       <p class="num">04</p>
       <h2>The maths, step by step.</h2>
-      <p>Vitor built the immigration pipeline. Here is every step, in order. On the map, the real figures are shown as <b>simple percentages</b>; the simulated ones run from 0 to 1.</p>
+      <p>Vitor built the immigration pipeline. Here is every step, in order. <b>Every score on the map runs from 0 to 1</b>, real or simulated.</p>
       <ol class="steps math">
         <li><b>Keep only emotional comments.</b> A zero-shot classifier (mDeBERTa, natural language inference) reads each YouTube comment. We keep it only if the model is at least 70% sure it expresses an emotion.
           <div class="eq">keep the comment &nbsp;if&nbsp; P(emotion) ≥ 0.70</div></li>
@@ -120,13 +120,13 @@
         <li><b>Polarisation, the number on the map.</b> A text is strongly charged when its tone score is below 0.3 (very negative) or above 0.7 (very positive). We count the share of such texts, for the public and for parliament.
           <div class="eq">Polarisation = share of texts with tone &lt; 0.3 + share with tone &gt; 0.7</div></li>
         <li><b>Alignment.</b> Public support from YouGov surveys against the share of MPs who voted in favour.
-          <div class="eq">Alignment gap = | % of the public in favour − % of MPs in favour | &nbsp;(in points)</div></li>
+          <div class="eq">Alignment gap = | share of the public in favour − share of MPs in favour | &nbsp;(shares from 0 to 1)</div></li>
       </ol>
       <h3 class="sub">What the real numbers say.</h3>
       <div class="cards">
-        <div><b>France: 45% vs 14%</b><span>45% of YouTube comments on the July 2025 vote are strongly charged, against 14% of the speeches. The public is about three times more polarised.</span></div>
-        <div><b>Italy: 41% vs 12%</b><span>Same pattern on the May 2025 vote on the Albania centres.</span></div>
-        <div><b>United Kingdom: 18 points</b><span>41% of people backed a fixed cap on arrivals; 23% of MPs voted for a binding cap on visas. Polarisation is close (41% vs 38%), but only six speeches are available.</span></div>
+        <div><b>France: 0.45 vs 0.14</b><span>A share of 0.45 of YouTube comments on the July 2025 vote are strongly charged, against 0.14 of the speeches. The public is about three times more polarised.</span></div>
+        <div><b>Italy: 0.41 vs 0.12</b><span>Same pattern on the May 2025 vote on the Albania centres.</span></div>
+        <div><b>United Kingdom: alignment gap 0.18</b><span>0.41 of people backed a fixed cap on arrivals; 0.23 of MPs voted for a binding cap on visas. Polarisation is close (0.41 vs 0.38), but only six speeches are available.</span></div>
       </div>
       <p class="aside">The 0.3 and 0.7 thresholds are the outer three bins of the ten-bin profiles. The Wasserstein distances of step 5 stay in the detail view, with their 95% intervals, for anyone who wants the full comparison.</p>
     </section>

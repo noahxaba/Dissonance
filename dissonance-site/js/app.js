@@ -15,11 +15,14 @@ const NOLABEL = new Set(['LUX','MLT','SVN','BEL','CYP']);
 Object.assign(GEO.anchors, { EST: [652, 318], LVA: [656, 370], LTU: [628, 426], HUN: [600, 652], SVK: [588, 590], CZE: [503, 579], DEU: [424, 530] });
 const SCALE = ['--s0','--s1','--s2','--s3','--s4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
 /* one continuous colour ramp from 0 (in tune) to 1 (full dissonance); scores are stored 0-100 and shown 0-1 */
-const RAMP = ['#EFEDE8', '#F7DDB9', '#F5B47F', '#EC8361', '#D6463E'];
-function ramp(t) { t = clamp(t, 0, 1) * (RAMP.length - 1); const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i, a = RAMP[i], b = RAMP[i + 1];
+/* Citizens: one continuous scale from green (0, in tune) to red (1, far apart). Companies keep a warm scale. */
+const RAMP = ['#34A86A', '#9CCB6B', '#F2CF5B', '#EE8F4E', '#D6463E'];
+const WARM = ['#EFEDE8', '#F7DDB9', '#F5B47F', '#EC8361', '#D6463E'];
+function ramp(t, P = RAMP) { t = clamp(t, 0, 1) * (P.length - 1); const i = Math.min(P.length - 2, Math.floor(t)), f = t - i, a = P[i], b = P[i + 1];
   const ch = (h, k) => parseInt(h.slice(1 + 2 * k, 3 + 2 * k), 16); return '#' + [0, 1, 2].map(k => Math.round(ch(a, k) + (ch(b, k) - ch(a, k)) * f).toString(16).padStart(2, '0')).join(''); }
 const RAMP_CSS = `linear-gradient(90deg, ${RAMP.join(', ')})`;
 const color = s => ramp(s / 100);
+const coColor = s => ramp(s / 100, WARM);
 const f2 = v => (v / 100).toFixed(2), sf2 = v => (v > 0 ? '+' : v < 0 ? '−' : '') + (Math.abs(v) / 100).toFixed(2);
 const legend01 = (lo, hi) => `<span>0 · ${lo}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>1 · ${hi}</span>`;
 const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -360,7 +363,7 @@ const REAL_TOPIC = 'immigration';
 const RMODES = { align: { name: 'Alignment', icon: 'split' }, emotion: { name: 'Polarisation', icon: 'gap' } };
 const charged = h => 100 * (h[0] + h[1] + h[2] + h[7] + h[8] + h[9]);
 const polPub = d => charged(d.metrics.valence.youtube), polParl = d => charged(d.metrics.valence.parliament);
-const pct = v => Math.round(v) + '%';
+const pct = v => f2(v); /* shares are kept in % internally and shown as fractions from 0 to 1 */
 function isReal() { return !!REAL && S.topic === REAL_TOPIC; }
 const GREENS = ['#B8EBC6', '#7ED99A', '#30D158', '#1E9E44'], NODATA = '#D1D1D6';
 const tier = v => Math.min(3, Math.floor(v / 5));
@@ -382,10 +385,10 @@ function realTag(c) {
   const a = polPub(d), b = polParl(d), r = a / b;
   return r >= 1.5 ? `${r.toFixed(1).replace('.0', '')}× more than parliament` : r <= 0.67 ? 'Less than parliament' : 'Close to parliament';
 }
-const realLabel = v => S.rmode === 'align' ? Math.round(v) + ' pts' : pct(v);
+const realLabel = v => f2(v);
 const REAL_LEDE = {
-  align: 'Real data on immigration. Do people support tougher measures as much as their MPs voted for them? The number is the distance between the two, in percentage points.',
-  emotion: 'Real data on immigration. How polarised is the debate? Share of YouTube comments with a strongly negative or strongly positive tone, around the same vote as parliament.'
+  align: 'Real data on immigration. Do people support tougher measures as much as their MPs voted for them? 0 means they agree exactly, 1 means they are completely apart.',
+  emotion: 'Real data on immigration. How polarised is the debate? Share of YouTube comments with a strongly negative or strongly positive tone, from 0 (none) to 1 (all of them).'
 };
 function realChip() {
   const c = S.hover || S.country, el = document.getElementById('cit-chip');
@@ -394,7 +397,7 @@ function realChip() {
     if (!d) return chip(el, `${NAMES[c]} · Immigration`, '–', 'No real data yet', 'Real data covers France, Italy and the United Kingdom.', NODATA);
     const m = d.metrics, g = S.rmode !== 'align';
     chip(el, `${NAMES[c]} · Immigration · ${fdate(d.date)}`, realLabel(v), realTag(c), S.hover && S.hover !== S.country ? `${HOVER ? 'Click' : 'Tap'} for details.` : 'Selected.', realColor(c),
-      g ? `<span class="c-hint">${pct(polPub(d))} of comments vs ${pct(polParl(d))} of speeches strongly charged</span>` : `<span class="c-hint">${Math.round(d.political.surveySupport)}% of the public vs ${Math.round(parlSupport(d.political))}% of MPs</span>`);
+      g ? `<span class="c-hint">Strongly charged: ${pct(polPub(d))} of comments vs ${pct(polParl(d))} of speeches</span>` : `<span class="c-hint">In favour: ${f2(d.political.surveySupport)} of the public vs ${f2(parlSupport(d.political))} of MPs</span>`);
   } else chip(el, 'Immigration · 2025 votes', '3', 'countries with real data', `France, Italy and the United Kingdom. ${HOVER ? 'Hover' : 'Tap'} one.`, '#E3E3E8');
 }
 /* paired histogram: YouTube comments (solid) vs parliamentary speeches (outlined), ten score bins from 0 to 1 */
@@ -419,7 +422,7 @@ const histLegend = '<div class="hist-legend"><span><i class="k-yt"></i>YouTube c
 function renderReal() {
   const rm = S.rmode; modeBar.set(rm);
   document.getElementById('mode-lede').textContent = REAL_LEDE[rm];
-  document.getElementById('cit-legend').innerHTML = `<span>${rm === 'align' ? '0 pts · aligned' : '0% · calm'}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>${rm === 'align' ? '25 pts and more' : '60% and more charged'}</span><span class="nodata"><i></i>No real data</span>`;
+  document.getElementById('cit-legend').innerHTML = `<span>${rm === 'align' ? '0 · aligned' : '0 · calm'}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>${rm === 'align' ? '0.25 and more apart' : '0.60 and more charged'}</span><span class="nodata"><i></i>No real data</span>`;
   ensureCitMap();
   if (S.country && !REAL[S.country]) S.country = null;
   citMap.paint(realVal, S.country, c => realColor(c), { scale: rm === 'align' ? 3 : 1.5, label: realLabel }); realChip();
@@ -438,16 +441,16 @@ function renderReal() {
       const ps = parlSupport(p);
       const srcs = (p.surveys || [{ label: p.surveyLabel, support: p.surveySupport, url: p.surveyUrl }]).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} (${s.support}%)</a>`).join(' · ');
       const votes = (p.measures || [{ label: p.proposal, for: p.votesFor, against: p.votesAgainst, url: p.voteUrl }]).map(m => `<a href="${m.url}" target="_blank" rel="noopener">${m.label} (${m.for} for, ${m.against} against)</a>`).join(' · ');
-      body = `<div class="figure"><b>${Math.round(v)}<small> pts</small></b><span>between the public and its MPs</span></div>
+      body = `<div class="figure"><b>${f2(v)}</b><span>gap between the public and its MPs, from 0 (agree) to 1</span></div>
         <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
         <div class="cmp">
-          <div><div class="cmp-label"><span>The public in favour</span><b>${Math.round(p.surveySupport)}%</b></div><div class="track"><i class="fill" style="width:${p.surveySupport}%;background:var(--ink)"></i></div></div>
-          <div><div class="cmp-label"><span>MPs who voted in favour</span><b>${Math.round(ps)}%</b></div><div class="track"><i class="fill" style="width:${ps}%;background:#A1A1A6"></i></div></div></div>
+          <div><div class="cmp-label"><span>Share of the public in favour</span><b>${f2(p.surveySupport)}</b></div><div class="track"><i class="fill" style="width:${p.surveySupport}%;background:var(--ink)"></i></div></div>
+          <div><div class="cmp-label"><span>Share of MPs who voted in favour</span><b>${f2(ps)}</b></div><div class="track"><i class="fill" style="width:${ps}%;background:#A1A1A6"></i></div></div></div>
         <p class="srcline"><b>Survey:</b> ${srcs}</p><p class="srcline"><b>Vote${p.measures ? 's' : ''}:</b> ${votes}</p>
         <p class="note">${p.note}</p>`;
     } else {
       const pp2 = polParl(d);
-      body = `<div class="figure"><b>${pct(v)}</b><span>of public comments have a strongly charged tone</span></div>
+      body = `<div class="figure"><b>${pct(v)}</b><span>share of public comments with a strongly charged tone, from 0 to 1</span></div>
         <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
         <div class="cmp">
           <div><div class="cmp-label"><span>YouTube comments, strongly charged</span><b>${pct(v)}</b></div><div class="track"><i class="fill" style="width:${v}%;background:var(--ink)"></i></div></div>
@@ -481,22 +484,22 @@ buildLines();
 let coMap = null;
 function coChip() {
   const co = COMPANIES.find(x => x.id === C.co), line = co.lines.find(x => x.id === C.line), F = FR[C.line], c = C.hover || C.country, el = document.getElementById('co-chip');
-  if (c) chip(el, `${NAMES[c]} · ${line.name}`, F[c].f, fLabel(F[c].f), C.hover && C.hover !== C.country ? `${HOVER ? 'Click' : 'Tap'} for details.` : 'Selected.');
-  else { const a = Math.round(CODES.reduce((s, x) => s + F[x].f, 0) / CODES.length); chip(el, `Europe · ${co.name}`, a, fLabel(a), `Average friction. ${HOVER ? 'Hover' : 'Tap'} a country.`); }
+  if (c) chip(el, `${NAMES[c]} · ${line.name}`, F[c].f, fLabel(F[c].f), C.hover && C.hover !== C.country ? `${HOVER ? 'Click' : 'Tap'} for details.` : 'Selected.', coColor(F[c].f));
+  else { const a = Math.round(CODES.reduce((s, x) => s + F[x].f, 0) / CODES.length); chip(el, `Europe · ${co.name}`, a, fLabel(a), `Average friction. ${HOVER ? 'Hover' : 'Tap'} a country.`, coColor(a)); }
 }
 function renderCompanies() {
   const co = COMPANIES.find(x => x.id === C.co), line = co.lines.find(x => x.id === C.line), F = FR[C.line];
   coBar.set(C.co); lineBar.set(C.line);
   if (!coMap) coMap = makeMap(document.getElementById('co-stage'), c => { C.country = C.country === c ? null : c; C.note = false; renderCompanies(); }, c => { C.hover = c; coChip(); });
-  coMap.paint(c => F[c].f, C.country); coChip();
+  coMap.paint(c => F[c].f, C.country, (c, v) => coColor(v)); coChip();
   const det = document.getElementById('co-detail'), sig = document.getElementById('co-signals'), topic = TOPICS.find(t => t.id === line.topic);
   const sorted = [...CODES].sort((x, y) => F[x].f - F[y].f);
-  const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${color(F[c].f)}"></i>${f2(F[c].f)}</b></button>`;
+  const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${coColor(F[c].f)}"></i>${f2(F[c].f)}</b></button>`;
   if (!C.country) {
     const a = Math.round(CODES.reduce((s, c) => s + F[c].f, 0) / CODES.length);
     swap(det, `<h2>${line.name} <span>across Europe, for ${co.name}.</span></h2>
       <div class="figure"><b data-count="${a}">${f2(a)}</b><span>average political friction</span></div>
-      <span class="tag" style="background:${color(a)}">${fLabel(a)}</span>
+      <span class="tag" style="background:${coColor(a)}">${fLabel(a)}</span>
       <div class="cols"><div><p class="colhead">Best fit</p><div class="list">${sorted.slice(0, 3).map(li).join('')}</div></div>
       <div><p class="colhead">Most friction</p><div class="list">${sorted.slice(-3).reverse().map(li).join('')}</div></div></div>`, 'eu' + C.line);
     swap(sig, `<h2>One score per country. <span>Two signals behind it.</span></h2>
@@ -509,7 +512,7 @@ function renderCompanies() {
       <h2>${line.name} <span>in ${NAMES[c]}, today.</span></h2>
       <div class="figure"><b data-count="${d.f}">${f2(d.f)}</b><span>political friction, from 0 to 1</span></div>
       ${basisLine(basis(C.line + c, NOW), 'speeches')}
-      <span class="tag" style="background:${color(d.f)}">${fLabel(d.f)}</span>
+      <span class="tag" style="background:${coColor(d.f)}">${fLabel(d.f)}</span>
       <p class="quote">${d.mentions} parliamentary speeches mentioned this activity over the last 12 months. Friction ${delta > 0 ? 'rose' : 'eased'} by ${(Math.abs(delta) / 100).toFixed(2)} since 2021.</p>
       <button type="button" class="link" id="co-cit">See ${topic.name.toLowerCase()} in ${NAMES[c]} for citizens ›</button>`, 'c' + c + C.line);
     swap(sig, `<h2>What sits <span>behind the score.</span></h2>
@@ -528,7 +531,7 @@ function renderCompanies() {
   document.getElementById('co-rank-title').textContent = `Where ${line.name.toLowerCase()} fits the political climate.`;
   document.getElementById('co-rank-sub').textContent = `${co.name} · ${line.name} · today`;
   const pick = [...sorted.slice(0, 5), ...sorted.slice(-5).reverse()];
-  document.getElementById('co-rows').innerHTML = pick.map((c, i) => `<button type="button" class="rowc${c === C.country ? ' on' : ''}" data-c="${c}"><span class="i">${i < 5 ? i + 1 : CODES.length - i + 5}</span><span class="l"><b><i style="background:${color(F[c].f)}"></i>${NAMES[c]}</b><span>${i < 5 ? 'Best fit' : 'Most friction'}</span></span><span class="n">${F[c].f}</span></button>`).join('');
+  document.getElementById('co-rows').innerHTML = pick.map((c, i) => `<button type="button" class="rowc${c === C.country ? ' on' : ''}" data-c="${c}"><span class="i">${i < 5 ? i + 1 : CODES.length - i + 5}</span><span class="l"><b><i style="background:${coColor(F[c].f)}"></i>${NAMES[c]}</b><span>${i < 5 ? 'Best fit' : 'Most friction'}</span></span><span class="n">${F[c].f}</span></button>`).join('');
   document.querySelectorAll('#co-rows .rowc').forEach(b => b.addEventListener('click', () => { C.country = b.dataset.c; openView('companies'); }));
 }
 
