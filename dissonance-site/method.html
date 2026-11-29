@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dissonance · How it works</title>
+<meta name="description" content="Why we built Dissonance, the numbers that show the need, and the method behind the map.">
+<link rel="icon" href="assets/logo/dissonance-D-noir.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/method.css">
+</head>
+<body class="method-page">
+<!--
+ Dissonance — Hi!ckathon #7 (2026), "AI & Democracy".
+ The present code is developed during a contest called « HI!CKATHON » organized at the request of
+ HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center.
+ License: GNU LGPL v3 (https://www.gnu.org/licenses/lgpl-3.0.html)
+-->
+
+<header class="nav pad">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Dissonance, home">
+      <svg viewBox="28 28 422 474" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round" stroke-linejoin="round" d="M64 283 V428 A38 38 0 0 0 102 466 H230 C344 466 414 388 414 265 C414 142 344 64 230 64 H115 C84 64 64 86 64 113 C64 154 101 170 143 178 C191 188 211 207 211 252 V333"/></svg>
+      <span>issonance</span>
+    </a>
+    <nav class="seg" id="tabs" aria-label="Sections">
+      <div class="seg-track">
+        <a class="seg-item" href="index.html#citizens"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.4.2 4.2 1.8 4.8 4.8"/></svg><span>Citizens</span></a>
+        <a class="seg-item" href="index.html#companies"><svg viewBox="0 0 24 24"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7.5 8.5h1M7.5 12h1M7.5 15.5h1M15.5 14h1M15.5 17h1"/></svg><span>Companies</span></a>
+        <a class="seg-item on" href="method.html" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Method</span></a>
+      </div>
+    </nav>
+    <div class="nav-end">
+      <span class="sim">Hi!ckathon 2026</span>
+      <a class="partner" href="https://hi-paris.fr/" target="_blank" rel="noopener" aria-label="Hi! PARIS, the AI for society centre of HEC Paris and Institut Polytechnique de Paris"><img src="assets/partners/hi-paris.png" alt="Hi! PARIS" width="184" height="120"></a>
+    </div>
+  </div>
+</header>
+
+<main class="pad">
+  <div class="wrap narrow">
+
+    <!-- 1. The idea -->
+    <section class="m-hero">
+      <p class="kicker">Dissonance</p>
+      <h1>Does parliament talk about <span>what people care about?</span></h1>
+      <p class="lede">Dissonance puts two voices side by side, country by country: what citizens name as their top concerns, and what their parliament actually spends its speeches on. Where the two drift apart, the map shows it.</p>
+      <div class="three">
+        <div><b>Attention</b><span>Share of speeches on an issue, against the share of people who call it a priority.</span></div>
+        <div><b>Position</b><span>For, against or neutral on a fixed proposal, such as “reduce immigration”.</span></div>
+        <div><b>Temperature</b><span>How positive and how heated the language is (valence and arousal).</span></div>
+      </div>
+      <a class="cta big" href="index.html">Open the map</a>
+    </section>
+
+    <!-- 2. Why us -->
+    <section class="m-block">
+      <p class="num">01</p>
+      <h2>Why this, why us.</h2>
+      <p>The theme was AI and democracy. We wanted a tool that does not take sides and does not predict elections, but simply checks one promise of representative democracy: that the people’s concerns reach the chamber.</p>
+      <div class="todo" role="note">
+        <b>To write: our personal example.</b>
+        <span>Two or three sentences on a moment when one of us felt this gap: an issue everyone talked about at home while parliament talked about something else.</span>
+      </div>
+    </section>
+
+    <!-- 3. The numbers -->
+    <section class="m-block">
+      <p class="num">02</p>
+      <h2>The gap is real.</h2>
+      <div class="stats">
+        <div class="stat"><b>25%<small>vs</small>0.9%</b><span>In France, 2019 to 2022: 25% of people named immigration a top issue. It took 0.9% of National Assembly speeches.</span></div>
+        <div class="stat"><b>15%<small>vs</small>3.9%</b><span>Same pattern in the United Kingdom, weaker: public concern four times the share of speeches.</span></div>
+        <div class="stat"><b>0.28</b><span>France has the lowest match between public and parliamentary priorities of the five countries we measured (Denmark: 0.55). 1 means identical rankings.</span></div>
+      </div>
+      <p class="src">Sources: YouGov EuroTrack (top national issues, about 1,000 to 2,000 adults per country and wave) and ParlaCAP (ParlaMint speeches labelled with Comparative Agendas Project topics, 1.86 million speeches). Spearman rank correlation over 13 topics; with 13 topics a single country’s figure is descriptive, not statistically significant.</p>
+    </section>
+
+    <!-- 4. Real method -->
+    <section class="m-block">
+      <p class="num">03</p>
+      <h2>What we measured on real data.</h2>
+      <ol class="steps">
+        <li><b>Parliament.</b> We counted speeches by topic in five parliaments (United Kingdom, France, Italy, Spain, Denmark) from ParlaCAP, per half-year, 2016 to 2023.</li>
+        <li><b>The public.</b> We took the share of people naming each issue among the two most important facing their country, from YouGov EuroTrack.</li>
+        <li><b>One shared list of topics.</b> We matched 13 public issues to the agenda topics used for speeches, with a confidence level for each match.</li>
+        <li><b>The comparison.</b> For each country we rank topics on both sides, measure how well the rankings agree, and flag each topic as aligned, under-represented or over-represented.</li>
+        <li><b>Temperature.</b> We trained a model on the challenge dataset to predict the valence and arousal of parliamentary speeches, starting from simple baselines and checked with cross-validation.</li>
+      </ol>
+      <p class="aside">What we found also has limits. Germany is missing on the parliament side, Italy has few speeches, topic labels come from a classifier, and public and parliament move together without one clearly leading the other.</p>
+    </section>
+
+    <!-- 5. Simulated method -->
+    <section class="m-block">
+      <p class="num">04</p>
+      <h2>How the map works today.</h2>
+      <p>Real data covers five countries and a few years. To show the full product, the map uses simulated figures for 30 countries, 12 issues and 30 years, built the way real ones would be.</p>
+      <div class="cards">
+        <div><b>Representation gap, 0 to 100</b><span>Distance between the share of people who care about an issue and the share of speeches on it. Red when parliament ignores the issue, blue when it over-debates it.</span></div>
+        <div><b>Polarisation, 0 to 100</b><span>How split citizens are between for, against and undecided on a fixed proposal.</span></div>
+        <div><b>Political friction for companies</b><span>Tone of parliament on an activity combined with public support for it. A description of the climate, never advice.</span></div>
+      </div>
+      <p class="aside">Every simulated figure is labelled as such and shown with a sample size and a margin of error, so the product already behaves as it would with real data. Replacing them means running step 03 on more countries and years.</p>
+    </section>
+
+    <section class="m-block rules">
+      <h2>Our rules.</h2>
+      <ul>
+        <li>No member of parliament is ever named.</li>
+        <li>Never built for parties or campaigns.</li>
+        <li>Every number says where it comes from.</li>
+      </ul>
+      <a class="cta big" href="index.html">Open the map</a>
+    </section>
+  </div>
+</main>
+
+<footer class="pad">
+  <div class="wrap">
+    <span>Dissonance · Hi!ckathon 2026, team 57</span>
+    <span>Map figures are simulated. Figures on this page are real and sourced.</span>
+  </div>
+</footer>
+</body>
+</html>

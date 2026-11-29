@@ -241,7 +241,7 @@ function legendHTML() {
   if (S.mode === 'gap') return `<span>Ignored by parliament</span><span class="bar wide">${[...IG].reverse().map(c => `<i style="background:${c}"></i>`).join('')}<i style="background:${TUNE}"></i>${OV.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Over-debated</span>`;
   return `<span>Consensus</span><span class="bar">${SCALE.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Polarised</span>`;
 }
-const tabs = lampBar(document.getElementById('tabs'), [{ id: 'citizens', label: 'Citizens', icon: 'people' }, { id: 'companies', label: 'Companies', icon: 'building' }, { id: 'more', label: 'Method', icon: 'info' }], { onSelect: id => { location.hash = id; } });
+const tabs = lampBar(document.getElementById('tabs'), [{ id: 'citizens', label: 'Citizens', icon: 'people' }, { id: 'companies', label: 'Companies', icon: 'building' }, { id: 'more', label: 'Method', icon: 'info' }], { onSelect: id => { if (id === 'more') location.href = 'method.html'; else location.hash = id; } });
 const modeBar = lampBar(document.getElementById('mode'), Object.entries(MODES).map(([id, m]) => ({ id, label: m.name, icon: m.icon })), { onSelect: id => { S.mode = id; renderCitizens(); } });
 const topicBar = lampBar(document.getElementById('topics'), TOPICS.map(t => ({ id: t.id, label: t.name, dot: true, meta: '' })), { onSelect: id => { S.topic = id; renderCitizens(); } });
 const yearEl = document.getElementById('year'), ticksEl = document.getElementById('ticks');
@@ -320,6 +320,7 @@ function renderCitizens() {
     <p class="note">${S.country ? '' : 'The shaded band holds the middle half of the 30 countries. '}${HOVER ? 'Click' : 'Tap'} a year on the line to move the whole map to it.</p>`, 'tr' + (S.country || 'eu') + S.mode + S.topic);
   tr.querySelectorAll('.pt').forEach(g => { const go = () => { stopPlay(); S.yi = Number(g.dataset.k); renderCitizens(); }; g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
 
+  if (!document.getElementById('ranks')) return; /* rankings are not shown on this page */
   const v = id => S.country ? val(id, S.country, k) : avg(id, k);
   const rows = [...TOPICS].sort((a, b) => v(b.id) - v(a.id));
   document.getElementById('rank-title').textContent = S.mode === 'gap' ? (S.country ? `Where ${NAMES[S.country]} is most out of tune.` : 'Where the dissonance is loudest.') : (S.country ? `What divides ${NAMES[S.country]} most.` : 'What divides Europeans most.');
@@ -380,6 +381,7 @@ function renderCompanies() {
     document.getElementById('co-cit').addEventListener('click', () => { S.topic = line.topic; S.country = c; S.yi = NOW; S.mode = 'gap'; location.hash = 'citizens'; });
   }
   det.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { C.country = b.dataset.c; renderCompanies(); }));
+  if (!document.getElementById('co-rows')) return;
   document.getElementById('co-rank-title').textContent = `Where ${line.name.toLowerCase()} fits the political climate.`;
   document.getElementById('co-rank-sub').textContent = `${co.name} · ${line.name} · today`;
   const pick = [...sorted.slice(0, 5), ...sorted.slice(-5).reverse()];
@@ -391,8 +393,9 @@ function renderCompanies() {
 /* open a view and land at the top of the page (used by the rankings in the annex) */
 function openView(v) { if (location.hash === '#' + v) route(); else location.hash = v; scrollTo({ top: 0, behavior: 'auto' }); }
 function route() {
-  const view = location.hash === '#companies' ? 'companies' : location.hash === '#more' ? 'more' : 'citizens';
-  for (const v of ['citizens', 'companies', 'more']) document.getElementById('view-' + v).hidden = v !== view;
+  if (location.hash === '#more') { location.replace('method.html'); return; }
+  const view = location.hash === '#companies' ? 'companies' : 'citizens';
+  for (const v of ['citizens', 'companies']) document.getElementById('view-' + v).hidden = v !== view;
   tabs.set(view);
   const sec = document.getElementById('view-' + view); sec.classList.remove('enter'); void sec.offsetWidth; sec.classList.add('enter');
   if (view === 'citizens') renderCitizens(); else if (view === 'companies') renderCompanies(); else { renderCitizens(); renderCompanies(); }
