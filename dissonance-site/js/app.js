@@ -167,8 +167,11 @@ class Map3D {
     const hit = this.ray.intersectObjects(Object.values(this.meshes), false)[0]; this.setHover(hit ? hit.object.userData.code : null);
   }
   setHover(c) { if (c === this.hover) return; this.hover = c; this.renderer.domElement.style.cursor = c ? 'pointer' : 'default'; this.updateLabels(); this.onHover && this.onHover(c); }
-  updateLabels() { const narrow = this.w < 560; for (const c in this.labels) { const l = this.labels[c], hot = c === this.hover || (!this.hover && c === this.selected); l.classList.toggle('hot', hot); l.classList.toggle('dim', !!this.hover && !hot); l.classList.toggle('off', narrow && !(this.top && this.top.has(c))); l.firstChild.innerHTML = hot ? `<b>${NAMES[c]}</b>${this.state[c].v}` : this.state[c].v; } }
-  paint(valueOf, selected, colorOf = (c, v) => color(v)) { this.selected = selected; for (const c of CODES) { const v = valueOf(c), s = this.state[c]; s.v = v; s.th = 5 + v * 0.72; s.tcol = new THREE.Color(colorOf(c, v)).convertSRGBToLinear(); } this.top = new Set([...CODES].sort((a, b) => valueOf(b) - valueOf(a)).slice(0, 6)); this.updateLabels(); }
+  updateLabels() { const narrow = this.w < 560; for (const c in this.labels) { const l = this.labels[c], hot = c === this.hover || (!this.hover && c === this.selected); l.classList.toggle('hot', hot); l.classList.toggle('dim', !!this.hover && !hot); const v = this.state[c].v; l.classList.toggle('off', v === null || (narrow && !(this.top && this.top.has(c)))); l.firstChild.innerHTML = hot ? `<b>${NAMES[c]}</b>${v === null ? '' : v}` : (v === null ? '' : v); } }
+  /* o.scale stretches small values (real data); o.label formats the label; a null value means no data: flat, grey, no label */
+  paint(valueOf, selected, colorOf = (c, v) => color(v), o = {}) { this.selected = selected; const sc = o.scale || 1, mag = c => { const v = valueOf(c); return v === null ? -1 : Math.abs(v); };
+    for (const c of CODES) { const v = valueOf(c), s = this.state[c]; s.v = v === null ? null : (o.label ? o.label(v) : v); s.th = v === null ? 2 : 5 + Math.abs(v) * 0.72 * sc; s.tcol = new THREE.Color(colorOf(c, v)).convertSRGBToLinear(); }
+    this.top = new Set([...CODES].sort((a, b) => mag(b) - mag(a)).slice(0, 6)); this.updateLabels(); }
   frame(t) {
     const k = REDUCED ? 1 : 0.1;
     for (const c of CODES) { const s = this.state[c], m = this.meshes[c], tl = (c === this.hover ? 16 : 0) + (c === this.selected ? 10 : 0);
@@ -192,7 +195,7 @@ class MapFlat {
     for (const c of CODES) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', GEO.countries[c]); p.setAttribute('class', 'c'); p.addEventListener('click', () => onPick(c)); p.addEventListener('pointerenter', () => onHover(c)); p.addEventListener('pointerleave', () => onHover(null)); svg.appendChild(p); this.shapes[c] = p; }
     for (const c of CODES) { if (NOLABEL.has(c)) continue; const t = document.createElementNS(NS, 'text'); const [x, y] = GEO.anchors[c]; t.setAttribute('x', x); t.setAttribute('y', y); svg.appendChild(t); this.texts[c] = t; }
   }
-  paint(valueOf, selected, colorOf = (c, v) => color(v)) { for (const c of CODES) { const v = valueOf(c); this.shapes[c].style.fill = colorOf(c, v); this.shapes[c].classList.toggle('sel', c === selected); if (this.texts[c]) this.texts[c].textContent = v; } }
+  paint(valueOf, selected, colorOf = (c, v) => color(v), o = {}) { for (const c of CODES) { const v = valueOf(c); this.shapes[c].style.fill = colorOf(c, v); this.shapes[c].classList.toggle('sel', c === selected); if (this.texts[c]) this.texts[c].textContent = v === null ? '' : (o.label ? o.label(v) : v); } }
 }
 
 /* ---------- Helpers ---------- */
@@ -227,7 +230,7 @@ function chart(traj, k, colorFn = v => color(v), band = null) {
 }
 
 /* ======================= CITIZENS ======================= */
-const S = { topic: 'immigration', country: null, yi: NOW, mode: 'gap', hover: null };
+const S = { topic: 'immigration', country: null, yi: NOW, mode: 'gap', rmode: 'align', hover: null };
 const M = () => MODES[S.mode];
 const val = (t, c, k) => M().data[t][c].traj[k];
 const avg = (t, k) => Math.round(CODES.reduce((a, c) => a + val(t, c, k), 0) / CODES.length);
@@ -242,7 +245,13 @@ function legendHTML() {
   return `<span>Consensus</span><span class="bar">${SCALE.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Polarised</span>`;
 }
 const tabs = lampBar(document.getElementById('tabs'), [{ id: 'citizens', label: 'Citizens', icon: 'people' }, { id: 'companies', label: 'Companies', icon: 'building' }, { id: 'more', label: 'Method', icon: 'info' }], { onSelect: id => { if (id === 'more') location.href = 'method.html'; else location.hash = id; } });
-const modeBar = lampBar(document.getElementById('mode'), Object.entries(MODES).map(([id, m]) => ({ id, label: m.name, icon: m.icon })), { onSelect: id => { S.mode = id; renderCitizens(); } });
+let modeBar = null, modeKind = '';
+function buildModeBar() {
+  const want = isReal() ? 'real' : 'sim'; if (want === modeKind) return; modeKind = want;
+  modeBar = want === 'real'
+    ? lampBar(document.getElementById('mode'), Object.entries(RMODES).map(([id, m]) => ({ id, label: m.name, icon: m.icon })), { onSelect: id => { S.rmode = id; renderCitizens(); } })
+    : lampBar(document.getElementById('mode'), Object.entries(MODES).map(([id, m]) => ({ id, label: m.name, icon: m.icon })), { onSelect: id => { S.mode = id; renderCitizens(); } });
+}
 const topicBar = lampBar(document.getElementById('topics'), TOPICS.map(t => ({ id: t.id, label: t.name, dot: true, meta: '' })), { onSelect: id => { S.topic = id; renderCitizens(); } });
 const yearEl = document.getElementById('year'), ticksEl = document.getElementById('ticks');
 YEARS.forEach((y, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = y; b.addEventListener('click', () => { stopPlay(); S.yi = k; renderCitizens(); }); ticksEl.appendChild(b); });
@@ -251,6 +260,7 @@ let playing = null; const playBtn = document.getElementById('play'), playIcon = 
 function stopPlay() { if (!playing) return; clearInterval(playing); playing = null; playIcon.innerHTML = '<path d="M3 1.5 L12 7 L3 12.5 Z"/>'; playBtn.setAttribute('aria-label', 'Play the timeline'); }
 playBtn.addEventListener('click', () => { if (playing) return stopPlay(); if (S.yi === NOW) { S.yi = 0; renderCitizens(); } playIcon.innerHTML = '<path d="M3 1.5 h3 v11 h-3 Z M8 1.5 h3 v11 h-3 Z"/>'; playBtn.setAttribute('aria-label', 'Pause the timeline'); playing = setInterval(() => { if (S.yi >= NOW) return stopPlay(); S.yi++; renderCitizens(); }, 1400); });
 let citMap = null;
+function ensureCitMap() { if (!citMap) citMap = makeMap(document.getElementById('cit-stage'), c => { S.country = S.country === c ? null : c; renderCitizens(); }, c => { S.hover = c; isReal() ? realChip() : citChip(); }); }
 function citChip() {
   const t = TOPICS.find(x => x.id === S.topic), c = S.hover || S.country, k = S.yi, el = document.getElementById('cit-chip');
   const gap = S.mode === 'gap';
@@ -266,14 +276,18 @@ function citChip() {
   }
 }
 function renderCitizens() {
+  buildModeBar(); topicBar.set(S.topic);
+  TOPICS.forEach(x => { if (REAL && x.id === REAL_TOPIC) topicBar.meta(x.id, 'Real', 'var(--ink)'); else topicBar.meta(x.id, avg(x.id, S.yi), colAvg(x.id, S.yi)); });
+  const badge = document.getElementById('cit-badge'); badge.textContent = isReal() ? 'Real data · computed by our team' : 'Simulated data'; badge.classList.toggle('real', isReal());
+  document.querySelector('#view-citizens .time').hidden = isReal();
+  if (isReal()) return renderReal();
   const t = TOPICS.find(x => x.id === S.topic), k = S.yi, Y = YEARS[k], m = M();
-  modeBar.set(S.mode); topicBar.set(S.topic);
-  TOPICS.forEach(x => { topicBar.meta(x.id, avg(x.id, k), colAvg(x.id, k)); });
+  modeBar.set(S.mode);
   document.getElementById('mode-lede').textContent = m.lede;
   document.getElementById('cit-legend').innerHTML = legendHTML();
   yearEl.value = k; yearEl.style.setProperty('--p', (k / NOW * 100) + '%'); document.getElementById('yearbig').textContent = Y;
   [...ticksEl.children].forEach((b, i) => b.classList.toggle('on', i === k));
-  if (!citMap) citMap = makeMap(document.getElementById('cit-stage'), c => { S.country = S.country === c ? null : c; renderCitizens(); }, c => { S.hover = c; citChip(); });
+  ensureCitMap();
   citMap.paint(c => val(S.topic, c, k), S.country, c => colOf(S.topic, c, k)); citChip();
 
   const det = document.getElementById('cit-detail');
@@ -327,6 +341,121 @@ function renderCitizens() {
   document.getElementById('rank-sub').textContent = `${Y} · ${S.country ? NAMES[S.country] : 'average of 30 countries'}`;
   document.getElementById('ranks').innerHTML = rows.map((x, i) => `<button type="button" class="rowc${x.id === S.topic ? ' on' : ''}" data-t="${x.id}"><span class="i">${i + 1}</span><span class="l"><b><i style="background:${S.country ? colOf(x.id, S.country, k) : colAvg(x.id, k)}"></i>${x.name}</b><span>${M().label(v(x.id))}</span></span><span class="n">${v(x.id)}</span></button>`).join('');
   document.querySelectorAll('#ranks .rowc').forEach(b => b.addEventListener('click', () => { S.topic = b.dataset.t; openView('citizens'); }));
+}
+
+/* ======================= REAL DATA: IMMIGRATION (computed by the team) ======================= */
+/* Aggregates from js/immigration-data.js: France, Italy and the United Kingdom, one 2025 vote each.
+   Emotion modes compare YouTube comments with parliamentary speeches (Wasserstein distance, 0 to 1, shown x100).
+   Political alignment = survey support minus parliamentary support, in percentage points. */
+const REAL = typeof IMMIGRATION_2025 !== 'undefined' ? IMMIGRATION_2025 : null;
+const REAL_TOPIC = 'immigration';
+const RMODES = { align: { name: 'Alignment', icon: 'split' }, valence: { name: 'Valence', icon: 'gap' }, arousal: { name: 'Arousal', icon: 'gap' } };
+function isReal() { return !!REAL && S.topic === REAL_TOPIC; }
+const GREENS = ['#B8EBC6', '#7ED99A', '#30D158', '#1E9E44'], NODATA = '#D1D1D6';
+const tier = v => Math.min(3, Math.floor(v / 5));
+const parlSupport = p => p.parliamentSupport != null ? p.parliamentSupport : 100 * p.votesFor / (p.votesFor + p.votesAgainst);
+const fdate = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const pp = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+function realVal(c) {
+  const d = REAL[c]; if (!d) return null;
+  if (S.rmode === 'align') return Math.round((d.political.surveySupport - parlSupport(d.political)) * 10) / 10;
+  return Math.round(d.metrics[S.rmode].gap.median * 100);
+}
+function realColor(c) {
+  const d = REAL[c], v = realVal(c); if (v === null) return NODATA;
+  if (S.rmode === 'align') return (v >= 0 ? GREENS : IG)[tier(Math.abs(v))];
+  return (d.metrics[S.rmode].meanDifference >= 0 ? GREENS : IG)[tier(v)];
+}
+function realTag(c) {
+  const d = REAL[c]; if (!d) return 'No real data yet';
+  if (S.rmode === 'align') return realVal(c) >= 0 ? 'Public more in favour' : 'Parliament more in favour';
+  return d.metrics[S.rmode].meanDifference >= 0 ? (S.rmode === 'valence' ? 'Public more positive' : 'Public more intense') : (S.rmode === 'valence' ? 'Public more negative' : 'Public calmer');
+}
+const realUnit = () => S.rmode === 'align' ? 'percentage points, survey minus parliament' : `${S.rmode} gap, out of 100`;
+const realLabel = v => S.rmode === 'align' ? pp(v) : v;
+const REAL_LEDE = {
+  align: 'Real data on immigration. Do people support restrictions as much as their MPs voted for them? Green where the public is more in favour, red where parliament is.',
+  valence: 'Real data on immigration. How differently do people and MPs talk about the same vote? Valence is the tone of the words, from negative to positive.',
+  arousal: 'Real data on immigration. Arousal is how calm or intense the words sound. The higher a country rises, the further public comments sit from parliamentary speeches.'
+};
+function realChip() {
+  const c = S.hover || S.country, el = document.getElementById('cit-chip');
+  if (c) {
+    const d = REAL[c], v = realVal(c);
+    if (!d) return chip(el, `${NAMES[c]} · Immigration`, '–', 'No real data yet', 'Real data covers France, Italy and the United Kingdom.', NODATA);
+    const g = S.rmode === 'align' ? null : d.metrics[S.rmode].gap;
+    chip(el, `${NAMES[c]} · Immigration · ${fdate(d.date)}`, realLabel(v), realTag(c), S.hover && S.hover !== S.country ? `${HOVER ? 'Click' : 'Tap'} for details.` : 'Selected.', realColor(c),
+      g ? `<span class="c-hint">95% interval: ${Math.round(g.lower_95 * 100)} to ${Math.round(g.upper_95 * 100)}</span>` : `<span class="c-hint">${Math.round(d.political.surveySupport)}% of the public vs ${Math.round(parlSupport(d.political))}% of MPs</span>`);
+  } else chip(el, 'Immigration · 2025 votes', '3', 'countries with real data', `France, Italy and the United Kingdom. ${HOVER ? 'Hover' : 'Tap'} one.`, '#E3E3E8');
+}
+/* paired histogram: YouTube comments (solid) vs parliamentary speeches (outlined), ten score bins from 0 to 1 */
+function hist(metric, d) {
+  const yt = d.metrics[metric].youtube, pa = d.metrics[metric].parliament;
+  const ymax = Math.max(...Object.values(REAL).flatMap(x => [...x.metrics[metric].youtube, ...x.metrics[metric].parliament])) * 1.08;
+  const w = 520, h = 150, px = 34, top = 12, bot = 26, bw = (w - 2 * px) / 10, H = h - top - bot, y = v => top + H - v / ymax * H;
+  let g = `<line x1="${px}" x2="${w - px}" y1="${top + H}" y2="${top + H}" stroke="#C7C7CC"/>`;
+  for (let i = 0; i < 10; i++) {
+    const x = px + i * bw, r = `${(i / 10).toFixed(1)} to ${((i + 1) / 10).toFixed(1)}`;
+    g += `<rect x="${(x + bw * .1).toFixed(1)}" y="${y(yt[i]).toFixed(1)}" width="${(bw * .38).toFixed(1)}" height="${(top + H - y(yt[i])).toFixed(1)}" rx="2" fill="#1D1D1F"><title>YouTube comments, ${r}: ${Math.round(yt[i] * 100)}%</title></rect>`;
+    g += `<rect x="${(x + bw * .52).toFixed(1)}" y="${y(pa[i]).toFixed(1)}" width="${(bw * .38).toFixed(1)}" height="${(top + H - y(pa[i])).toFixed(1)}" rx="2" fill="#fff" stroke="#6E6E73" stroke-width="1.5"><title>Parliamentary excerpts, ${r}: ${Math.round(pa[i] * 100)}%</title></rect>`;
+  }
+  g += [0, 0.5, 1].map(v => `<text x="${px + v * (w - 2 * px)}" y="${h - 6}">${v}</text>`).join('') + `<text x="${px - 6}" y="${top + 8}" style="text-anchor:end">${Math.round(ymax * 100)}%</text>`;
+  const desc = `YouTube: ${yt.map(v => Math.round(v * 100) + '%').join(', ')}. Parliament: ${pa.map(v => Math.round(v * 100) + '%').join(', ')}.`;
+  const gap = d.metrics[metric].gap;
+  return `<div class="hist"><div class="hist-head"><b>${metric === 'valence' ? 'Valence' : 'Arousal'}</b><span>gap <b>${Math.round(gap.median * 100)}</b> · 95% interval ${Math.round(gap.lower_95 * 100)} to ${Math.round(gap.upper_95 * 100)}</span></div>
+    <svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${metric} distribution, ten bins from 0 to 1. ${desc}">${g}</svg>
+    <div class="hist-axis"><span>${metric === 'valence' ? 'negative' : 'calm'}</span><span>${metric === 'valence' ? 'positive' : 'intense'}</span></div></div>`;
+}
+const histLegend = '<div class="hist-legend"><span><i class="k-yt"></i>YouTube comments with detected emotion</span><span><i class="k-pa"></i>Parliamentary speeches</span></div>';
+function renderReal() {
+  const rm = S.rmode; modeBar.set(rm);
+  document.getElementById('mode-lede').textContent = REAL_LEDE[rm];
+  document.getElementById('cit-legend').innerHTML = rm === 'align'
+    ? `<span>Parliament more in favour</span><span class="bar">${[...IG].reverse().map(c => `<i style="background:${c}"></i>`).join('')}${GREENS.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Public more in favour</span><span class="nodata"><i></i>No real data</span>`
+    : `<span>Public more negative</span><span class="bar">${[...IG].reverse().map(c => `<i style="background:${c}"></i>`).join('')}${GREENS.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>More positive</span><span class="nodata"><i></i>No real data</span>`;
+  ensureCitMap();
+  if (S.country && !REAL[S.country]) S.country = null;
+  citMap.paint(realVal, S.country, c => realColor(c), { scale: rm === 'align' ? 3 : 4, label: realLabel }); realChip();
+  const det = document.getElementById('cit-detail'), tr = document.getElementById('cit-trend');
+  const have = Object.keys(REAL);
+  if (!S.country) {
+    const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${realColor(c)}"></i>${realLabel(realVal(c))}</b></button>`;
+    swap(det, `<h2>Immigration <span>with real data, 2025.</span></h2>
+      <p class="quote">${rm === 'align' ? 'For each country we compare public support for tougher immigration measures with how MPs voted on them.' : 'For each country we compare comments posted on YouTube around one immigration vote with the speeches made in parliament on that vote.'}</p>
+      <div class="list">${have.sort((a, b) => Math.abs(realVal(b)) - Math.abs(realVal(a))).map(li).join('')}</div>
+      <p class="note">Other countries show no real data yet. Other issues on this map are simulated.</p>`, 'real-eu' + rm);
+  } else {
+    const c = S.country, d = REAL[c], p = d.political, v = realVal(c);
+    let body;
+    if (rm === 'align') {
+      const ps = parlSupport(p);
+      const srcs = (p.surveys || [{ label: p.surveyLabel, support: p.surveySupport, url: p.surveyUrl }]).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} (${s.support}%)</a>`).join(' · ');
+      const votes = (p.measures || [{ label: p.proposal, for: p.votesFor, against: p.votesAgainst, url: p.voteUrl }]).map(m => `<a href="${m.url}" target="_blank" rel="noopener">${m.label} (${m.for} for, ${m.against} against)</a>`).join(' · ');
+      body = `<div class="figure"><b>${pp(v)}</b><span>percentage points</span></div>
+        <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
+        <div class="cmp">
+          <div><div class="cmp-label"><span>The public in favour</span><b>${Math.round(p.surveySupport)}%</b></div><div class="track"><i class="fill" style="width:${p.surveySupport}%;background:var(--ink)"></i></div></div>
+          <div><div class="cmp-label"><span>MPs who voted in favour</span><b>${Math.round(ps)}%</b></div><div class="track"><i class="fill" style="width:${ps}%;background:#A1A1A6"></i></div></div></div>
+        <p class="srcline"><b>Survey:</b> ${srcs}</p><p class="srcline"><b>Vote${p.measures ? 's' : ''}:</b> ${votes}</p>
+        <p class="note">${p.note}</p>`;
+    } else {
+      body = `<p class="basis">Vote of ${fdate(d.date)} · <b>${d.n_speeches}</b> parliamentary excerpts · <b>${d.n_comments}</b> comments with detected emotion on <b>${d.n_videos}</b> videos</p>
+        ${histLegend}${hist('valence', d)}${hist('arousal', d)}`;
+    }
+    swap(det, `<button type="button" class="back" id="cit-back">‹ All three countries</button>
+      <h2>Immigration <span>in ${NAMES[c]}.</span></h2>${body}`, 'real' + c + rm);
+    document.getElementById('cit-back').addEventListener('click', () => { S.country = null; renderCitizens(); });
+  }
+  det.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { S.country = b.dataset.c; renderCitizens(); }));
+  swap(tr, rm === 'align'
+    ? `<h2>How we measure it. <span>Survey against vote.</span></h2>
+      <p class="quote">We take the share of people who support a measure in a YouGov survey and subtract the share of MPs who voted for a matching measure. One question and one vote per proposal, equal weights.</p>
+      <p class="quote">The United Kingdom is a direct match: a cap on arrivals, and a vote on a cap on visas. France and Italy use broader questions, so read them as an estimate.</p>
+      <p class="note">Never used to rate a party or a member of parliament.</p>`
+    : `<h2>How we measure it. <span>Valence and arousal.</span></h2>
+      <p class="quote">Valence is the tone of the text, from negative to positive. Arousal is how calm or intense it sounds. An angry complaint and a calm one are both negative, but the angry one has higher arousal.</p>
+      <p class="quote">Taller bars mean more of the sample falls in that range. The gap measures how far apart the two distributions are, from 0 (identical) to 100.</p>
+      <p class="note">Scores come from a published multilingual text model. They describe the texts, not what a whole country feels.</p>`, 'real-how' + rm);
 }
 
 /* ======================= COMPANIES ======================= */

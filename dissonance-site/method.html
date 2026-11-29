@@ -74,36 +74,43 @@
       <div class="stats">
         <div class="stat"><b>25%<small>vs</small>0.9%</b><span>In France, 2019 to 2022: 25% of people named immigration a top issue. It took 0.9% of National Assembly speeches.</span></div>
         <div class="stat"><b>15%<small>vs</small>3.9%</b><span>Same pattern in the United Kingdom, weaker: public concern four times the share of speeches.</span></div>
+        <div class="stat"><b>41%<small>vs</small>23%</b><span>United Kingdom, May 2025: 41% of people backed a fixed cap on arrivals. 23% of MPs voted for a binding cap on visas.</span></div>
         <div class="stat"><b>0.28</b><span>France has the lowest match between public and parliamentary priorities of the five countries we measured (Denmark: 0.55). 1 means identical rankings.</span></div>
       </div>
-      <p class="src">Sources: YouGov EuroTrack (top national issues, about 1,000 to 2,000 adults per country and wave) and ParlaCAP (ParlaMint speeches labelled with Comparative Agendas Project topics, 1.86 million speeches). Spearman rank correlation over 13 topics; with 13 topics a single country’s figure is descriptive, not statistically significant.</p>
+      <p class="src">Sources: YouGov EuroTrack (top national issues, about 1,000 to 2,000 adults per country and wave), YouGov 2025 and the official Commons division 2019 for the cap, and ParlaCAP (ParlaMint speeches labelled with Comparative Agendas Project topics, 1.86 million speeches). Spearman rank correlation over 13 topics; with 13 topics a single country’s figure is descriptive, not statistically significant.</p>
     </section>
 
     <!-- 4. Real method -->
     <section class="m-block">
       <p class="num">03</p>
       <h2>What we measured on real data.</h2>
+      <h3 class="sub">Attention: does parliament talk about what people care about?</h3>
       <ol class="steps">
-        <li><b>Parliament.</b> We counted speeches by topic in five parliaments (United Kingdom, France, Italy, Spain, Denmark) from ParlaCAP, per half-year, 2016 to 2023.</li>
-        <li><b>The public.</b> We took the share of people naming each issue among the two most important facing their country, from YouGov EuroTrack.</li>
-        <li><b>One shared list of topics.</b> We matched 13 public issues to the agenda topics used for speeches, with a confidence level for each match.</li>
-        <li><b>The comparison.</b> For each country we rank topics on both sides, measure how well the rankings agree, and flag each topic as aligned, under-represented or over-represented.</li>
-        <li><b>Temperature.</b> We trained a model on the challenge dataset to predict the valence and arousal of parliamentary speeches, starting from simple baselines and checked with cross-validation.</li>
+        <li><b>Parliament.</b> Speeches counted by topic in five parliaments (United Kingdom, France, Italy, Spain, Denmark) from ParlaCAP, per half-year, 2016 to 2023.</li>
+        <li><b>The public.</b> Share of people naming each issue among the two most important facing their country, from YouGov EuroTrack.</li>
+        <li><b>The comparison.</b> 13 issues matched on both sides, ranked, and each flagged as aligned, under-represented or over-represented.</li>
       </ol>
-      <p class="aside">What we found also has limits. Germany is missing on the parliament side, Italy has few speeches, topic labels come from a classifier, and public and parliament move together without one clearly leading the other.</p>
+      <h3 class="sub">Immigration, on the map: same vote, two voices.</h3>
+      <ol class="steps">
+        <li><b>One vote per country.</b> France, 8 July 2025 (detention of convicted foreigners). Italy, 15 May 2025 (the Albania centres). United Kingdom, 12 May 2025 (a binding cap on visas).</li>
+        <li><b>Two sets of texts.</b> The speeches made on that vote, and 1,480 YouTube comments posted in the week before and after it, kept only when they express emotion.</li>
+        <li><b>Temperature.</b> Every text scored for valence and arousal by a published multilingual model (XLM-RoBERTa). We then compare the two distributions and give the gap with a 95% interval.</li>
+        <li><b>Political alignment.</b> Public support in YouGov surveys minus the share of MPs who voted in favour, in percentage points.</li>
+      </ol>
+      <p class="aside">Limits we state openly: Germany is missing on the parliament side, the UK has only six speeches on its vote, comments are not a sample of a whole country, and France and Italy compare broader survey questions with specific votes.</p>
     </section>
 
     <!-- 5. Simulated method -->
     <section class="m-block">
       <p class="num">04</p>
       <h2>How the map works today.</h2>
-      <p>Real data covers five countries and a few years. To show the full product, the map uses simulated figures for 30 countries, 12 issues and 30 years, built the way real ones would be.</p>
+      <p>On the map, <b>immigration shows our real data</b> for France, Italy and the United Kingdom, marked “Real data”. To show the full product, every other issue uses simulated figures for 30 countries and 30 years, built the way real ones would be and marked “Simulated”.</p>
       <div class="cards">
         <div><b>Representation gap, 0 to 100</b><span>Distance between the share of people who care about an issue and the share of speeches on it. Red when parliament ignores the issue, blue when it over-debates it.</span></div>
         <div><b>Polarisation, 0 to 100</b><span>How split citizens are between for, against and undecided on a fixed proposal.</span></div>
         <div><b>Political friction for companies</b><span>Tone of parliament on an activity combined with public support for it. A description of the climate, never advice.</span></div>
       </div>
-      <p class="aside">Every simulated figure is labelled as such and shown with a sample size and a margin of error, so the product already behaves as it would with real data. Replacing them means running step 03 on more countries and years.</p>
+      <p class="aside">Every simulated figure is labelled as such and shown with a sample size and a margin of error, so the product already behaves as it would with real data. Replacing them means running the immigration pipeline on more issues, countries and votes.</p>
     </section>
 
     <section class="m-block rules">
@@ -121,7 +128,7 @@
 <footer class="pad">
   <div class="wrap">
     <span>Dissonance · Hi!ckathon 2026, team 57</span>
-    <span>Map figures are simulated. Figures on this page are real and sourced.</span>
+    <span>Figures on this page are real and sourced. On the map, immigration is real; other issues are simulated.</span>
   </div>
 </footer>
 </body>
