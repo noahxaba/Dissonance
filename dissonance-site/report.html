@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dissonance · Company report</title>
+<meta name="description" content="One-page political climate report from the Dissonance demo. Simulated data, illustrative example.">
+<link rel="icon" href="assets/logo/dissonance-D-noir.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Dissonance">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFFFF">
+<style>
+:root { --ink: #1D1D1F; --muted: #6E6E73; --bg: #F5F5F7; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+/*
+ Dissonance — Hi!ckathon #7 (2026), "AI & Democracy".
+ The present code is developed during a contest called « HI!CKATHON » organized at the request of
+ HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center.
+ License: GNU LGPL v3 (https://www.gnu.org/licenses/lgpl-3.0.html)
+*/
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); background: rgba(245,245,247,.94); border-bottom: 1px solid #E5E5EA; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.back { color: var(--ink); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.dl { color: #fff; background: var(--ink); }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+main { max-width: 860px; margin: 0 auto; padding: 18px 16px calc(32px + env(safe-area-inset-bottom, 0px)); }
+.note { font-size: 13px; color: var(--muted); text-align: center; margin: 0 0 14px; line-height: 1.45; }
+.page { display: block; width: 100%; height: auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.06), 0 18px 40px rgba(0,0,0,.08); }
+.missing { text-align: center; padding: 60px 0; }
+@media (max-width: 420px) { .btn { padding: 0 13px; font-size: 14px; } .dl span { display: none; } .dl::after { content: 'PDF'; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="btn back" href="index.html#companies"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back to Dissonance</a>
+  <a class="btn dl" id="dl" href="reports/total.pdf" download target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14"/></svg><span>Download PDF</span></a>
+</header>
+<main>
+  <p class="note" id="note">Simulated data · illustrative example, not a client.</p>
+  <img class="page" id="page" src="reports/total.jpg" alt="One-page report" width="1191" height="1684">
+</main>
+<script>
+(function () {
+  var ok = ['total', 'vinci', 'schneider', 'loreal', 'capgemini'];
+  var names = { total: 'TotalEnergies', vinci: 'Vinci', schneider: 'Schneider Electric', loreal: 'L’Oréal', capgemini: 'Capgemini' };
+  var m = /[?&]co=([a-z]+)/.exec(location.search), co = m && ok.indexOf(m[1]) >= 0 ? m[1] : 'total';
+  var dl = document.getElementById('dl'), img = document.getElementById('page');
+  dl.href = 'reports/' + co + '.pdf'; dl.setAttribute('download', 'Dissonance-report-' + co + '.pdf');
+  img.src = 'reports/' + co + '.jpg'; img.alt = 'One-page political climate report for ' + names[co] + ' (simulated data)';
+  document.title = 'Dissonance · ' + names[co] + ' report';
+  /* if the visitor came from the site, Back returns to the exact place they left */
+  document.querySelector('.back').addEventListener('click', function (e) {
+    if (document.referrer && document.referrer.indexOf(location.host) >= 0 && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+})();
+</script>
+</body>
+</html>
