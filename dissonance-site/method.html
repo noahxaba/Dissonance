@@ -70,7 +70,7 @@
     <!-- Why companies need Dissonance -->
     <section class="m-block co-block">
       <p class="kicker">For companies</p>
-      <h2>Why companies need Dissonance.</h2>
+      <h2>Why companies <span class="hp">need</span> Dissonance.</h2>
       <p>Public affairs teams track what parliaments vote. They rarely see how far a debate sits from what citizens think, in thirty countries at once. Dissonance shows it, and turns it into a report a team can read in two minutes.</p>
       <div class="marquee" aria-hidden="true"><div class="marquee-track"><span><img src="assets/companies/total.png" alt="" width="128" height="128">TotalEnergies</span><span><img src="assets/companies/vinci.png" alt="" width="128" height="128">Vinci</span><span><img src="assets/companies/schneider.png" alt="" width="128" height="128">Schneider Electric</span><span><img src="assets/companies/loreal.png" alt="" width="128" height="128">L’Oréal</span><span><img src="assets/companies/capgemini.png" alt="" width="128" height="128">Capgemini</span><span><img src="assets/companies/total.png" alt="" width="128" height="128">TotalEnergies</span><span><img src="assets/companies/vinci.png" alt="" width="128" height="128">Vinci</span><span><img src="assets/companies/schneider.png" alt="" width="128" height="128">Schneider Electric</span><span><img src="assets/companies/loreal.png" alt="" width="128" height="128">L’Oréal</span><span><img src="assets/companies/capgemini.png" alt="" width="128" height="128">Capgemini</span></div></div>
       <div class="why">
@@ -83,18 +83,20 @@
     </section>
 
     <!-- 2. Why us -->
-    <section class="m-block">
+    <details class="m-block fold"><summary>
       <p class="num">01</p>
       <h2>Why this, why us.</h2>
+      </summary>
       <p>The theme was AI and democracy. We wanted a tool that does not take sides and does not predict elections, but simply checks one promise of representative democracy: that the people’s concerns reach the chamber.</p>
       <h3 class="sub">Why we built this.</h3>
       <p>We all know the feeling. The issues that fill our conversations, at home, at work, online, are not always the ones that fill parliament. Sometimes it’s the other way around. We wanted to know how wide that gap really is, country by country, issue by issue. No tool could tell us. So we built Dissonance.</p>
-    </section>
+    </details>
 
     <!-- 3. The numbers -->
-    <section class="m-block">
+    <details class="m-block fold"><summary>
       <p class="num">02</p>
       <h2>The gap is real.</h2>
+      </summary>
       <div class="stats">
         <div class="stat"><b>25%<small>vs</small>0.9%</b><span>In France, 2019 to 2022: 25% of people named immigration a top issue. It took 0.9% of National Assembly speeches.</span></div>
         <div class="stat"><b>15%<small>vs</small>3.9%</b><span>Same pattern in the United Kingdom, weaker: public concern four times the share of speeches.</span></div>
@@ -102,12 +104,13 @@
         <div class="stat"><b>0.28</b><span>France has the lowest match between public and parliamentary priorities of the five countries we measured (Denmark: 0.55). 1 means identical rankings.</span></div>
       </div>
       <p class="src">Sources: YouGov EuroTrack (top national issues, about 1,000 to 2,000 adults per country and wave), YouGov 2025 and the official Commons division 2019 for the cap, and ParlaCAP (ParlaMint speeches labelled with Comparative Agendas Project topics, 1.86 million speeches). Spearman rank correlation over 13 topics; with 13 topics a single country’s figure is descriptive, not statistically significant.</p>
-    </section>
+    </details>
 
     <!-- 4. Real method -->
-    <section class="m-block">
+    <details class="m-block fold"><summary>
       <p class="num">03</p>
       <h2>What we measured on real data.</h2>
+      </summary>
       <h3 class="sub">Attention: does parliament talk about what people care about?</h3>
       <ol class="steps">
         <li><b>Parliament.</b> Speeches counted by topic in five parliaments (United Kingdom, France, Italy, Spain, Denmark) from ParlaCAP, per half-year, 2016 to 2023.</li>
@@ -122,13 +125,14 @@
         <li><b>Alignment.</b> The distance between public support in YouGov surveys and the share of MPs who voted in favour, from 0 to 1.</li>
       </ol>
       <p class="aside">Limits we state openly: Germany is missing on the parliament side, the UK has only six speeches on its vote, comments are not a sample of a whole country, and France and Italy compare broader survey questions with specific votes.</p>
-    </section>
+    </details>
 
 
     <!-- 4. The maths -->
-    <section class="m-block">
+    <details class="m-block fold"><summary>
       <p class="num">04</p>
       <h2>The maths, step by step.</h2>
+      </summary>
       <p>Vitor built the immigration pipeline. Here is every step, in order. <b>Every score on the map runs from 0 to 1</b>, real or simulated.</p>
       <ol class="steps math">
         <li><b>Keep only emotional comments.</b> A zero-shot classifier (mDeBERTa, natural language inference) reads each YouTube comment. We keep it only if the model is at least 70% sure it expresses an emotion.
@@ -154,12 +158,13 @@
         <div><b>United Kingdom: alignment gap 0.18</b><span>0.41 of people backed a fixed cap on arrivals; 0.23 of MPs voted for a binding cap on visas. Polarisation is close (0.41 vs 0.38), but only six speeches are available.</span></div>
       </div>
       <p class="aside">The 0.3 and 0.7 thresholds are the outer three bins of the ten-bin profiles. The Wasserstein distances of step 5 stay in the detail view, with their 95% intervals, for anyone who wants the full comparison.</p>
-    </section>
+    </details>
 
     <!-- 5. Simulated method -->
-    <section class="m-block">
+    <details class="m-block fold"><summary>
       <p class="num">05</p>
       <h2>How the map works today.</h2>
+      </summary>
       <p>On the map, <b>immigration shows our real data</b> for France, Italy and the United Kingdom, marked “Real data”. To show the full product, every other issue uses simulated figures for 30 countries and 30 years, built the way real ones would be and marked “Simulated”.</p>
       <div class="cards">
         <div><b>Representation gap, 0 to 1</b><span>Distance between the share of people who care about an issue and the share of speeches on it. The darker the colour, the further apart they are.</span></div>
@@ -168,7 +173,7 @@
       </div>
       <p class="aside">Every simulated figure is labelled as such and shown with a sample size and a margin of error, so the product already behaves as it would with real data. Replacing them means running the immigration pipeline on more issues, countries and votes.</p>
       <p class="aside">The simulated figures are calibrated on what we really measured: real gaps between the public and parliament run from about 0.10 to 0.25, so simulated gaps stay between about 0.05 and 0.45; real polarisation is 0.41 to 0.45, so simulated polarisation sits between about 0.25 and 0.70. Colours follow that range, so the middle colour sits in the middle of the data.</p>
-    </section>
+    </details>
 
     <section class="m-block rules">
       <h2>Our rules.</h2>
