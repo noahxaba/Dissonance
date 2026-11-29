@@ -27,6 +27,7 @@ const ICON = {
   people: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.4.2 4.2 1.8 4.8 4.8"/></svg>',
   building: '<svg viewBox="0 0 24 24"><path d="M4 20V6l8-3v17M12 9l8 3v8M3 20h18M7.5 8.5h1M7.5 12h1M7.5 15.5h1M15.5 14h1M15.5 17h1"/></svg>',
   gap: '<svg viewBox="0 0 24 24"><path d="M5 19V9M10 19V5M15 19v-6M20 19v-3"/><path d="M3 21h18"/></svg>',
+  info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
   split: '<svg viewBox="0 0 24 24"><path d="M12 21V12M12 12 5 5M12 12l7-7M5 5v4M5 5h4M19 5v4M19 5h-4"/></svg>'
 };
 
@@ -93,7 +94,7 @@ const tone = t => t < 30 ? 'Favourable' : t < 55 ? 'Neutral' : t < 75 ? 'Critica
 
 /* ---------- Segmented control with a lamp that lights the active item ---------- */
 function lampBar(el, items, { onSelect }) {
-  el.innerHTML = `<div class="seg-track"><span class="lamp" aria-hidden="true"><span class="pool"></span></span>${items.map(it => `<button type="button" class="seg-item" data-id="${it.id}" aria-pressed="false">${it.icon ? ICON[it.icon] : ''}${it.dot ? '<span class="dot"></span>' : ''}<span>${it.label}</span>${it.meta !== undefined ? '<span class="meta"></span>' : ''}</button>`).join('')}</div>`;
+  el.innerHTML = `<div class="seg-track"><span class="lamp" aria-hidden="true"><span class="pool"></span></span>${items.map(it => `<button type="button" class="seg-item" data-id="${it.id}" aria-pressed="false">${it.icon ? ICON[it.icon] : ''}${it.logo ? `<img class="logo" src="${it.logo}" alt="" width="22" height="22">` : ''}${it.dot ? '<span class="dot"></span>' : ''}<span>${it.label}</span>${it.meta !== undefined ? '<span class="meta"></span>' : ''}</button>`).join('')}</div>`;
   const lamp = el.querySelector('.lamp');
   el.querySelectorAll('.seg-item').forEach(b => b.addEventListener('click', () => onSelect(b.dataset.id)));
   let current = null, timer = 0;
@@ -240,7 +241,7 @@ function legendHTML() {
   if (S.mode === 'gap') return `<span>Ignored by parliament</span><span class="bar wide">${[...IG].reverse().map(c => `<i style="background:${c}"></i>`).join('')}<i style="background:${TUNE}"></i>${OV.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Over-debated</span>`;
   return `<span>Consensus</span><span class="bar">${SCALE.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Polarised</span>`;
 }
-const tabs = lampBar(document.getElementById('tabs'), [{ id: 'citizens', label: 'For citizens', icon: 'people' }, { id: 'companies', label: 'For companies', icon: 'building' }], { onSelect: id => { location.hash = id; } });
+const tabs = lampBar(document.getElementById('tabs'), [{ id: 'citizens', label: 'Citizens', icon: 'people' }, { id: 'companies', label: 'Companies', icon: 'building' }, { id: 'more', label: 'Method', icon: 'info' }], { onSelect: id => { location.hash = id; } });
 const modeBar = lampBar(document.getElementById('mode'), Object.entries(MODES).map(([id, m]) => ({ id, label: m.name, icon: m.icon })), { onSelect: id => { S.mode = id; renderCitizens(); } });
 const topicBar = lampBar(document.getElementById('topics'), TOPICS.map(t => ({ id: t.id, label: t.name, dot: true, meta: '' })), { onSelect: id => { S.topic = id; renderCitizens(); } });
 const yearEl = document.getElementById('year'), ticksEl = document.getElementById('ticks');
@@ -324,12 +325,12 @@ function renderCitizens() {
   document.getElementById('rank-title').textContent = S.mode === 'gap' ? (S.country ? `Where ${NAMES[S.country]} is most out of tune.` : 'Where the dissonance is loudest.') : (S.country ? `What divides ${NAMES[S.country]} most.` : 'What divides Europeans most.');
   document.getElementById('rank-sub').textContent = `${Y} · ${S.country ? NAMES[S.country] : 'average of 30 countries'}`;
   document.getElementById('ranks').innerHTML = rows.map((x, i) => `<button type="button" class="rowc${x.id === S.topic ? ' on' : ''}" data-t="${x.id}"><span class="i">${i + 1}</span><span class="l"><b><i style="background:${S.country ? colOf(x.id, S.country, k) : colAvg(x.id, k)}"></i>${x.name}</b><span>${M().label(v(x.id))}</span></span><span class="n">${v(x.id)}</span></button>`).join('');
-  document.querySelectorAll('#ranks .rowc').forEach(b => b.addEventListener('click', () => { S.topic = b.dataset.t; renderCitizens(); document.querySelector('#view-citizens .maptile').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); }));
+  document.querySelectorAll('#ranks .rowc').forEach(b => b.addEventListener('click', () => { S.topic = b.dataset.t; openView('citizens'); }));
 }
 
 /* ======================= COMPANIES ======================= */
 const C = { co: 'total', line: 'wind', country: null, note: false, hover: null };
-const coBar = lampBar(document.getElementById('co-list'), COMPANIES.map(c => ({ id: c.id, label: c.name })), { onSelect: id => { C.co = id; C.line = COMPANIES.find(x => x.id === id).lines[0].id; C.note = false; buildLines(); renderCompanies(); } });
+const coBar = lampBar(document.getElementById('co-list'), COMPANIES.map(c => ({ id: c.id, label: c.name, logo: `assets/companies/${c.id}.svg` })), { onSelect: id => { C.co = id; C.line = COMPANIES.find(x => x.id === id).lines[0].id; C.note = false; buildLines(); renderCompanies(); } });
 let lineBar = null;
 function buildLines() { const co = COMPANIES.find(x => x.id === C.co); lineBar = lampBar(document.getElementById('lines'), co.lines.map(l => ({ id: l.id, label: l.name })), { onSelect: id => { C.line = id; C.note = false; renderCompanies(); } }); }
 buildLines();
@@ -380,18 +381,22 @@ function renderCompanies() {
   }
   det.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { C.country = b.dataset.c; renderCompanies(); }));
   document.getElementById('co-rank-title').textContent = `Where ${line.name.toLowerCase()} fits the political climate.`;
+  document.getElementById('co-rank-sub').textContent = `${co.name} · ${line.name} · today`;
   const pick = [...sorted.slice(0, 5), ...sorted.slice(-5).reverse()];
   document.getElementById('co-rows').innerHTML = pick.map((c, i) => `<button type="button" class="rowc${c === C.country ? ' on' : ''}" data-c="${c}"><span class="i">${i < 5 ? i + 1 : CODES.length - i + 5}</span><span class="l"><b><i style="background:${color(F[c].f)}"></i>${NAMES[c]}</b><span>${i < 5 ? 'Best fit' : 'Most friction'}</span></span><span class="n">${F[c].f}</span></button>`).join('');
-  document.querySelectorAll('#co-rows .rowc').forEach(b => b.addEventListener('click', () => { C.country = b.dataset.c; renderCompanies(); document.querySelector('#view-companies .maptile').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); }));
+  document.querySelectorAll('#co-rows .rowc').forEach(b => b.addEventListener('click', () => { C.country = b.dataset.c; openView('companies'); }));
 }
 
 /* ======================= ROUTING ======================= */
+/* open a view and land at the top of the page (used by the rankings in the annex) */
+function openView(v) { if (location.hash === '#' + v) route(); else location.hash = v; scrollTo({ top: 0, behavior: 'auto' }); }
 function route() {
-  const view = location.hash === '#companies' ? 'companies' : 'citizens';
-  for (const v of ['citizens', 'companies']) document.getElementById('view-' + v).hidden = v !== view;
+  const view = location.hash === '#companies' ? 'companies' : location.hash === '#more' ? 'more' : 'citizens';
+  for (const v of ['citizens', 'companies', 'more']) document.getElementById('view-' + v).hidden = v !== view;
   tabs.set(view);
   const sec = document.getElementById('view-' + view); sec.classList.remove('enter'); void sec.offsetWidth; sec.classList.add('enter');
-  if (view === 'citizens') renderCitizens(); else { renderCompanies(); }
+  if (view === 'citizens') renderCitizens(); else if (view === 'companies') renderCompanies(); else { renderCitizens(); renderCompanies(); }
+  if (view === 'more') scrollTo({ top: 0, behavior: 'auto' });
   requestAnimationFrame(() => { tabs.place(); modeBar.place(); topicBar.place(); coBar.place(); lineBar.place(); });
 }
 window.addEventListener('hashchange', route);

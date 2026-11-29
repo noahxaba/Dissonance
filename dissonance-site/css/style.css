@@ -205,6 +205,18 @@ svg.map text { font-family: var(--text); font-weight: 600; font-size: 21px; fill
 .rowc .n { font-family: var(--display); font-weight: 600; font-size: 40px; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .rowc.on .l b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
+/* ---------- Company logos, link cards to the annex ---------- */
+.seg-item .logo { width: 22px; height: 22px; border-radius: 50%; flex: none; display: block; box-shadow: 0 0 0 1px rgba(0,0,0,.06); background: #fff; }
+.illus { font-size: 12px; color: var(--muted); }
+.more-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; background: var(--tile); border-radius: 26px; padding: 22px 26px; color: var(--ink); text-decoration: none; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.more-card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.07); }
+.more-card b { display: block; font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+.more-card span span { display: block; font-size: 14px; color: var(--muted); }
+.more-card > i { font-style: normal; font-size: 30px; line-height: 1; color: var(--soft); }
+.hero-small { padding-block: 48px 0; }
+.annex-co { margin-top: 24px; }
+#view-more .method { padding-top: 40px; }
+
 footer { border-top: 1px solid var(--hair); margin-top: 72px; padding-block: 20px 40px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--faint); font-size: 12px; }
 
@@ -226,5 +238,45 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .nav .wrap { grid-template-columns: auto 1fr; }
   .nav .seg { justify-self: end; }
   .seg-item .lbl-long { display: none; }
+}
+
+/* ---------- Phone: an app-like layout. Tabs move to a bottom bar, less text at once ---------- */
+@media (max-width: 700px) {
+  body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); font-size: 15px; }
+  /* a blur filter on the header would trap the fixed tab bar inside it, so the header is a plain white bar here */
+  header.nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(255,255,255,.97); }
+  .ticks button:nth-child(even) { visibility: hidden; }
+  .nav .wrap { grid-template-columns: 1fr auto; padding-block: 12px; }
+  .nav .sim { display: inline-block; font-size: 11px; font-weight: 600; color: var(--muted-strong); background: var(--tile-2); border-radius: 999px; padding: 4px 10px; }
+  #tabs { position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: block; max-width: none; padding: 5px; border-radius: 22px; background: rgba(240,240,243,.86); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 10px 30px rgba(0,0,0,.12); }
+  #tabs { justify-self: stretch; width: auto; }
+  #tabs .seg-track { width: 100%; }
+  #tabs .seg-item { flex: 1 1 0; flex-direction: column; gap: 3px; min-height: 56px; padding: 7px 4px; font-size: 11.5px; border-radius: 17px; }
+  #tabs .seg-item svg { width: 22px; height: 22px; }
+  #tabs .seg-item:hover { transform: none; background-color: transparent; box-shadow: none; }
+  #tabs .lamp .pool { border-radius: 17px; }
+  .hero { padding-block: 26px 18px; }
+  .hero h1 { font-size: clamp(30px, 8.6vw, 40px); max-width: 16ch; }
+  .hero p { display: none; }
+  .hero .controls { margin-top: 18px; gap: 10px; width: 100%; }
+  .hero .controls .seg { max-width: 100%; }
+  .hero-small { padding-block: 26px 0; }
+  .seg-item { padding: 10px 14px; font-size: 14px; }
+  .maptile { border-radius: 24px; padding: 12px 10px 16px; }
+  .maptile-top { justify-content: flex-start; }
+  .seg.scroll.on-tile, #co-list { width: 100%; }
+  .tile { padding: 22px 18px; gap: 14px; border-radius: 24px; }
+  .tile h2 { font-size: 22px; }
+  .figure b { font-size: 56px; }
+  .tile .note, .maptile-bottom .note, .basis { display: none; }
+  .quote { font-size: 15px; }
+  .more-card { border-radius: 22px; padding: 18px 20px; }
+  .more-card b { font-size: 18px; }
+  .method { padding-block: 32px 28px; }
+  .statement { padding-block: 48px 28px; }
+  .rank-head h2 { font-size: 24px; }
+  .rowc { padding: 12px 0; }
+  .rowc .n { font-size: 30px; }
+  footer { margin-top: 40px; padding-block: 16px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

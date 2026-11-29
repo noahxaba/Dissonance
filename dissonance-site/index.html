@@ -29,9 +29,7 @@
       <span class="intro-word" id="intro-word"></span>
     </div>
     <p class="intro-line">What people ask for. <span>What parliament talks about.</span></p>
-    <button type="button" class="intro-enter" id="intro-enter">Enter</button>
   </div>
-  <p class="intro-hint"><i></i>Click anywhere to begin</p>
 </div>
 
 <header class="nav pad">
@@ -41,7 +39,7 @@
       <span>issonance</span>
     </a>
     <nav class="seg" id="tabs" aria-label="Sections"></nav>
-    <span class="sim">All figures are simulated</span>
+    <span class="sim">Simulated data</span>
   </div>
 </header>
 
@@ -72,15 +70,7 @@
         <article class="tile" id="cit-detail" aria-live="polite"></article>
         <article class="tile" id="cit-trend"></article>
       </div>
-      <section class="method" aria-labelledby="method-title">
-        <h2 id="method-title">How a score is built. <span>Two voices, measured the same way, then compared.</span></h2>
-        <div><h3>What people ask for</h3><p>The share of citizens who name the issue among their top concerns, and where they stand on it, from aggregated public surveys.</p></div>
-        <div><h3>What parliament talks about</h3><p>The share of parliamentary speeches spent on the issue, the position they take and how heated the language is. No member of parliament is ever named.</p></div>
-        <div><h3>The gap</h3><p>0 means parliament debates the issue as much as people care about it. The further it climbs, the further they drift, either by ignoring the issue or by over-debating it.</p></div>
-        <p class="src">Sources planned: national parliamentary records, Eurobarometer, YouGov. Every figure on this page is simulated to show how the tool works, with its sample size and margin of error.</p>
-      </section>
-      <div class="rank-head"><h2 id="rank-title"></h2><p id="rank-sub"></p></div>
-      <div class="rows" id="ranks"></div>
+      <a class="more-card" href="#more"><span><b>How a score is built</b><span>Method, sources and full rankings</span></span><i aria-hidden="true">›</i></a>
     </section>
 
     <!-- ============ FOR COMPANIES ============ -->
@@ -88,7 +78,7 @@
       <div class="hero">
         <h1>Does the political climate <span>fit your plans?</span></h1>
         <p>Pick one of the Hi! PARIS hackathon partners and a business line. The higher a country rises, the more political friction that activity meets there. We describe the climate; we never give advice.</p>
-        <div class="controls"><div class="seg scroll" id="co-list" role="group" aria-label="Company"></div></div>
+        <div class="controls"><div class="seg scroll" id="co-list" role="group" aria-label="Company"></div><span class="illus">Illustrative examples · simulated data</span></div>
       </div>
       <div class="maptile">
         <div class="maptile-top"><div class="seg on-tile" id="lines" role="group" aria-label="Business line"></div></div>
@@ -104,9 +94,28 @@
         <article class="tile" id="co-detail" aria-live="polite"></article>
         <article class="tile" id="co-signals"></article>
       </div>
+      <a class="more-card" href="#more"><span><b>Full rankings</b><span>Every country, best fit to most friction</span></span><i aria-hidden="true">›</i></a>
+    </section>
+
+    <!-- ============ ANNEX: METHOD AND RANKINGS ============ -->
+    <section id="view-more" hidden>
+      <div class="hero hero-small">
+        <h1>Behind <span>the map.</span></h1>
+      </div>
+      <section class="method tile-flat" aria-labelledby="method-title">
+        <h2 id="method-title">How a score is built. <span>Two voices, measured the same way, then compared.</span></h2>
+        <div><h3>What people ask for</h3><p>The share of citizens who name the issue among their top concerns, and where they stand on it, from aggregated public surveys.</p></div>
+        <div><h3>What parliament talks about</h3><p>The share of parliamentary speeches spent on the issue, the position they take and how heated the language is. No member of parliament is ever named.</p></div>
+        <div><h3>The gap</h3><p>0 means parliament debates the issue as much as people care about it. The further it climbs, the further they drift, either by ignoring the issue or by over-debating it.</p></div>
+        <p class="src">Sources planned: national parliamentary records, Eurobarometer, YouGov. Every figure on this page is simulated to show how the tool works, with its sample size and margin of error.</p>
+      </section>
+      <div class="rank-head"><h2 id="rank-title"></h2><p id="rank-sub"></p></div>
+      <div class="rows" id="ranks"></div>
+      <div class="annex-co">
       <div class="statement"><p>Laws rarely surprise those who listen early. <span>Dissonance shows where the debate is turning, country by country.</span></p></div>
-      <div class="rank-head"><h2 id="co-rank-title"></h2><p>Click a country to see its details.</p></div>
+      <div class="rank-head"><h2 id="co-rank-title"></h2><p id="co-rank-sub"></p></div>
       <div class="rows" id="co-rows"></div>
+      </div>
     </section>
   </div>
 </main>
