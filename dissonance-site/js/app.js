@@ -15,9 +15,9 @@ const NOLABEL = new Set(['LUX','MLT','SVN','BEL','CYP']);
 Object.assign(GEO.anchors, { EST: [652, 318], LVA: [656, 370], LTU: [628, 426], HUN: [600, 652], SVK: [588, 590], CZE: [503, 579], DEU: [424, 530] });
 const SCALE = ['--s0','--s1','--s2','--s3','--s4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
 /* one continuous colour ramp from 0 (in tune) to 1 (full dissonance); scores are stored 0-100 and shown 0-1 */
-/* Citizens: one continuous scale from green (0, in tune) to red (1, far apart). Companies keep a warm scale. */
-const RAMP = ['#34A86A', '#9CCB6B', '#F2CF5B', '#EE8F4E', '#D6463E'];
-const WARM = ['#EFEDE8', '#F7DDB9', '#F5B47F', '#EC8361', '#D6463E'];
+/* One continuous scale everywhere: green (0) to white (middle) to red (1). */
+const RAMP = ['#1F9A58', '#8FD0A6', '#F7F6F3', '#F2A19B', '#D33A33']; /* green → white → red */
+const WARM = RAMP; /* companies use the same green → white → red scale */
 function ramp(t, P = RAMP) { t = clamp(t, 0, 1) * (P.length - 1); const i = Math.min(P.length - 2, Math.floor(t)), f = t - i, a = P[i], b = P[i + 1];
   const ch = (h, k) => parseInt(h.slice(1 + 2 * k, 3 + 2 * k), 16); return '#' + [0, 1, 2].map(k => Math.round(ch(a, k) + (ch(b, k) - ch(a, k)) * f).toString(16).padStart(2, '0')).join(''); }
 const RAMP_CSS = `linear-gradient(90deg, ${RAMP.join(', ')})`;
