@@ -322,3 +322,4 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   footer { margin-top: 40px; padding-block: 16px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.figure b small { font-size: 28px; letter-spacing: -0.02em; color: var(--soft); }

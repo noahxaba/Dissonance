@@ -352,14 +352,15 @@ function renderCitizens() {
 
 /* ======================= REAL DATA: IMMIGRATION (computed by the team) ======================= */
 /* Aggregates from js/immigration-data.js: France, Italy and the United Kingdom, one 2025 vote each.
-   Emotion modes compare YouTube comments with parliamentary speeches (Wasserstein distance, 0 to 1, shown x100).
-   Political alignment = survey support minus parliamentary support, in percentage points. */
+   Polarisation = share of texts with a strongly charged tone (valence below 0.3 or above 0.7, the three lowest
+   and three highest of the ten bins), YouTube comments against parliamentary speeches, in %.
+   Alignment = | survey support − parliamentary support |, in percentage points. */
 const REAL = typeof IMMIGRATION_2025 !== 'undefined' ? IMMIGRATION_2025 : null;
 const REAL_TOPIC = 'immigration';
-const RMODES = { align: { name: 'Alignment', icon: 'split' }, emotion: { name: 'Emotional gap', icon: 'gap' } };
-/* Emotional gap = (valence gap + arousal gap) / 2. Each gap is a Wasserstein-1 distance between two score
-   distributions on a 0 to 1 scale, so it already lies between 0 and 1, and so does their average. */
-const emoGap = d => (d.metrics.valence.gap.median + d.metrics.arousal.gap.median) / 2;
+const RMODES = { align: { name: 'Alignment', icon: 'split' }, emotion: { name: 'Polarisation', icon: 'gap' } };
+const charged = h => 100 * (h[0] + h[1] + h[2] + h[7] + h[8] + h[9]);
+const polPub = d => charged(d.metrics.valence.youtube), polParl = d => charged(d.metrics.valence.parliament);
+const pct = v => Math.round(v) + '%';
 function isReal() { return !!REAL && S.topic === REAL_TOPIC; }
 const GREENS = ['#B8EBC6', '#7ED99A', '#30D158', '#1E9E44'], NODATA = '#D1D1D6';
 const tier = v => Math.min(3, Math.floor(v / 5));
@@ -369,22 +370,22 @@ const pp = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
 function realVal(c) {
   const d = REAL[c]; if (!d) return null;
   if (S.rmode === 'align') return Math.abs(d.political.surveySupport - parlSupport(d.political));
-  return emoGap(d) * 100;
+  return polPub(d);
 }
 function realColor(c) {
   const v = realVal(c); if (v === null) return NODATA;
-  return ramp(v / 25); /* real gaps are small: full colour is reached at 0.25 */
+  return S.rmode === 'align' ? ramp(v / 25) : ramp(v / 60); /* full colour at 25 points apart, or 60% charged */
 }
 function realTag(c) {
   const d = REAL[c]; if (!d) return 'No real data yet';
   if (S.rmode === 'align') return d.political.surveySupport >= parlSupport(d.political) ? 'Public more in favour' : 'Parliament more in favour';
-  const m = d.metrics, tone = m.valence.meanDifference >= 0 ? 'more positive' : 'more negative', heat = m.arousal.meanDifference >= 0 ? 'more heated' : 'calmer';
-  return `Public ${tone}, ${heat}`;
+  const a = polPub(d), b = polParl(d), r = a / b;
+  return r >= 1.5 ? `${r.toFixed(1).replace('.0', '')}× more than parliament` : r <= 0.67 ? 'Less than parliament' : 'Close to parliament';
 }
-const realLabel = v => f2(v);
+const realLabel = v => S.rmode === 'align' ? Math.round(v) + ' pts' : pct(v);
 const REAL_LEDE = {
-  align: 'Real data on immigration. Do people support restrictions as much as their MPs voted for them? 0 means they agree, 1 means they are completely apart.',
-  emotion: 'Real data on immigration. Do people and MPs speak about the same vote with the same emotion? 0 means the same tone and intensity, 1 means completely different.'
+  align: 'Real data on immigration. Do people support tougher measures as much as their MPs voted for them? The number is the distance between the two, in percentage points.',
+  emotion: 'Real data on immigration. How polarised is the debate? Share of YouTube comments with a strongly negative or strongly positive tone, around the same vote as parliament.'
 };
 function realChip() {
   const c = S.hover || S.country, el = document.getElementById('cit-chip');
@@ -393,7 +394,7 @@ function realChip() {
     if (!d) return chip(el, `${NAMES[c]} · Immigration`, '–', 'No real data yet', 'Real data covers France, Italy and the United Kingdom.', NODATA);
     const m = d.metrics, g = S.rmode !== 'align';
     chip(el, `${NAMES[c]} · Immigration · ${fdate(d.date)}`, realLabel(v), realTag(c), S.hover && S.hover !== S.country ? `${HOVER ? 'Click' : 'Tap'} for details.` : 'Selected.', realColor(c),
-      g ? `<span class="c-hint">Tone ${m.valence.gap.median.toFixed(2)} · intensity ${m.arousal.gap.median.toFixed(2)}</span>` : `<span class="c-hint">${Math.round(d.political.surveySupport)}% of the public vs ${Math.round(parlSupport(d.political))}% of MPs</span>`);
+      g ? `<span class="c-hint">${pct(polPub(d))} of comments vs ${pct(polParl(d))} of speeches strongly charged</span>` : `<span class="c-hint">${Math.round(d.political.surveySupport)}% of the public vs ${Math.round(parlSupport(d.political))}% of MPs</span>`);
   } else chip(el, 'Immigration · 2025 votes', '3', 'countries with real data', `France, Italy and the United Kingdom. ${HOVER ? 'Hover' : 'Tap'} one.`, '#E3E3E8');
 }
 /* paired histogram: YouTube comments (solid) vs parliamentary speeches (outlined), ten score bins from 0 to 1 */
@@ -418,16 +419,16 @@ const histLegend = '<div class="hist-legend"><span><i class="k-yt"></i>YouTube c
 function renderReal() {
   const rm = S.rmode; modeBar.set(rm);
   document.getElementById('mode-lede').textContent = REAL_LEDE[rm];
-  document.getElementById('cit-legend').innerHTML = `<span>0 · ${rm === 'align' ? 'aligned' : 'same emotion'}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>0.25 and more</span><span class="nodata"><i></i>No real data</span>`;
+  document.getElementById('cit-legend').innerHTML = `<span>${rm === 'align' ? '0 pts · aligned' : '0% · calm'}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>${rm === 'align' ? '25 pts and more' : '60% and more charged'}</span><span class="nodata"><i></i>No real data</span>`;
   ensureCitMap();
   if (S.country && !REAL[S.country]) S.country = null;
-  citMap.paint(realVal, S.country, c => realColor(c), { scale: rm === 'align' ? 3 : 4, label: realLabel }); realChip();
+  citMap.paint(realVal, S.country, c => realColor(c), { scale: rm === 'align' ? 3 : 1.5, label: realLabel }); realChip();
   const det = document.getElementById('cit-detail'), tr = document.getElementById('cit-trend');
   const have = Object.keys(REAL);
   if (!S.country) {
     const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${realColor(c)}"></i>${realLabel(realVal(c))}</b></button>`;
     swap(det, `<h2>Immigration <span>with real data, 2025.</span></h2>
-      <p class="quote">${rm === 'align' ? 'For each country we compare public support for tougher immigration measures with how MPs voted on them.' : 'For each country we compare comments posted on YouTube around one immigration vote with the speeches made in parliament on that vote.'}</p>
+      <p class="quote">${rm === 'align' ? 'For each country we compare public support for tougher immigration measures with how MPs voted on them.' : 'For each country: the share of YouTube comments with a strongly charged tone, posted around one immigration vote.'}</p>
       <div class="list">${have.sort((a, b) => Math.abs(realVal(b)) - Math.abs(realVal(a))).map(li).join('')}</div>
       <p class="note">Other countries show no real data yet. Other issues on this map are simulated.</p>`, 'real-eu' + rm);
   } else {
@@ -437,7 +438,7 @@ function renderReal() {
       const ps = parlSupport(p);
       const srcs = (p.surveys || [{ label: p.surveyLabel, support: p.surveySupport, url: p.surveyUrl }]).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} (${s.support}%)</a>`).join(' · ');
       const votes = (p.measures || [{ label: p.proposal, for: p.votesFor, against: p.votesAgainst, url: p.voteUrl }]).map(m => `<a href="${m.url}" target="_blank" rel="noopener">${m.label} (${m.for} for, ${m.against} against)</a>`).join(' · ');
-      body = `<div class="figure"><b>${f2(v)}</b><span>alignment gap, from 0 to 1</span></div>
+      body = `<div class="figure"><b>${Math.round(v)}<small> pts</small></b><span>between the public and its MPs</span></div>
         <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
         <div class="cmp">
           <div><div class="cmp-label"><span>The public in favour</span><b>${Math.round(p.surveySupport)}%</b></div><div class="track"><i class="fill" style="width:${p.surveySupport}%;background:var(--ink)"></i></div></div>
@@ -445,9 +446,13 @@ function renderReal() {
         <p class="srcline"><b>Survey:</b> ${srcs}</p><p class="srcline"><b>Vote${p.measures ? 's' : ''}:</b> ${votes}</p>
         <p class="note">${p.note}</p>`;
     } else {
-      body = `<div class="figure"><b>${f2(v)}</b><span>emotional gap, from 0 to 1</span></div>
+      const pp2 = polParl(d);
+      body = `<div class="figure"><b>${pct(v)}</b><span>of public comments have a strongly charged tone</span></div>
         <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
-        <p class="srcline"><b>How it is built:</b> (tone gap ${d.metrics.valence.gap.median.toFixed(2)} + intensity gap ${d.metrics.arousal.gap.median.toFixed(2)}) / 2. Each part comes with its own 95% interval below.</p>
+        <div class="cmp">
+          <div><div class="cmp-label"><span>YouTube comments, strongly charged</span><b>${pct(v)}</b></div><div class="track"><i class="fill" style="width:${v}%;background:var(--ink)"></i></div></div>
+          <div><div class="cmp-label"><span>Speeches in parliament, strongly charged</span><b>${pct(pp2)}</b></div><div class="track"><i class="fill" style="width:${pp2}%;background:#A1A1A6"></i></div></div></div>
+        <p class="srcline"><b>Strongly charged:</b> a tone score below 0.3 (very negative) or above 0.7 (very positive), the outer bars of the first chart below.</p>
         <p class="basis">Vote of ${fdate(d.date)} · <b>${d.n_speeches}</b> parliamentary excerpts · <b>${d.n_comments}</b> comments with detected emotion on <b>${d.n_videos}</b> videos</p>
         ${histLegend}${hist('valence', d)}${hist('arousal', d)}`;
     }
@@ -461,9 +466,9 @@ function renderReal() {
       <p class="quote">Gap = | share of the public in favour − share of MPs who voted in favour |, both as a fraction of 1. 0 means the public and its MPs agree exactly.</p>
       <p class="quote">The United Kingdom is a direct match: a cap on arrivals, and a vote on a cap on visas. France and Italy use broader questions, so read them as an estimate.</p>
       <p class="note">Never used to rate a party or a member of parliament.</p>`
-    : `<h2>How we measure it. <span>One number, two parts.</span></h2>
-      <p class="quote">Every comment and every speech gets two scores from 0 to 1: its tone (valence, negative to positive) and its intensity (arousal, calm to heated).</p>
-      <p class="quote">For each score we measure how far apart the public and parliament are, from 0 (identical) to 1. The emotional gap is the average of the two: (tone gap + intensity gap) / 2.</p>
+    : `<h2>How we measure it. <span>Calm or charged.</span></h2>
+      <p class="quote">A text model gives every comment and every speech a tone score from 0 (very negative) to 1 (very positive). A calm, factual text sits near the middle.</p>
+      <p class="quote">Polarisation is the share of texts far from the middle: below 0.3 or above 0.7. The more texts at the extremes, the more polarised the debate.</p>
       <p class="note">Scores come from a published multilingual text model. They describe the texts, not what a whole country feels.</p>`, 'real-how' + rm);
 }
 
