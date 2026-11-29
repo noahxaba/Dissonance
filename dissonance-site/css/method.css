@@ -64,3 +64,9 @@ a.seg-item { text-decoration: none; }
   .stat b { font-size: 38px; }
   .three { margin: 24px 0 22px; }
 }
+
+/* maths steps */
+.steps.math li { line-height: 1.55; }
+.eq { margin: 10px 0 4px; padding: 10px 14px; background: #fff; border-radius: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.7; color: var(--ink); overflow-x: auto; }
+.eq i { font-style: italic; }
+@media (max-width: 700px) { .eq { font-size: 12.5px; } }

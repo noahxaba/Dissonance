@@ -40,7 +40,7 @@
     </a>
     <nav class="seg" id="tabs" aria-label="Sections"></nav>
     <div class="nav-end">
-      <span class="sim">Simulated data, except immigration</span>
+      <span class="sim">Demo · immigration <b>real</b>, other issues <b>simulated</b></span>
       <a class="partner" href="https://hi-paris.fr/" target="_blank" rel="noopener" aria-label="Hi! PARIS, the AI for society centre of HEC Paris and Institut Polytechnique de Paris"><img src="assets/partners/hi-paris.png" alt="Hi! PARIS" width="184" height="120"></a>
     </div>
   </div>
@@ -56,7 +56,7 @@
         <div class="controls"><div class="seg scroll" id="mode" role="group" aria-label="What the map shows"></div></div>
       </div>
       <div class="maptile">
-        <span class="simbadge" id="cit-badge">Simulated data</span>
+        <div class="flags"><span class="simbadge" id="cit-badge">Simulated</span><a class="howlink" href="method.html">How did we do it? ›</a></div>
         <div class="maptile-top"><div class="seg scroll on-tile" id="topics" role="group" aria-label="Issues"></div></div>
         <div class="stage3d" id="cit-stage" role="img" aria-label="Tilted relief map of Europe: each country is raised by its score"></div>
         <div class="chip" id="cit-chip" aria-live="polite"></div>
@@ -85,11 +85,12 @@
       </div>
       <div class="maptile">
         <div class="maptile-top"><div class="seg on-tile" id="lines" role="group" aria-label="Business line"></div></div>
+        <div class="flags"><span class="simbadge sim">SIMULATED · demo version, to be replaced by real data</span><a class="howlink" href="method.html">How did we do it? ›</a></div>
         <div class="stage3d" id="co-stage" role="img" aria-label="Tilted relief map of Europe: each country is raised by its political friction score"></div>
         <div class="chip" id="co-chip" aria-live="polite"></div>
         <div class="maptile-bottom">
           <span class="note">Political friction combines the tone of parliament and public support for the activity.</span>
-          <div class="legend"><span>Supportive</span><span class="bar"><i style="background:var(--s0)"></i><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i></span><span>Hostile</span></div>
+          <div class="legend"><span>0 · supportive</span><span class="bar grad" style="background:linear-gradient(90deg, #EFEDE8, #F7DDB9, #F5B47F, #EC8361, #D6463E)"></span><span>1 · hostile</span></div>
         </div>
       </div>
       <div class="duo">

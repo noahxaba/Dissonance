@@ -51,7 +51,7 @@
       <div class="three">
         <div><b>Attention</b><span>Share of speeches on an issue, against the share of people who call it a priority.</span></div>
         <div><b>Position</b><span>For, against or neutral on a fixed proposal, such as “reduce immigration”.</span></div>
-        <div><b>Temperature</b><span>How positive and how heated the language is (valence and arousal).</span></div>
+        <div><b>Emotional gap</b><span>Do people and MPs speak about it with the same tone and the same intensity?</span></div>
       </div>
       <a class="cta big" href="index.html">Open the map</a>
     </section>
@@ -94,20 +94,51 @@
       <ol class="steps">
         <li><b>One vote per country.</b> France, 8 July 2025 (detention of convicted foreigners). Italy, 15 May 2025 (the Albania centres). United Kingdom, 12 May 2025 (a binding cap on visas).</li>
         <li><b>Two sets of texts.</b> The speeches made on that vote, and 1,480 YouTube comments posted in the week before and after it, kept only when they express emotion.</li>
-        <li><b>Temperature.</b> Every text scored for valence and arousal by a published multilingual model (XLM-RoBERTa). We then compare the two distributions and give the gap with a 95% interval.</li>
-        <li><b>Political alignment.</b> Public support in YouGov surveys minus the share of MPs who voted in favour, in percentage points.</li>
+        <li><b>Emotional gap.</b> Every text scored for tone (valence) and intensity (arousal) by a published multilingual model. We compare the public and parliament on each, then average the two.</li>
+        <li><b>Alignment.</b> The distance between public support in YouGov surveys and the share of MPs who voted in favour.</li>
       </ol>
       <p class="aside">Limits we state openly: Germany is missing on the parliament side, the UK has only six speeches on its vote, comments are not a sample of a whole country, and France and Italy compare broader survey questions with specific votes.</p>
     </section>
 
-    <!-- 5. Simulated method -->
+
+    <!-- 4. The maths -->
     <section class="m-block">
       <p class="num">04</p>
+      <h2>The maths, step by step.</h2>
+      <p>Vitor built the immigration pipeline. Here is every step, in order. <b>Every score on the map runs from 0 to 1</b>, real or simulated.</p>
+      <ol class="steps math">
+        <li><b>Keep only emotional comments.</b> A zero-shot classifier (mDeBERTa, natural language inference) reads each YouTube comment. We keep it only if the model is at least 70% sure it expresses an emotion.
+          <div class="eq">keep the comment &nbsp;if&nbsp; P(emotion) ≥ 0.70</div></li>
+        <li><b>Score tone and intensity.</b> A published multilingual model (XLM-RoBERTa Large, Mendes &amp; Martins) gives every text two scores between 0 and 1: valence (negative to positive) and arousal (calm to heated). Speeches are cut into blocks of about 85 tokens, and each block counts in proportion to its length.</li>
+        <li><b>Turn scores into a profile.</b> The 0 to 1 range is split into 10 equal bins (0 to 0.1, 0.1 to 0.2, and so on). Each side, public and parliament, becomes a share of texts per bin.</li>
+        <li><b>Do not let one video dominate.</b> Comments come in groups, one per video. A hierarchical Bayesian model handles this, and every video weighs the same.
+          <div class="eq">country profile ~ Dirichlet(1, …, 1)<br>profile of video <i>v</i> ~ Dirichlet(κ × country profile)<br>κ ~ log-normal, median 10, log standard deviation 1</div>
+          We draw 6,000 possible country profiles from this model (convergence check: R-hat at most 1.021). We also rerun it with κ medians of 3 and 30 to check the result does not hinge on that choice.</li>
+        <li><b>Measure the distance.</b> For each draw we compute the Wasserstein-1 distance between the public profile and the parliament profile: how far, on average, you would have to move the texts on the 0 to 1 scale to turn one profile into the other.
+          <div class="eq">W = 0.1 × Σ<sub>k=1…9</sub> | F<sub>public</sub>(k) − F<sub>parliament</sub>(k) |</div>
+          F(k) is the share of texts below bin boundary k. We report the median of the 6,000 values and the 95% credible interval. The direction (who is more positive, who is more heated) is kept separately as the signed difference of means.</li>
+        <li><b>One emotional gap.</b> We combine the two distances into the single number shown on the map.
+          <div class="eq">Emotional gap = ( W<sub>tone</sub> + W<sub>intensity</sub> ) / 2</div></li>
+        <li><b>Alignment.</b> Public support from YouGov surveys against the share of MPs who voted in favour.
+          <div class="eq">Alignment gap = | public in favour − MPs in favour | &nbsp;(both as fractions of 1)</div></li>
+      </ol>
+      <h3 class="sub">Why everything lands between 0 and 1.</h3>
+      <div class="cards">
+        <div><b>Emotional gap</b><span>Both scores already live on a 0 to 1 scale, so the furthest two profiles can be is 1. The average of two numbers between 0 and 1 stays between 0 and 1. No rescaling needed.</span></div>
+        <div><b>Alignment gap</b><span>Percentages are divided by 100. 41% of the public against 23% of MPs gives |0.41 − 0.23| = 0.18.</span></div>
+        <div><b>Simulated scores</b><span>The demo indicators are built on a 0 to 100 scale and divided by 100, so they read the same way.</span></div>
+      </div>
+      <p class="aside">How to read it: 0 means the two voices match exactly, 1 means they are as far apart as possible. Real gaps are small (France 0.07, Italy 0.06, United Kingdom 0.11 for the emotional gap), so the map reaches its darkest colour at 0.25.</p>
+    </section>
+
+    <!-- 5. Simulated method -->
+    <section class="m-block">
+      <p class="num">05</p>
       <h2>How the map works today.</h2>
       <p>On the map, <b>immigration shows our real data</b> for France, Italy and the United Kingdom, marked “Real data”. To show the full product, every other issue uses simulated figures for 30 countries and 30 years, built the way real ones would be and marked “Simulated”.</p>
       <div class="cards">
-        <div><b>Representation gap, 0 to 100</b><span>Distance between the share of people who care about an issue and the share of speeches on it. Red when parliament ignores the issue, blue when it over-debates it.</span></div>
-        <div><b>Polarisation, 0 to 100</b><span>How split citizens are between for, against and undecided on a fixed proposal.</span></div>
+        <div><b>Representation gap, 0 to 1</b><span>Distance between the share of people who care about an issue and the share of speeches on it. The darker the colour, the further apart they are.</span></div>
+        <div><b>Polarisation, 0 to 1</b><span>How split citizens are between for, against and undecided on a fixed proposal.</span></div>
         <div><b>Political friction for companies</b><span>Tone of parliament on an activity combined with public support for it. A description of the climate, never advice.</span></div>
       </div>
       <p class="aside">Every simulated figure is labelled as such and shown with a sample size and a margin of error, so the product already behaves as it would with real data. Replacing them means running the immigration pipeline on more issues, countries and votes.</p>

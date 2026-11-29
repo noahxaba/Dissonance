@@ -14,11 +14,18 @@ const NOLABEL = new Set(['LUX','MLT','SVN','BEL','CYP']);
 /* nudge label anchors that collide on the tilted map */
 Object.assign(GEO.anchors, { EST: [652, 318], LVA: [656, 370], LTU: [628, 426], HUN: [600, 652], SVK: [588, 590], CZE: [503, 579], DEU: [424, 530] });
 const SCALE = ['--s0','--s1','--s2','--s3','--s4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
-const color = s => SCALE[Math.min(4, Math.floor(s / 20))];
+/* one continuous colour ramp from 0 (in tune) to 1 (full dissonance); scores are stored 0-100 and shown 0-1 */
+const RAMP = ['#EFEDE8', '#F7DDB9', '#F5B47F', '#EC8361', '#D6463E'];
+function ramp(t) { t = clamp(t, 0, 1) * (RAMP.length - 1); const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i, a = RAMP[i], b = RAMP[i + 1];
+  const ch = (h, k) => parseInt(h.slice(1 + 2 * k, 3 + 2 * k), 16); return '#' + [0, 1, 2].map(k => Math.round(ch(a, k) + (ch(b, k) - ch(a, k)) * f).toString(16).padStart(2, '0')).join(''); }
+const RAMP_CSS = `linear-gradient(90deg, ${RAMP.join(', ')})`;
+const color = s => ramp(s / 100);
+const f2 = v => (v / 100).toFixed(2), sf2 = v => (v > 0 ? '+' : v < 0 ? '−' : '') + (Math.abs(v) / 100).toFixed(2);
+const legend01 = (lo, hi) => `<span>0 · ${lo}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>1 · ${hi}</span>`;
 const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const IG = ['--ig1','--ig2','--ig3','--ig4'].map(cssv), OV = ['--ov1','--ov2','--ov3','--ov4'].map(cssv), TUNE = cssv('--tune');
 /* representation gap colour: in tune below 20, then red when parliament ignores the issue, blue when it over-debates it */
-const gapColor = (s, under) => s < 20 ? TUNE : (under ? IG : OV)[Math.min(3, Math.floor((s - 20) / 20))];
+const gapColor = (s, under) => color(s);
 const HOVER = matchMedia('(hover: hover)').matches;
 const fmt = n => n.toLocaleString('en-GB');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -65,14 +72,14 @@ for (const t of TOPICS) {
   }
 }
 const MODES = {
-  gap: { name: 'Representation gap', short: 'Gap', icon: 'gap', lede: 'Pick an issue and slide through thirty years. The higher a country rises, the further its parliament drifts from its citizens: red where it ignores the issue, blue where it over-debates it.', label: s => s < 20 ? 'In tune' : s < 40 ? 'Slightly out of tune' : s < 60 ? 'Out of tune' : s < 80 ? 'Badly out of tune' : 'Deeply out of tune', data: GAP, unit: 'gap score, out of 100' },
-  pol: { name: 'Polarisation', short: 'Polarisation', icon: 'split', lede: 'Pick an issue and slide through thirty years. The higher a country rises, the more its citizens are split into opposite camps.', label: s => s < 20 ? 'Consensus' : s < 40 ? 'Mostly agreed' : s < 60 ? 'Split' : s < 80 ? 'Polarised' : 'Deeply polarised', data: POL, unit: 'polarisation score, out of 100' }
+  gap: { name: 'Representation gap', short: 'Gap', icon: 'gap', lede: 'Pick an issue and slide through thirty years. Each score runs from 0 (parliament in tune with its citizens) to 1 (full dissonance). The higher and darker a country, the bigger the gap.', label: s => s < 20 ? 'In tune' : s < 40 ? 'Slightly out of tune' : s < 60 ? 'Out of tune' : s < 80 ? 'Badly out of tune' : 'Deeply out of tune', data: GAP, unit: 'gap score, from 0 to 1' },
+  pol: { name: 'Polarisation', short: 'Polarisation', icon: 'split', lede: 'Pick an issue and slide through thirty years. The higher a country rises, the more its citizens are split into opposite camps.', label: s => s < 20 ? 'Consensus' : s < 40 ? 'Mostly agreed' : s < 60 ? 'Split' : s < 80 ? 'Polarised' : 'Deeply polarised', data: POL, unit: 'polarisation score, from 0 to 1' }
 };
 function basis(seed, k) {
   const sp = Math.round((250 + rnd(seed + 'n' + k) * 2600) * (0.45 + 0.55 * k / NOW)), resp = Math.round(520 + rnd(seed + 'r' + k) * 1100);
   return { sp, resp, m: Math.round(clamp(1.5 + 150 / Math.sqrt(sp), 2, 14)) };
 }
-const basisLine = (b, unit) => `<p class="basis">Based on <b>${fmt(b.sp)}</b> ${unit} and <b>${fmt(b.resp)}</b> survey respondents · ±${b.m} points${b.m >= 10 ? '<span class="lowconf">Low confidence</span>' : ''}</p>`;
+const basisLine = (b, unit) => `<p class="basis">Based on <b>${fmt(b.sp)}</b> ${unit} and <b>${fmt(b.resp)}</b> survey respondents · ±${(b.m / 100).toFixed(2)}${b.m >= 10 ? '<span class="lowconf">Low confidence</span>' : ''}</p>`;
 const COMPANIES = [
   { id:'total', name:'TotalEnergies', lines:[ { id:'wind', name:'Offshore wind', topic:'energy', base:28 }, { id:'lng', name:'LNG & gas', topic:'energy', base:62 }, { id:'ev', name:'EV charging', topic:'energy', base:34 } ] },
   { id:'vinci', name:'Vinci', lines:[ { id:'motorways', name:'Motorways', topic:'cost', base:58 }, { id:'airports', name:'Airports', topic:'energy', base:50 }, { id:'lowcarbon', name:'Low-carbon build', topic:'housing', base:26 } ] },
@@ -170,7 +177,7 @@ class Map3D {
   updateLabels() { const narrow = this.w < 560; for (const c in this.labels) { const l = this.labels[c], hot = c === this.hover || (!this.hover && c === this.selected); l.classList.toggle('hot', hot); l.classList.toggle('dim', !!this.hover && !hot); const v = this.state[c].v; l.classList.toggle('off', v === null || (narrow && !(this.top && this.top.has(c)))); l.firstChild.innerHTML = hot ? `<b>${NAMES[c]}</b>${v === null ? '' : v}` : (v === null ? '' : v); } }
   /* o.scale stretches small values (real data); o.label formats the label; a null value means no data: flat, grey, no label */
   paint(valueOf, selected, colorOf = (c, v) => color(v), o = {}) { this.selected = selected; const sc = o.scale || 1, mag = c => { const v = valueOf(c); return v === null ? -1 : Math.abs(v); };
-    for (const c of CODES) { const v = valueOf(c), s = this.state[c]; s.v = v === null ? null : (o.label ? o.label(v) : v); s.th = v === null ? 2 : 5 + Math.abs(v) * 0.72 * sc; s.tcol = new THREE.Color(colorOf(c, v)).convertSRGBToLinear(); }
+    for (const c of CODES) { const v = valueOf(c), s = this.state[c]; s.v = v === null ? null : (o.label ? o.label(v) : f2(v)); s.th = v === null ? 2 : 5 + Math.abs(v) * 0.72 * sc; s.tcol = new THREE.Color(colorOf(c, v)).convertSRGBToLinear(); }
     this.top = new Set([...CODES].sort((a, b) => mag(b) - mag(a)).slice(0, 6)); this.updateLabels(); }
   frame(t) {
     const k = REDUCED ? 1 : 0.1;
@@ -195,23 +202,23 @@ class MapFlat {
     for (const c of CODES) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', GEO.countries[c]); p.setAttribute('class', 'c'); p.addEventListener('click', () => onPick(c)); p.addEventListener('pointerenter', () => onHover(c)); p.addEventListener('pointerleave', () => onHover(null)); svg.appendChild(p); this.shapes[c] = p; }
     for (const c of CODES) { if (NOLABEL.has(c)) continue; const t = document.createElementNS(NS, 'text'); const [x, y] = GEO.anchors[c]; t.setAttribute('x', x); t.setAttribute('y', y); svg.appendChild(t); this.texts[c] = t; }
   }
-  paint(valueOf, selected, colorOf = (c, v) => color(v), o = {}) { for (const c of CODES) { const v = valueOf(c); this.shapes[c].style.fill = colorOf(c, v); this.shapes[c].classList.toggle('sel', c === selected); if (this.texts[c]) this.texts[c].textContent = v === null ? '' : (o.label ? o.label(v) : v); } }
+  paint(valueOf, selected, colorOf = (c, v) => color(v), o = {}) { for (const c of CODES) { const v = valueOf(c); this.shapes[c].style.fill = colorOf(c, v); this.shapes[c].classList.toggle('sel', c === selected); if (this.texts[c]) this.texts[c].textContent = v === null ? '' : (o.label ? o.label(v) : f2(v)); } }
 }
 
 /* ---------- Helpers ---------- */
 function countUp(el, from, to) {
-  if (REDUCED || from === to) { el.textContent = to; return; }
+  if (REDUCED || from === to) { el.textContent = f2(to); return; }
   const t0 = performance.now();
-  (function step(t) { const p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 4); el.textContent = Math.round(from + (to - from) * e); if (p < 1) requestAnimationFrame(step); })(t0);
+  (function step(t) { const p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 4); el.textContent = f2(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); })(t0);
 }
 function swap(el, html, key) {
-  const old = el.querySelector('[data-count]'), from = old ? Number(old.textContent) || 0 : 0;
+  const old = el.querySelector('[data-count]'), from = old ? Math.round(Number(old.textContent) * 100) || 0 : 0;
   el.innerHTML = html;
   el.querySelectorAll('[data-count]').forEach(n => countUp(n, from, Number(n.dataset.count)));
   if (!REDUCED && el.dataset.key !== key) el.animate([{ opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)' });
   el.dataset.key = key;
 }
-function chip(el, name, v, label, hint, col, extra = '') { el.innerHTML = `<span class="c-name">${name}</span><div class="c-row"><span class="c-val">${v}</span><span class="c-tag" style="background:${col || color(v)}">${label}</span></div>${extra}<span class="c-hint">${hint}</span>`; }
+function chip(el, name, v, label, hint, col, extra = '') { el.innerHTML = `<span class="c-name">${name}</span><div class="c-row"><span class="c-val">${typeof v === 'number' ? f2(v) : v}</span><span class="c-tag" style="background:${col || color(v)}">${label}</span></div>${extra}<span class="c-hint">${hint}</span>`; }
 function duet(people, parl) { const max = Math.max(40, people, parl); return `<div class="duet"><div><div class="dl"><span>People ask for it</span><b>${people}%</b></div><div class="bar"><i style="width:${people / max * 100}%;background:var(--ink)"></i></div></div><div><div class="dl"><span>Parliament talks about it</span><b>${parl}%</b></div><div class="bar"><i style="width:${parl / max * 100}%;background:#A1A1A6"></i></div></div></div>`; }
 function splitMini([fr, ag, un]) { return `<div class="duet"><div><div class="dl"><span>For · against · undecided</span><b>${fr} · ${ag} · ${un}%</b></div><div class="bar" style="display:flex;gap:2px;background:none"><i style="width:${fr}%;background:var(--ink)"></i><i style="width:${ag}%;background:#A1A1A6"></i><i style="width:${un}%;background:#DCDCE1"></i></div></div></div>`; }
 function chart(traj, k, colorFn = v => color(v), band = null) {
@@ -223,9 +230,9 @@ function chart(traj, k, colorFn = v => color(v), band = null) {
     ${band ? `<path d="M ${band[1].map((v, i) => `${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(' L ')} L ${band[0].map((v, i) => `${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).reverse().join(' L ')} Z" fill="#1D1D1F" fill-opacity=".06"/>` : `<path d="M ${pts[0]} L ${pts.join(' L ')} L ${xs(traj.length - 1)},${h - bot} L ${xs(0)},${h - bot} Z" fill="url(#ar)"/>`}
     <polyline points="${pts.join(' ')}" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linejoin="round"/>`;
   traj.forEach((v, i) => { const on = i === k;
-    g += `<g class="pt" data-k="${i}" role="button" tabindex="0" aria-label="${YEARS[i]}: ${v}"><circle cx="${xs(i)}" cy="${ys(v)}" r="16" fill="transparent"/>
+    g += `<g class="pt" data-k="${i}" role="button" tabindex="0" aria-label="${YEARS[i]}: ${f2(v)}"><circle cx="${xs(i)}" cy="${ys(v)}" r="16" fill="transparent"/>
       <circle cx="${xs(i)}" cy="${ys(v)}" r="${on ? 7.5 : 4.5}" fill="${on ? colorFn(v) : '#fff'}" stroke="#1D1D1F" stroke-width="${on ? 2.5 : 1.5}"/>
-      ${on ? `<text class="v" x="${xs(i)}" y="${ys(v) - 16}">${v}</text>` : ''}<text x="${xs(i)}" y="${h - 10}">${YEARS[i]}</text></g>`; });
+      ${on ? `<text class="v" x="${xs(i)}" y="${ys(v) - 16}">${f2(v)}</text>` : ''}<text x="${xs(i)}" y="${h - 10}">${YEARS[i]}</text></g>`; });
   return `<svg class="chart" viewBox="0 0 ${w} ${h}" aria-label="Score over thirty years">${g}</svg>`;
 }
 
@@ -241,8 +248,8 @@ const direction = (t, c) => GAP[t][c].under ? 'Parliament ignores it' : 'Parliam
 const mean = f => Math.round(CODES.reduce((a, x) => a + f(x), 0) / CODES.length);
 function euBasis(t, k) { let sp = 0, resp = 0; for (const c of CODES) { const b = basis(t + c + S.mode, k); sp += b.sp; resp += b.resp; } return { sp, resp, m: 2 }; }
 function legendHTML() {
-  if (S.mode === 'gap') return `<span>Ignored by parliament</span><span class="bar wide">${[...IG].reverse().map(c => `<i style="background:${c}"></i>`).join('')}<i style="background:${TUNE}"></i>${OV.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Over-debated</span>`;
-  return `<span>Consensus</span><span class="bar">${SCALE.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Polarised</span>`;
+  if (S.mode === 'gap') return legend01('in tune', 'out of tune');
+  return legend01('consensus', 'polarised');
 }
 const tabs = lampBar(document.getElementById('tabs'), [{ id: 'citizens', label: 'Citizens', icon: 'people' }, { id: 'companies', label: 'Companies', icon: 'building' }, { id: 'more', label: 'Method', icon: 'info' }], { onSelect: id => { if (id === 'more') location.href = 'method.html'; else location.hash = id; } });
 let modeBar = null, modeKind = '';
@@ -277,8 +284,8 @@ function citChip() {
 }
 function renderCitizens() {
   buildModeBar(); topicBar.set(S.topic);
-  TOPICS.forEach(x => { if (REAL && x.id === REAL_TOPIC) topicBar.meta(x.id, 'Real', 'var(--ink)'); else topicBar.meta(x.id, avg(x.id, S.yi), colAvg(x.id, S.yi)); });
-  const badge = document.getElementById('cit-badge'); badge.textContent = isReal() ? 'Real data · computed by our team' : 'Simulated data'; badge.classList.toggle('real', isReal());
+  TOPICS.forEach(x => { if (REAL && x.id === REAL_TOPIC) topicBar.meta(x.id, 'Real', 'var(--ink)'); else topicBar.meta(x.id, f2(avg(x.id, S.yi)), colAvg(x.id, S.yi)); });
+  const badge = document.getElementById('cit-badge'); badge.textContent = isReal() ? 'REAL DATA · computed by our team' : 'SIMULATED · demo version, to be replaced by real data'; badge.classList.toggle('real', isReal()); badge.classList.toggle('sim', !isReal());
   document.querySelector('#view-citizens .time').hidden = isReal();
   if (isReal()) return renderReal();
   const t = TOPICS.find(x => x.id === S.topic), k = S.yi, Y = YEARS[k], m = M();
@@ -293,9 +300,9 @@ function renderCitizens() {
   const det = document.getElementById('cit-detail');
   if (!S.country) {
     const a = avg(S.topic, k), sorted = [...CODES].sort((x, y) => val(S.topic, y, k) - val(S.topic, x, k));
-    const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${colOf(S.topic, c, k)}"></i>${val(S.topic, c, k)}</b></button>`;
+    const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${colOf(S.topic, c, k)}"></i>${f2(val(S.topic, c, k))}</b></button>`;
     swap(det, `<h2>${t.name} <span>across 30 parliaments in ${Y}.</span></h2>
-      <div class="figure"><b data-count="${a}">${a}</b><span>average ${m.unit}</span></div>
+      <div class="figure"><b data-count="${a}">${f2(a)}</b><span>average ${m.unit}</span></div>
       ${basisLine(euBasis(S.topic, k), 'speeches')}
       <span class="tag" style="background:${colAvg(S.topic, k)}">${m.label(a)}</span>
       <div class="cols"><div><p class="colhead">Highest</p><div class="list">${sorted.slice(0, 3).map(li).join('')}</div></div>
@@ -318,7 +325,7 @@ function renderCitizens() {
     }
     swap(det, `<button type="button" class="back" id="cit-back">‹ All of Europe</button>
       <h2>${t.name} <span>in ${NAMES[c]}, ${Y}.</span></h2>
-      <div class="figure"><b data-count="${s}">${s}</b><span>${m.unit}</span></div>
+      <div class="figure"><b data-count="${s}">${f2(s)}</b><span>${m.unit}</span></div>
       ${basisLine(basis(S.topic + c + S.mode, k), 'speeches')}
       <span class="tag" style="background:${colOf(S.topic, c, k)}">${m.label(s)}${S.mode === 'gap' && s >= 20 ? ' · ' + direction(S.topic, c).toLowerCase() : ''}</span>${body}`, c + S.mode);
     document.getElementById('cit-back').addEventListener('click', () => { S.country = null; renderCitizens(); });
@@ -330,7 +337,7 @@ function renderCitizens() {
   swap(tr, `<h2>Thirty years <span>of ${m.name.toLowerCase()} in ${S.country ? NAMES[S.country] : 'Europe'}.</span></h2>
     ${S.country ? chart(traj, k, v => S.mode === 'gap' ? gapColor(v, GAP[S.topic][S.country].under) : color(v))
       : chart(traj, k, v => S.mode === 'gap' ? gapColor(v, underMajority(S.topic)) : color(v), [0.25, 0.75].map(q => YEARS.map((y, i) => { const vs = CODES.map(c => val(S.topic, c, i)).sort((a, b) => a - b); return vs[Math.floor(q * (vs.length - 1))]; })))}
-    <div class="pair"><div class="kv"><span>In ${YEARS[0]}</span><b>${first}</b></div><div class="kv"><span>Change since ${YEARS[0]}</span><b style="color:${dlt > 0 ? '#D70015' : '#248A3D'}">${dlt > 0 ? '+' : ''}${dlt}</b></div></div>
+    <div class="pair"><div class="kv"><span>In ${YEARS[0]}</span><b>${f2(first)}</b></div><div class="kv"><span>Change since ${YEARS[0]}</span><b>${sf2(dlt)}</b></div></div>
     <p class="note">${S.country ? '' : 'The shaded band holds the middle half of the 30 countries. '}${HOVER ? 'Click' : 'Tap'} a year on the line to move the whole map to it.</p>`, 'tr' + (S.country || 'eu') + S.mode + S.topic);
   tr.querySelectorAll('.pt').forEach(g => { const go = () => { stopPlay(); S.yi = Number(g.dataset.k); renderCitizens(); }; g.addEventListener('click', go); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
 
@@ -349,7 +356,10 @@ function renderCitizens() {
    Political alignment = survey support minus parliamentary support, in percentage points. */
 const REAL = typeof IMMIGRATION_2025 !== 'undefined' ? IMMIGRATION_2025 : null;
 const REAL_TOPIC = 'immigration';
-const RMODES = { align: { name: 'Alignment', icon: 'split' }, valence: { name: 'Valence', icon: 'gap' }, arousal: { name: 'Arousal', icon: 'gap' } };
+const RMODES = { align: { name: 'Alignment', icon: 'split' }, emotion: { name: 'Emotional gap', icon: 'gap' } };
+/* Emotional gap = (valence gap + arousal gap) / 2. Each gap is a Wasserstein-1 distance between two score
+   distributions on a 0 to 1 scale, so it already lies between 0 and 1, and so does their average. */
+const emoGap = d => (d.metrics.valence.gap.median + d.metrics.arousal.gap.median) / 2;
 function isReal() { return !!REAL && S.topic === REAL_TOPIC; }
 const GREENS = ['#B8EBC6', '#7ED99A', '#30D158', '#1E9E44'], NODATA = '#D1D1D6';
 const tier = v => Math.min(3, Math.floor(v / 5));
@@ -358,34 +368,32 @@ const fdate = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 
 const pp = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
 function realVal(c) {
   const d = REAL[c]; if (!d) return null;
-  if (S.rmode === 'align') return Math.round((d.political.surveySupport - parlSupport(d.political)) * 10) / 10;
-  return Math.round(d.metrics[S.rmode].gap.median * 100);
+  if (S.rmode === 'align') return Math.abs(d.political.surveySupport - parlSupport(d.political));
+  return emoGap(d) * 100;
 }
 function realColor(c) {
-  const d = REAL[c], v = realVal(c); if (v === null) return NODATA;
-  if (S.rmode === 'align') return (v >= 0 ? GREENS : IG)[tier(Math.abs(v))];
-  return (d.metrics[S.rmode].meanDifference >= 0 ? GREENS : IG)[tier(v)];
+  const v = realVal(c); if (v === null) return NODATA;
+  return ramp(v / 25); /* real gaps are small: full colour is reached at 0.25 */
 }
 function realTag(c) {
   const d = REAL[c]; if (!d) return 'No real data yet';
-  if (S.rmode === 'align') return realVal(c) >= 0 ? 'Public more in favour' : 'Parliament more in favour';
-  return d.metrics[S.rmode].meanDifference >= 0 ? (S.rmode === 'valence' ? 'Public more positive' : 'Public more intense') : (S.rmode === 'valence' ? 'Public more negative' : 'Public calmer');
+  if (S.rmode === 'align') return d.political.surveySupport >= parlSupport(d.political) ? 'Public more in favour' : 'Parliament more in favour';
+  const m = d.metrics, tone = m.valence.meanDifference >= 0 ? 'more positive' : 'more negative', heat = m.arousal.meanDifference >= 0 ? 'more heated' : 'calmer';
+  return `Public ${tone}, ${heat}`;
 }
-const realUnit = () => S.rmode === 'align' ? 'percentage points, survey minus parliament' : `${S.rmode} gap, out of 100`;
-const realLabel = v => S.rmode === 'align' ? pp(v) : v;
+const realLabel = v => f2(v);
 const REAL_LEDE = {
-  align: 'Real data on immigration. Do people support restrictions as much as their MPs voted for them? Green where the public is more in favour, red where parliament is.',
-  valence: 'Real data on immigration. How differently do people and MPs talk about the same vote? Valence is the tone of the words, from negative to positive.',
-  arousal: 'Real data on immigration. Arousal is how calm or intense the words sound. The higher a country rises, the further public comments sit from parliamentary speeches.'
+  align: 'Real data on immigration. Do people support restrictions as much as their MPs voted for them? 0 means they agree, 1 means they are completely apart.',
+  emotion: 'Real data on immigration. Do people and MPs speak about the same vote with the same emotion? 0 means the same tone and intensity, 1 means completely different.'
 };
 function realChip() {
   const c = S.hover || S.country, el = document.getElementById('cit-chip');
   if (c) {
     const d = REAL[c], v = realVal(c);
     if (!d) return chip(el, `${NAMES[c]} · Immigration`, '–', 'No real data yet', 'Real data covers France, Italy and the United Kingdom.', NODATA);
-    const g = S.rmode === 'align' ? null : d.metrics[S.rmode].gap;
+    const m = d.metrics, g = S.rmode !== 'align';
     chip(el, `${NAMES[c]} · Immigration · ${fdate(d.date)}`, realLabel(v), realTag(c), S.hover && S.hover !== S.country ? `${HOVER ? 'Click' : 'Tap'} for details.` : 'Selected.', realColor(c),
-      g ? `<span class="c-hint">95% interval: ${Math.round(g.lower_95 * 100)} to ${Math.round(g.upper_95 * 100)}</span>` : `<span class="c-hint">${Math.round(d.political.surveySupport)}% of the public vs ${Math.round(parlSupport(d.political))}% of MPs</span>`);
+      g ? `<span class="c-hint">Tone ${m.valence.gap.median.toFixed(2)} · intensity ${m.arousal.gap.median.toFixed(2)}</span>` : `<span class="c-hint">${Math.round(d.political.surveySupport)}% of the public vs ${Math.round(parlSupport(d.political))}% of MPs</span>`);
   } else chip(el, 'Immigration · 2025 votes', '3', 'countries with real data', `France, Italy and the United Kingdom. ${HOVER ? 'Hover' : 'Tap'} one.`, '#E3E3E8');
 }
 /* paired histogram: YouTube comments (solid) vs parliamentary speeches (outlined), ten score bins from 0 to 1 */
@@ -402,7 +410,7 @@ function hist(metric, d) {
   g += [0, 0.5, 1].map(v => `<text x="${px + v * (w - 2 * px)}" y="${h - 6}">${v}</text>`).join('') + `<text x="${px - 6}" y="${top + 8}" style="text-anchor:end">${Math.round(ymax * 100)}%</text>`;
   const desc = `YouTube: ${yt.map(v => Math.round(v * 100) + '%').join(', ')}. Parliament: ${pa.map(v => Math.round(v * 100) + '%').join(', ')}.`;
   const gap = d.metrics[metric].gap;
-  return `<div class="hist"><div class="hist-head"><b>${metric === 'valence' ? 'Valence' : 'Arousal'}</b><span>gap <b>${Math.round(gap.median * 100)}</b> · 95% interval ${Math.round(gap.lower_95 * 100)} to ${Math.round(gap.upper_95 * 100)}</span></div>
+  return `<div class="hist"><div class="hist-head"><b>${metric === 'valence' ? 'Tone (valence)' : 'Intensity (arousal)'}</b><span>gap <b>${gap.median.toFixed(2)}</b> · 95% interval ${gap.lower_95.toFixed(2)} to ${gap.upper_95.toFixed(2)}</span></div>
     <svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${metric} distribution, ten bins from 0 to 1. ${desc}">${g}</svg>
     <div class="hist-axis"><span>${metric === 'valence' ? 'negative' : 'calm'}</span><span>${metric === 'valence' ? 'positive' : 'intense'}</span></div></div>`;
 }
@@ -410,9 +418,7 @@ const histLegend = '<div class="hist-legend"><span><i class="k-yt"></i>YouTube c
 function renderReal() {
   const rm = S.rmode; modeBar.set(rm);
   document.getElementById('mode-lede').textContent = REAL_LEDE[rm];
-  document.getElementById('cit-legend').innerHTML = rm === 'align'
-    ? `<span>Parliament more in favour</span><span class="bar">${[...IG].reverse().map(c => `<i style="background:${c}"></i>`).join('')}${GREENS.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>Public more in favour</span><span class="nodata"><i></i>No real data</span>`
-    : `<span>Public more negative</span><span class="bar">${[...IG].reverse().map(c => `<i style="background:${c}"></i>`).join('')}${GREENS.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>More positive</span><span class="nodata"><i></i>No real data</span>`;
+  document.getElementById('cit-legend').innerHTML = `<span>0 · ${rm === 'align' ? 'aligned' : 'same emotion'}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>0.25 and more</span><span class="nodata"><i></i>No real data</span>`;
   ensureCitMap();
   if (S.country && !REAL[S.country]) S.country = null;
   citMap.paint(realVal, S.country, c => realColor(c), { scale: rm === 'align' ? 3 : 4, label: realLabel }); realChip();
@@ -431,7 +437,7 @@ function renderReal() {
       const ps = parlSupport(p);
       const srcs = (p.surveys || [{ label: p.surveyLabel, support: p.surveySupport, url: p.surveyUrl }]).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} (${s.support}%)</a>`).join(' · ');
       const votes = (p.measures || [{ label: p.proposal, for: p.votesFor, against: p.votesAgainst, url: p.voteUrl }]).map(m => `<a href="${m.url}" target="_blank" rel="noopener">${m.label} (${m.for} for, ${m.against} against)</a>`).join(' · ');
-      body = `<div class="figure"><b>${pp(v)}</b><span>percentage points</span></div>
+      body = `<div class="figure"><b>${f2(v)}</b><span>alignment gap, from 0 to 1</span></div>
         <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
         <div class="cmp">
           <div><div class="cmp-label"><span>The public in favour</span><b>${Math.round(p.surveySupport)}%</b></div><div class="track"><i class="fill" style="width:${p.surveySupport}%;background:var(--ink)"></i></div></div>
@@ -439,7 +445,10 @@ function renderReal() {
         <p class="srcline"><b>Survey:</b> ${srcs}</p><p class="srcline"><b>Vote${p.measures ? 's' : ''}:</b> ${votes}</p>
         <p class="note">${p.note}</p>`;
     } else {
-      body = `<p class="basis">Vote of ${fdate(d.date)} · <b>${d.n_speeches}</b> parliamentary excerpts · <b>${d.n_comments}</b> comments with detected emotion on <b>${d.n_videos}</b> videos</p>
+      body = `<div class="figure"><b>${f2(v)}</b><span>emotional gap, from 0 to 1</span></div>
+        <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
+        <p class="srcline"><b>How it is built:</b> (tone gap ${d.metrics.valence.gap.median.toFixed(2)} + intensity gap ${d.metrics.arousal.gap.median.toFixed(2)}) / 2. Each part comes with its own 95% interval below.</p>
+        <p class="basis">Vote of ${fdate(d.date)} · <b>${d.n_speeches}</b> parliamentary excerpts · <b>${d.n_comments}</b> comments with detected emotion on <b>${d.n_videos}</b> videos</p>
         ${histLegend}${hist('valence', d)}${hist('arousal', d)}`;
     }
     swap(det, `<button type="button" class="back" id="cit-back">‹ All three countries</button>
@@ -449,12 +458,12 @@ function renderReal() {
   det.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { S.country = b.dataset.c; renderCitizens(); }));
   swap(tr, rm === 'align'
     ? `<h2>How we measure it. <span>Survey against vote.</span></h2>
-      <p class="quote">We take the share of people who support a measure in a YouGov survey and subtract the share of MPs who voted for a matching measure. One question and one vote per proposal, equal weights.</p>
+      <p class="quote">Gap = | share of the public in favour − share of MPs who voted in favour |, both as a fraction of 1. 0 means the public and its MPs agree exactly.</p>
       <p class="quote">The United Kingdom is a direct match: a cap on arrivals, and a vote on a cap on visas. France and Italy use broader questions, so read them as an estimate.</p>
       <p class="note">Never used to rate a party or a member of parliament.</p>`
-    : `<h2>How we measure it. <span>Valence and arousal.</span></h2>
-      <p class="quote">Valence is the tone of the text, from negative to positive. Arousal is how calm or intense it sounds. An angry complaint and a calm one are both negative, but the angry one has higher arousal.</p>
-      <p class="quote">Taller bars mean more of the sample falls in that range. The gap measures how far apart the two distributions are, from 0 (identical) to 100.</p>
+    : `<h2>How we measure it. <span>One number, two parts.</span></h2>
+      <p class="quote">Every comment and every speech gets two scores from 0 to 1: its tone (valence, negative to positive) and its intensity (arousal, calm to heated).</p>
+      <p class="quote">For each score we measure how far apart the public and parliament are, from 0 (identical) to 1. The emotional gap is the average of the two: (tone gap + intensity gap) / 2.</p>
       <p class="note">Scores come from a published multilingual text model. They describe the texts, not what a whole country feels.</p>`, 'real-how' + rm);
 }
 
@@ -477,11 +486,11 @@ function renderCompanies() {
   coMap.paint(c => F[c].f, C.country); coChip();
   const det = document.getElementById('co-detail'), sig = document.getElementById('co-signals'), topic = TOPICS.find(t => t.id === line.topic);
   const sorted = [...CODES].sort((x, y) => F[x].f - F[y].f);
-  const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${color(F[c].f)}"></i>${F[c].f}</b></button>`;
+  const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${color(F[c].f)}"></i>${f2(F[c].f)}</b></button>`;
   if (!C.country) {
     const a = Math.round(CODES.reduce((s, c) => s + F[c].f, 0) / CODES.length);
     swap(det, `<h2>${line.name} <span>across Europe, for ${co.name}.</span></h2>
-      <div class="figure"><b data-count="${a}">${a}</b><span>average political friction</span></div>
+      <div class="figure"><b data-count="${a}">${f2(a)}</b><span>average political friction</span></div>
       <span class="tag" style="background:${color(a)}">${fLabel(a)}</span>
       <div class="cols"><div><p class="colhead">Best fit</p><div class="list">${sorted.slice(0, 3).map(li).join('')}</div></div>
       <div><p class="colhead">Most friction</p><div class="list">${sorted.slice(-3).reverse().map(li).join('')}</div></div></div>`, 'eu' + C.line);
@@ -493,15 +502,15 @@ function renderCompanies() {
     const c = C.country, d = F[c], delta = d.f - d.prev, cit = GAP[line.topic][c].traj[NOW];
     swap(det, `<button type="button" class="back" id="co-back">‹ All of Europe</button>
       <h2>${line.name} <span>in ${NAMES[c]}, today.</span></h2>
-      <div class="figure"><b data-count="${d.f}">${d.f}</b><span>political friction, out of 100</span></div>
+      <div class="figure"><b data-count="${d.f}">${f2(d.f)}</b><span>political friction, from 0 to 1</span></div>
       ${basisLine(basis(C.line + c, NOW), 'speeches')}
       <span class="tag" style="background:${color(d.f)}">${fLabel(d.f)}</span>
-      <p class="quote">${d.mentions} parliamentary speeches mentioned this activity over the last 12 months. Friction ${delta > 0 ? 'rose' : 'eased'} by ${Math.abs(delta)} points since 2021.</p>
+      <p class="quote">${d.mentions} parliamentary speeches mentioned this activity over the last 12 months. Friction ${delta > 0 ? 'rose' : 'eased'} by ${(Math.abs(delta) / 100).toFixed(2)} since 2021.</p>
       <button type="button" class="link" id="co-cit">See ${topic.name.toLowerCase()} in ${NAMES[c]} for citizens ›</button>`, 'c' + c + C.line);
     swap(sig, `<h2>What sits <span>behind the score.</span></h2>
       <div class="pair">
         <div class="kv"><span>Public support</span><b>${d.support}%</b></div><div class="kv"><span>Parliament tone</span><b>${tone(d.toneScore)}</b></div>
-        <div class="kv"><span>Debate heat</span><b>${d.heat}</b></div><div class="kv"><span>Since 2021</span><b style="color:${delta > 0 ? '#D70015' : '#248A3D'}">${delta > 0 ? '+' : ''}${delta}</b></div></div>
+        <div class="kv"><span>Debate heat</span><b>${f2(d.heat)}</b></div><div class="kv"><span>Since 2021</span><b>${sf2(delta)}</b></div></div>
       <button type="button" class="cta" id="co-report">Request the country report</button>
       <p class="note" id="co-note" ${C.note ? '' : 'hidden'}>Reports are not available in this prototype yet.</p>
 `, 'sig' + c + C.line);
