@@ -140,7 +140,7 @@ class Map3D {
     scene.add(new T.HemisphereLight(0xffffff, 0xbfc0c6, 0.78));
     const sun = new T.DirectionalLight(0xffffff, 0.5); sun.position.set(-420, 900, 380); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -620, right: 620, top: 620, bottom: -620, near: 100, far: 2400 }); sun.shadow.bias = -0.0008; sun.shadow.radius = 6; scene.add(sun);
-    const ground = new T.Mesh(new T.PlaneGeometry(6000, 6000), new T.MeshStandardMaterial({ color: lin('#E1E1E6'), roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+    const ground = new T.Mesh(new T.PlaneGeometry(6000, 6000), new T.ShadowMaterial({ opacity: 0.1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
     const shapesOf = d => ringsOf(d).map(r => new T.Shape(r.map(([x, y]) => new T.Vector2(x - CX, -(y - CY)))));
     const extrude = d => { const g = new T.ExtrudeGeometry(shapesOf(d), { depth: 1, bevelEnabled: false, curveSegments: 1 }); g.rotateX(-Math.PI / 2); return g; };
     const land = new T.Mesh(extrude(GEO.land), new T.MeshStandardMaterial({ color: lin('#DADADF'), roughness: 0.95 })); land.scale.y = 4; land.receiveShadow = true; scene.add(land);
@@ -357,8 +357,8 @@ function renderCompanies() {
       <div><p class="colhead">Most friction</p><div class="list">${sorted.slice(-3).reverse().map(li).join('')}</div></div></div>`, 'eu' + C.line);
     swap(sig, `<h2>One score per country. <span>Two signals behind it.</span></h2>
       <div class="pair"><div class="kv"><span>From parliament</span><b>Tone</b></div><div class="kv"><span>From the public</span><b>Support</b></div></div>
-      <p class="quote">Pick a country on the map to see its public support, the tone of its parliament, how heated the debate is and how it moved since 2021.</p>
-      <p class="note">Illustration with simulated data. Not an assessment of ${co.name} or of its plans.</p>`, 'sig-eu');
+      <p class="quote">Tap a country to see public support, the tone in parliament and how it has moved since 2021.</p>
+`, 'sig-eu');
   } else {
     const c = C.country, d = F[c], delta = d.f - d.prev, cit = GAP[line.topic][c].traj[NOW];
     swap(det, `<button type="button" class="back" id="co-back">‹ All of Europe</button>
@@ -374,7 +374,7 @@ function renderCompanies() {
         <div class="kv"><span>Debate heat</span><b>${d.heat}</b></div><div class="kv"><span>Since 2021</span><b style="color:${delta > 0 ? '#D70015' : '#248A3D'}">${delta > 0 ? '+' : ''}${delta}</b></div></div>
       <button type="button" class="cta" id="co-report">Request the country report</button>
       <p class="note" id="co-note" ${C.note ? '' : 'hidden'}>Reports are not available in this prototype yet.</p>
-      <p class="note">Illustration with simulated data. Not an assessment of ${co.name} or of its plans.</p>`, 'sig' + c + C.line);
+`, 'sig' + c + C.line);
     document.getElementById('co-back').addEventListener('click', () => { C.country = null; renderCompanies(); });
     document.getElementById('co-report').addEventListener('click', () => { C.note = true; document.getElementById('co-note').hidden = false; });
     document.getElementById('co-cit').addEventListener('click', () => { S.topic = line.topic; S.country = c; S.yi = NOW; S.mode = 'gap'; location.hash = 'citizens'; });
