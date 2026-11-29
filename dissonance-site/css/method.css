@@ -102,3 +102,15 @@ a.seg-item { text-decoration: none; }
   .flow, .why { grid-template-columns: minmax(0, 1fr); }
   .flow li:not(:last-child)::after { display: block; right: auto; left: 50%; top: auto; bottom: -11px; transform: translateX(-50%) rotate(135deg); }
 }
+
+/* sections 01 to 05 fold: closed by default, open on click */
+.hp { color: #FF034D; }
+details.fold { padding-block: 0; border-top: 1px solid #E5E5EA; }
+details.fold:last-of-type { border-bottom: 1px solid #E5E5EA; }
+details.fold > summary { list-style: none; cursor: pointer; position: relative; padding: 26px 56px 26px 0; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary h2 { margin: 0; }
+details.fold > summary::after { content: ''; position: absolute; right: 8px; top: 50%; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; background: var(--tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%231D1D1F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat; transition: transform .3s var(--ease); }
+details.fold[open] > summary::after { transform: rotate(180deg); }
+details.fold > summary:hover h2 { color: var(--ink-2); }
+details.fold[open] { padding-bottom: 30px; }
