@@ -323,3 +323,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .figure b small { font-size: 28px; letter-spacing: -0.02em; color: var(--soft); }
+/* company report: one big, obvious button under the company view */
+.report-cta { display: flex; align-items: center; gap: 18px; margin: 14px 0; padding: 18px 22px; border-radius: 28px; background: var(--ink); color: #fff; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.14); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.report-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,0,0,.2); }
+.report-cta img { width: 52px; height: 52px; border-radius: 50%; background: #fff; flex: none; }
+.report-cta .rc-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.report-cta .rc-text b { font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; }
+.report-cta .rc-text > span { font-size: 13px; color: #C7C7CC; }
+.report-cta i { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center; flex: none; }
+.report-cta i svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 700px) { .report-cta { padding: 14px 16px; gap: 12px; border-radius: 22px; } .report-cta img { width: 42px; height: 42px; } .report-cta .rc-text b { font-size: 17px; } .report-cta .rc-text > span { font-size: 12px; } .report-cta i { width: 36px; height: 36px; } }
