@@ -490,6 +490,8 @@ function coChip() {
 function renderCompanies() {
   const co = COMPANIES.find(x => x.id === C.co), line = co.lines.find(x => x.id === C.line), F = FR[C.line];
   coBar.set(C.co); lineBar.set(C.line);
+  const rc = document.getElementById('co-report-cta');
+  if (rc) { rc.href = `reports/${co.id}.pdf`; rc.setAttribute('download', `Dissonance-report-${co.id}.pdf`); rc.querySelector('img').src = `assets/companies/${co.id}.png`; document.getElementById('co-report-name').textContent = co.name; }
   if (!coMap) coMap = makeMap(document.getElementById('co-stage'), c => { C.country = C.country === c ? null : c; C.note = false; renderCompanies(); }, c => { C.hover = c; coChip(); });
   coMap.paint(c => F[c].f, C.country, (c, v) => coColor(v)); coChip();
   const det = document.getElementById('co-detail'), sig = document.getElementById('co-signals'), topic = TOPICS.find(t => t.id === line.topic);
@@ -519,11 +521,8 @@ function renderCompanies() {
       <div class="pair">
         <div class="kv"><span>Public support</span><b>${d.support}%</b></div><div class="kv"><span>Parliament tone</span><b>${tone(d.toneScore)}</b></div>
         <div class="kv"><span>Debate heat</span><b>${f2(d.heat)}</b></div><div class="kv"><span>Since 2021</span><b>${sf2(delta)}</b></div></div>
-      <button type="button" class="cta" id="co-report">Request the country report</button>
-      <p class="note" id="co-note" ${C.note ? '' : 'hidden'}>Reports are not available in this prototype yet.</p>
 `, 'sig' + c + C.line);
     document.getElementById('co-back').addEventListener('click', () => { C.country = null; renderCompanies(); });
-    document.getElementById('co-report').addEventListener('click', () => { C.note = true; document.getElementById('co-note').hidden = false; });
     document.getElementById('co-cit').addEventListener('click', () => { S.topic = line.topic; S.country = c; S.yi = NOW; S.mode = 'gap'; location.hash = 'citizens'; });
   }
   det.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => { C.country = b.dataset.c; renderCompanies(); }));
