@@ -15,11 +15,14 @@ const NOLABEL = new Set(['LUX','MLT','SVN','BEL','CYP']);
 Object.assign(GEO.anchors, { EST: [652, 318], LVA: [656, 370], LTU: [628, 426], HUN: [600, 652], SVK: [588, 590], CZE: [503, 579], DEU: [424, 530] });
 const SCALE = ['--s0','--s1','--s2','--s3','--s4'].map(v => getComputedStyle(document.documentElement).getPropertyValue(v).trim());
 /* one continuous colour ramp from 0 (in tune) to 1 (full dissonance); scores are stored 0-100 and shown 0-1 */
-const RAMP = ['#EFEDE8', '#F7DDB9', '#F5B47F', '#EC8361', '#D6463E'];
-function ramp(t) { t = clamp(t, 0, 1) * (RAMP.length - 1); const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i, a = RAMP[i], b = RAMP[i + 1];
+/* Citizens: one continuous scale from green (0, in tune) to red (1, far apart). Companies keep a warm scale. */
+const RAMP = ['#34A86A', '#9CCB6B', '#F2CF5B', '#EE8F4E', '#D6463E'];
+const WARM = ['#EFEDE8', '#F7DDB9', '#F5B47F', '#EC8361', '#D6463E'];
+function ramp(t, P = RAMP) { t = clamp(t, 0, 1) * (P.length - 1); const i = Math.min(P.length - 2, Math.floor(t)), f = t - i, a = P[i], b = P[i + 1];
   const ch = (h, k) => parseInt(h.slice(1 + 2 * k, 3 + 2 * k), 16); return '#' + [0, 1, 2].map(k => Math.round(ch(a, k) + (ch(b, k) - ch(a, k)) * f).toString(16).padStart(2, '0')).join(''); }
 const RAMP_CSS = `linear-gradient(90deg, ${RAMP.join(', ')})`;
 const color = s => ramp(s / 100);
+const coColor = s => ramp(s / 100, WARM);
 const f2 = v => (v / 100).toFixed(2), sf2 = v => (v > 0 ? '+' : v < 0 ? '−' : '') + (Math.abs(v) / 100).toFixed(2);
 const legend01 = (lo, hi) => `<span>0 · ${lo}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>1 · ${hi}</span>`;
 const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -481,22 +484,22 @@ buildLines();
 let coMap = null;
 function coChip() {
   const co = COMPANIES.find(x => x.id === C.co), line = co.lines.find(x => x.id === C.line), F = FR[C.line], c = C.hover || C.country, el = document.getElementById('co-chip');
-  if (c) chip(el, `${NAMES[c]} · ${line.name}`, F[c].f, fLabel(F[c].f), C.hover && C.hover !== C.country ? `${HOVER ? 'Click' : 'Tap'} for details.` : 'Selected.');
-  else { const a = Math.round(CODES.reduce((s, x) => s + F[x].f, 0) / CODES.length); chip(el, `Europe · ${co.name}`, a, fLabel(a), `Average friction. ${HOVER ? 'Hover' : 'Tap'} a country.`); }
+  if (c) chip(el, `${NAMES[c]} · ${line.name}`, F[c].f, fLabel(F[c].f), C.hover && C.hover !== C.country ? `${HOVER ? 'Click' : 'Tap'} for details.` : 'Selected.', coColor(F[c].f));
+  else { const a = Math.round(CODES.reduce((s, x) => s + F[x].f, 0) / CODES.length); chip(el, `Europe · ${co.name}`, a, fLabel(a), `Average friction. ${HOVER ? 'Hover' : 'Tap'} a country.`, coColor(a)); }
 }
 function renderCompanies() {
   const co = COMPANIES.find(x => x.id === C.co), line = co.lines.find(x => x.id === C.line), F = FR[C.line];
   coBar.set(C.co); lineBar.set(C.line);
   if (!coMap) coMap = makeMap(document.getElementById('co-stage'), c => { C.country = C.country === c ? null : c; C.note = false; renderCompanies(); }, c => { C.hover = c; coChip(); });
-  coMap.paint(c => F[c].f, C.country); coChip();
+  coMap.paint(c => F[c].f, C.country, (c, v) => coColor(v)); coChip();
   const det = document.getElementById('co-detail'), sig = document.getElementById('co-signals'), topic = TOPICS.find(t => t.id === line.topic);
   const sorted = [...CODES].sort((x, y) => F[x].f - F[y].f);
-  const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${color(F[c].f)}"></i>${f2(F[c].f)}</b></button>`;
+  const li = c => `<button type="button" data-c="${c}"><span>${NAMES[c]}</span><b><i style="background:${coColor(F[c].f)}"></i>${f2(F[c].f)}</b></button>`;
   if (!C.country) {
     const a = Math.round(CODES.reduce((s, c) => s + F[c].f, 0) / CODES.length);
     swap(det, `<h2>${line.name} <span>across Europe, for ${co.name}.</span></h2>
       <div class="figure"><b data-count="${a}">${f2(a)}</b><span>average political friction</span></div>
-      <span class="tag" style="background:${color(a)}">${fLabel(a)}</span>
+      <span class="tag" style="background:${coColor(a)}">${fLabel(a)}</span>
       <div class="cols"><div><p class="colhead">Best fit</p><div class="list">${sorted.slice(0, 3).map(li).join('')}</div></div>
       <div><p class="colhead">Most friction</p><div class="list">${sorted.slice(-3).reverse().map(li).join('')}</div></div></div>`, 'eu' + C.line);
     swap(sig, `<h2>One score per country. <span>Two signals behind it.</span></h2>
@@ -509,7 +512,7 @@ function renderCompanies() {
       <h2>${line.name} <span>in ${NAMES[c]}, today.</span></h2>
       <div class="figure"><b data-count="${d.f}">${f2(d.f)}</b><span>political friction, from 0 to 1</span></div>
       ${basisLine(basis(C.line + c, NOW), 'speeches')}
-      <span class="tag" style="background:${color(d.f)}">${fLabel(d.f)}</span>
+      <span class="tag" style="background:${coColor(d.f)}">${fLabel(d.f)}</span>
       <p class="quote">${d.mentions} parliamentary speeches mentioned this activity over the last 12 months. Friction ${delta > 0 ? 'rose' : 'eased'} by ${(Math.abs(delta) / 100).toFixed(2)} since 2021.</p>
       <button type="button" class="link" id="co-cit">See ${topic.name.toLowerCase()} in ${NAMES[c]} for citizens ›</button>`, 'c' + c + C.line);
     swap(sig, `<h2>What sits <span>behind the score.</span></h2>
@@ -528,7 +531,7 @@ function renderCompanies() {
   document.getElementById('co-rank-title').textContent = `Where ${line.name.toLowerCase()} fits the political climate.`;
   document.getElementById('co-rank-sub').textContent = `${co.name} · ${line.name} · today`;
   const pick = [...sorted.slice(0, 5), ...sorted.slice(-5).reverse()];
-  document.getElementById('co-rows').innerHTML = pick.map((c, i) => `<button type="button" class="rowc${c === C.country ? ' on' : ''}" data-c="${c}"><span class="i">${i < 5 ? i + 1 : CODES.length - i + 5}</span><span class="l"><b><i style="background:${color(F[c].f)}"></i>${NAMES[c]}</b><span>${i < 5 ? 'Best fit' : 'Most friction'}</span></span><span class="n">${F[c].f}</span></button>`).join('');
+  document.getElementById('co-rows').innerHTML = pick.map((c, i) => `<button type="button" class="rowc${c === C.country ? ' on' : ''}" data-c="${c}"><span class="i">${i < 5 ? i + 1 : CODES.length - i + 5}</span><span class="l"><b><i style="background:${coColor(F[c].f)}"></i>${NAMES[c]}</b><span>${i < 5 ? 'Best fit' : 'Most friction'}</span></span><span class="n">${F[c].f}</span></button>`).join('');
   document.querySelectorAll('#co-rows .rowc').forEach(b => b.addEventListener('click', () => { C.country = b.dataset.c; openView('companies'); }));
 }
 
