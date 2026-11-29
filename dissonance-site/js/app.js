@@ -460,7 +460,7 @@ function renderReal() {
 
 /* ======================= COMPANIES ======================= */
 const C = { co: 'total', line: 'wind', country: null, note: false, hover: null };
-const coBar = lampBar(document.getElementById('co-list'), COMPANIES.map(c => ({ id: c.id, label: c.name, logo: `assets/companies/${c.id}.svg` })), { onSelect: id => { C.co = id; C.line = COMPANIES.find(x => x.id === id).lines[0].id; C.note = false; buildLines(); renderCompanies(); } });
+const coBar = lampBar(document.getElementById('co-list'), COMPANIES.map(c => ({ id: c.id, label: c.name, logo: `assets/companies/${c.id}.png` })), { onSelect: id => { C.co = id; C.line = COMPANIES.find(x => x.id === id).lines[0].id; C.note = false; buildLines(); renderCompanies(); } });
 let lineBar = null;
 function buildLines() { const co = COMPANIES.find(x => x.id === C.co); lineBar = lampBar(document.getElementById('lines'), co.lines.map(l => ({ id: l.id, label: l.name })), { onSelect: id => { C.line = id; C.note = false; renderCompanies(); } }); }
 buildLines();
@@ -529,8 +529,8 @@ function route() {
   const sec = document.getElementById('view-' + view); sec.classList.remove('enter'); void sec.offsetWidth; sec.classList.add('enter');
   if (view === 'citizens') renderCitizens(); else if (view === 'companies') renderCompanies(); else { renderCitizens(); renderCompanies(); }
   if (view === 'more') scrollTo({ top: 0, behavior: 'auto' });
-  requestAnimationFrame(() => { tabs.place(); modeBar.place(); topicBar.place(); coBar.place(); lineBar.place(); });
+  requestAnimationFrame(() => { tabs.place(); modeBar && modeBar.place(); topicBar.place(); coBar.place(); lineBar.place(); });
 }
 window.addEventListener('hashchange', route);
-document.fonts && document.fonts.ready.then(() => { tabs.place(); modeBar.place(); topicBar.place(); coBar.place(); lineBar.place(); });
+document.fonts && document.fonts.ready.then(() => { tabs.place(); modeBar && modeBar.place(); topicBar.place(); coBar.place(); lineBar.place(); });
 route();
