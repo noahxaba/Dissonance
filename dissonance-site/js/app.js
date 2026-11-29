@@ -360,7 +360,7 @@ const REAL_TOPIC = 'immigration';
 const RMODES = { align: { name: 'Alignment', icon: 'split' }, emotion: { name: 'Polarisation', icon: 'gap' } };
 const charged = h => 100 * (h[0] + h[1] + h[2] + h[7] + h[8] + h[9]);
 const polPub = d => charged(d.metrics.valence.youtube), polParl = d => charged(d.metrics.valence.parliament);
-const pct = v => Math.round(v) + '%';
+const pct = v => f2(v); /* shares are kept in % internally and shown as fractions from 0 to 1 */
 function isReal() { return !!REAL && S.topic === REAL_TOPIC; }
 const GREENS = ['#B8EBC6', '#7ED99A', '#30D158', '#1E9E44'], NODATA = '#D1D1D6';
 const tier = v => Math.min(3, Math.floor(v / 5));
@@ -382,10 +382,10 @@ function realTag(c) {
   const a = polPub(d), b = polParl(d), r = a / b;
   return r >= 1.5 ? `${r.toFixed(1).replace('.0', '')}× more than parliament` : r <= 0.67 ? 'Less than parliament' : 'Close to parliament';
 }
-const realLabel = v => S.rmode === 'align' ? Math.round(v) + ' pts' : pct(v);
+const realLabel = v => f2(v);
 const REAL_LEDE = {
-  align: 'Real data on immigration. Do people support tougher measures as much as their MPs voted for them? The number is the distance between the two, in percentage points.',
-  emotion: 'Real data on immigration. How polarised is the debate? Share of YouTube comments with a strongly negative or strongly positive tone, around the same vote as parliament.'
+  align: 'Real data on immigration. Do people support tougher measures as much as their MPs voted for them? 0 means they agree exactly, 1 means they are completely apart.',
+  emotion: 'Real data on immigration. How polarised is the debate? Share of YouTube comments with a strongly negative or strongly positive tone, from 0 (none) to 1 (all of them).'
 };
 function realChip() {
   const c = S.hover || S.country, el = document.getElementById('cit-chip');
@@ -394,7 +394,7 @@ function realChip() {
     if (!d) return chip(el, `${NAMES[c]} · Immigration`, '–', 'No real data yet', 'Real data covers France, Italy and the United Kingdom.', NODATA);
     const m = d.metrics, g = S.rmode !== 'align';
     chip(el, `${NAMES[c]} · Immigration · ${fdate(d.date)}`, realLabel(v), realTag(c), S.hover && S.hover !== S.country ? `${HOVER ? 'Click' : 'Tap'} for details.` : 'Selected.', realColor(c),
-      g ? `<span class="c-hint">${pct(polPub(d))} of comments vs ${pct(polParl(d))} of speeches strongly charged</span>` : `<span class="c-hint">${Math.round(d.political.surveySupport)}% of the public vs ${Math.round(parlSupport(d.political))}% of MPs</span>`);
+      g ? `<span class="c-hint">Strongly charged: ${pct(polPub(d))} of comments vs ${pct(polParl(d))} of speeches</span>` : `<span class="c-hint">In favour: ${f2(d.political.surveySupport)} of the public vs ${f2(parlSupport(d.political))} of MPs</span>`);
   } else chip(el, 'Immigration · 2025 votes', '3', 'countries with real data', `France, Italy and the United Kingdom. ${HOVER ? 'Hover' : 'Tap'} one.`, '#E3E3E8');
 }
 /* paired histogram: YouTube comments (solid) vs parliamentary speeches (outlined), ten score bins from 0 to 1 */
@@ -419,7 +419,7 @@ const histLegend = '<div class="hist-legend"><span><i class="k-yt"></i>YouTube c
 function renderReal() {
   const rm = S.rmode; modeBar.set(rm);
   document.getElementById('mode-lede').textContent = REAL_LEDE[rm];
-  document.getElementById('cit-legend').innerHTML = `<span>${rm === 'align' ? '0 pts · aligned' : '0% · calm'}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>${rm === 'align' ? '25 pts and more' : '60% and more charged'}</span><span class="nodata"><i></i>No real data</span>`;
+  document.getElementById('cit-legend').innerHTML = `<span>${rm === 'align' ? '0 · aligned' : '0 · calm'}</span><span class="bar grad" style="background:${RAMP_CSS}"></span><span>${rm === 'align' ? '0.25 and more apart' : '0.60 and more charged'}</span><span class="nodata"><i></i>No real data</span>`;
   ensureCitMap();
   if (S.country && !REAL[S.country]) S.country = null;
   citMap.paint(realVal, S.country, c => realColor(c), { scale: rm === 'align' ? 3 : 1.5, label: realLabel }); realChip();
@@ -438,16 +438,16 @@ function renderReal() {
       const ps = parlSupport(p);
       const srcs = (p.surveys || [{ label: p.surveyLabel, support: p.surveySupport, url: p.surveyUrl }]).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} (${s.support}%)</a>`).join(' · ');
       const votes = (p.measures || [{ label: p.proposal, for: p.votesFor, against: p.votesAgainst, url: p.voteUrl }]).map(m => `<a href="${m.url}" target="_blank" rel="noopener">${m.label} (${m.for} for, ${m.against} against)</a>`).join(' · ');
-      body = `<div class="figure"><b>${Math.round(v)}<small> pts</small></b><span>between the public and its MPs</span></div>
+      body = `<div class="figure"><b>${f2(v)}</b><span>gap between the public and its MPs, from 0 (agree) to 1</span></div>
         <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
         <div class="cmp">
-          <div><div class="cmp-label"><span>The public in favour</span><b>${Math.round(p.surveySupport)}%</b></div><div class="track"><i class="fill" style="width:${p.surveySupport}%;background:var(--ink)"></i></div></div>
-          <div><div class="cmp-label"><span>MPs who voted in favour</span><b>${Math.round(ps)}%</b></div><div class="track"><i class="fill" style="width:${ps}%;background:#A1A1A6"></i></div></div></div>
+          <div><div class="cmp-label"><span>Share of the public in favour</span><b>${f2(p.surveySupport)}</b></div><div class="track"><i class="fill" style="width:${p.surveySupport}%;background:var(--ink)"></i></div></div>
+          <div><div class="cmp-label"><span>Share of MPs who voted in favour</span><b>${f2(ps)}</b></div><div class="track"><i class="fill" style="width:${ps}%;background:#A1A1A6"></i></div></div></div>
         <p class="srcline"><b>Survey:</b> ${srcs}</p><p class="srcline"><b>Vote${p.measures ? 's' : ''}:</b> ${votes}</p>
         <p class="note">${p.note}</p>`;
     } else {
       const pp2 = polParl(d);
-      body = `<div class="figure"><b>${pct(v)}</b><span>of public comments have a strongly charged tone</span></div>
+      body = `<div class="figure"><b>${pct(v)}</b><span>share of public comments with a strongly charged tone, from 0 to 1</span></div>
         <span class="tag" style="background:${realColor(c)}">${realTag(c)}</span>
         <div class="cmp">
           <div><div class="cmp-label"><span>YouTube comments, strongly charged</span><b>${pct(v)}</b></div><div class="track"><i class="fill" style="width:${v}%;background:var(--ink)"></i></div></div>

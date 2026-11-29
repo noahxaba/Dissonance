@@ -31,3 +31,9 @@
 .intro-skip { position: absolute; top: calc(18px + env(safe-area-inset-top, 0px)); right: max(20px, env(safe-area-inset-right, 0px)); background: none; border: 0; font: 500 13px 'Inter', Arial, sans-serif; color: #6E6E73; cursor: pointer; padding: 10px; }
 .intro-skip:hover { color: #1D1D1F; }
 @media (prefers-reduced-motion: reduce) { .intro, .intro * { transition: none !important; animation: none !important; } }
+/* "D × Hi! PARIS": shown beside the D at the start, then it gives way to the rest of the name */
+.intro-mark { position: relative; }
+.intro-collab { position: absolute; top: 50%; left: 0; display: flex; align-items: center; gap: calc(var(--h) * .22); padding-left: calc(var(--h) * .3); transform: translateY(-50%); opacity: 0; filter: blur(6px); transition: opacity .45s ease, filter .45s ease; pointer-events: none; white-space: nowrap; }
+.intro-collab .x { font-family: 'Inter Tight', 'Inter', Arial, sans-serif; font-weight: 500; font-size: calc(var(--h) * .55); color: #86868B; line-height: 1; }
+.intro-collab img { height: calc(var(--h) * .95); width: auto; display: block; }
+.intro.collab .intro-collab { opacity: 1; filter: none; transition: opacity .9s ease .35s, filter .9s ease .35s; }
