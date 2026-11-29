@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dissonance</title>
+<meta name="description" content="Dissonance measures the gap between what citizens ask for and what parliaments talk about, country by country, across Europe.">
+<link rel="icon" href="assets/logo/dissonance-D-noir.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/intro.css">
+<!-- 3D map engine (three.js r128). Without it, or without WebGL, the site falls back to a flat map. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<div class="intro" id="intro" role="dialog" aria-label="Dissonance opening" tabindex="0">
+  <button type="button" class="intro-skip" id="intro-skip">Skip intro</button>
+  <div class="intro-stage">
+    <div class="intro-mark" id="intro-mark" aria-hidden="true">
+      <svg viewBox="28 28 422 474">
+        <g id="intro-d">
+          <!-- one stroke: up the left bar's free end, round the bowl, and back in to the inner free end, which stops beside the first -->
+          <path class="pen" id="pen-d" pathLength="1" stroke-width="62" d="M64 283 V428 A38 38 0 0 0 102 466 H230 C344 466 414 388 414 265 C414 142 344 64 230 64 H115 C84 64 64 86 64 113 C64 154 101 170 143 178 C191 188 211 207 211 252 V333"/>
+        </g>
+      </svg>
+      <span class="intro-word" id="intro-word"></span>
+    </div>
+    <p class="intro-line">What people ask for. <span>What parliament talks about.</span></p>
+    <button type="button" class="intro-enter" id="intro-enter">Enter</button>
+  </div>
+  <p class="intro-hint"><i></i>Click anywhere to begin</p>
+</div>
+
+<header class="nav pad">
+  <div class="wrap">
+    <a class="brand" href="#citizens" aria-label="Dissonance, home">
+      <svg viewBox="28 28 422 474" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="62" stroke-linecap="round" stroke-linejoin="round" d="M64 283 V428 A38 38 0 0 0 102 466 H230 C344 466 414 388 414 265 C414 142 344 64 230 64 H115 C84 64 64 86 64 113 C64 154 101 170 143 178 C191 188 211 207 211 252 V333"/></svg>
+      <span>issonance</span>
+    </a>
+    <nav class="seg" id="tabs" aria-label="Sections"></nav>
+    <span class="sim">All figures are simulated</span>
+  </div>
+</header>
+
+<main class="pad" id="main">
+  <div class="wrap">
+    <!-- ============ FOR CITIZENS ============ -->
+    <section id="view-citizens">
+      <div class="hero">
+        <h1>What people ask for. <span>What parliament talks about.</span></h1>
+        <p id="mode-lede"></p>
+        <div class="controls"><div class="seg" id="mode" role="group" aria-label="What the map shows"></div></div>
+      </div>
+      <div class="maptile">
+        <span class="simbadge">Simulated data</span>
+        <div class="maptile-top"><div class="seg scroll on-tile" id="topics" role="group" aria-label="Issues"></div></div>
+        <div class="stage3d" id="cit-stage" role="img" aria-label="Tilted relief map of Europe: each country is raised by its score"></div>
+        <div class="chip" id="cit-chip" aria-live="polite"></div>
+        <div class="maptile-bottom">
+          <div class="time">
+            <button type="button" class="play" id="play" aria-label="Play the timeline"><svg viewBox="0 0 14 14" id="play-icon"><path d="M3 1.5 L12 7 L3 12.5 Z"/></svg></button>
+            <span class="yearbig" id="yearbig">2026</span>
+            <div class="slider"><input type="range" id="year" min="0" max="6" step="1" value="6" aria-label="Year"><div class="ticks" id="ticks"></div></div>
+          </div>
+          <div class="legend" id="cit-legend"></div>
+        </div>
+      </div>
+      <div class="duo">
+        <article class="tile" id="cit-detail" aria-live="polite"></article>
+        <article class="tile" id="cit-trend"></article>
+      </div>
+      <section class="method" aria-labelledby="method-title">
+        <h2 id="method-title">How a score is built. <span>Two voices, measured the same way, then compared.</span></h2>
+        <div><h3>What people ask for</h3><p>The share of citizens who name the issue among their top concerns, and where they stand on it, from aggregated public surveys.</p></div>
+        <div><h3>What parliament talks about</h3><p>The share of parliamentary speeches spent on the issue, the position they take and how heated the language is. No member of parliament is ever named.</p></div>
+        <div><h3>The gap</h3><p>0 means parliament debates the issue as much as people care about it. The further it climbs, the further they drift, either by ignoring the issue or by over-debating it.</p></div>
+        <p class="src">Sources planned: national parliamentary records, Eurobarometer, YouGov. Every figure on this page is simulated to show how the tool works, with its sample size and margin of error.</p>
+      </section>
+      <div class="rank-head"><h2 id="rank-title"></h2><p id="rank-sub"></p></div>
+      <div class="rows" id="ranks"></div>
+    </section>
+
+    <!-- ============ FOR COMPANIES ============ -->
+    <section id="view-companies" hidden>
+      <div class="hero">
+        <h1>Does the political climate <span>fit your plans?</span></h1>
+        <p>Pick one of the Hi! PARIS hackathon partners and a business line. The higher a country rises, the more political friction that activity meets there. We describe the climate; we never give advice.</p>
+        <div class="controls"><div class="seg scroll" id="co-list" role="group" aria-label="Company"></div></div>
+      </div>
+      <div class="maptile">
+        <div class="maptile-top"><div class="seg on-tile" id="lines" role="group" aria-label="Business line"></div></div>
+        <div class="stage3d" id="co-stage" role="img" aria-label="Tilted relief map of Europe: each country is raised by its political friction score"></div>
+        <span class="simbadge">Simulated data</span>
+        <div class="chip" id="co-chip" aria-live="polite"></div>
+        <div class="maptile-bottom">
+          <span class="note">Political friction combines the tone of parliament and public support for the activity.</span>
+          <div class="legend"><span>Supportive</span><span class="bar"><i style="background:var(--s0)"></i><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i></span><span>Hostile</span></div>
+        </div>
+      </div>
+      <div class="duo">
+        <article class="tile" id="co-detail" aria-live="polite"></article>
+        <article class="tile" id="co-signals"></article>
+      </div>
+      <div class="statement"><p>Laws rarely surprise those who listen early. <span>Dissonance shows where the debate is turning, country by country.</span></p></div>
+      <div class="rank-head"><h2 id="co-rank-title"></h2><p>Click a country to see its details.</p></div>
+      <div class="rows" id="co-rows"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="pad">
+  <div class="wrap">
+    <span>Dissonance compares what citizens ask for (surveys) with what parliaments spend their speeches on. No member of parliament is ever named.</span>
+    <span>Simulated data. Company views are illustrations, not assessments of these companies.</span>
+  </div>
+</footer>
+
+<script src="js/europe-data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/intro.js"></script>
+</body>
+</html>
