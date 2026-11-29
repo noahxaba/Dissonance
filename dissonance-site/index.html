@@ -40,7 +40,7 @@
     </a>
     <nav class="seg" id="tabs" aria-label="Sections"></nav>
     <div class="nav-end">
-      <span class="sim">Simulated data</span>
+      <span class="sim">Simulated data, except immigration</span>
       <a class="partner" href="https://hi-paris.fr/" target="_blank" rel="noopener" aria-label="Hi! PARIS, the AI for society centre of HEC Paris and Institut Polytechnique de Paris"><img src="assets/partners/hi-paris.png" alt="Hi! PARIS" width="184" height="120"></a>
     </div>
   </div>
@@ -53,9 +53,10 @@
       <div class="hero">
         <h1>What people ask for. <span>What parliament talks about.</span></h1>
         <p id="mode-lede"></p>
-        <div class="controls"><div class="seg" id="mode" role="group" aria-label="What the map shows"></div></div>
+        <div class="controls"><div class="seg scroll" id="mode" role="group" aria-label="What the map shows"></div></div>
       </div>
       <div class="maptile">
+        <span class="simbadge" id="cit-badge">Simulated data</span>
         <div class="maptile-top"><div class="seg scroll on-tile" id="topics" role="group" aria-label="Issues"></div></div>
         <div class="stage3d" id="cit-stage" role="img" aria-label="Tilted relief map of Europe: each country is raised by its score"></div>
         <div class="chip" id="cit-chip" aria-live="polite"></div>
@@ -72,7 +73,7 @@
         <article class="tile" id="cit-detail" aria-live="polite"></article>
         <article class="tile" id="cit-trend"></article>
       </div>
-      <a class="more-card" href="#more"><span><b>How a score is built</b><span>Method, sources and full rankings</span></span><i aria-hidden="true">›</i></a>
+      <a class="more-card" href="method.html"><span><b>How it works</b><span>The idea, the numbers and our method</span></span><i aria-hidden="true">›</i></a>
     </section>
 
     <!-- ============ FOR COMPANIES ============ -->
@@ -95,28 +96,7 @@
         <article class="tile" id="co-detail" aria-live="polite"></article>
         <article class="tile" id="co-signals"></article>
       </div>
-      <a class="more-card" href="#more"><span><b>Full rankings</b><span>Every country, best fit to most friction</span></span><i aria-hidden="true">›</i></a>
-    </section>
-
-    <!-- ============ ANNEX: METHOD AND RANKINGS ============ -->
-    <section id="view-more" hidden>
-      <div class="hero hero-small">
-        <h1>Behind <span>the map.</span></h1>
-      </div>
-      <section class="method tile-flat" aria-labelledby="method-title">
-        <h2 id="method-title">How a score is built. <span>Two voices, measured the same way, then compared.</span></h2>
-        <div><h3>What people ask for</h3><p>The share of citizens who name the issue among their top concerns, and where they stand on it, from aggregated public surveys.</p></div>
-        <div><h3>What parliament talks about</h3><p>The share of parliamentary speeches spent on the issue, the position they take and how heated the language is. No member of parliament is ever named.</p></div>
-        <div><h3>The gap</h3><p>0 means parliament debates the issue as much as people care about it. The further it climbs, the further they drift, either by ignoring the issue or by over-debating it.</p></div>
-        <p class="src">Sources planned: national parliamentary records, Eurobarometer, YouGov. For now every figure is simulated, so you can see how the tool works.</p>
-      </section>
-      <div class="rank-head"><h2 id="rank-title"></h2><p id="rank-sub"></p></div>
-      <div class="rows" id="ranks"></div>
-      <div class="annex-co">
-      <div class="statement"><p>Laws rarely surprise those who listen early. <span>Dissonance shows where the debate is turning, country by country.</span></p></div>
-      <div class="rank-head"><h2 id="co-rank-title"></h2><p id="co-rank-sub"></p></div>
-      <div class="rows" id="co-rows"></div>
-      </div>
+      <a class="more-card" href="method.html"><span><b>How it works</b><span>The idea, the numbers and our method</span></span><i aria-hidden="true">›</i></a>
     </section>
   </div>
 </main>
@@ -124,11 +104,12 @@
 <footer class="pad">
   <div class="wrap">
     <span>Dissonance · Hi!ckathon 2026, team 57</span>
-    <span>Prototype with simulated data. No member of parliament is ever named.</span>
+    <span>Immigration uses real data computed by our team. Other issues are simulated. No member of parliament is ever named.</span>
   </div>
 </footer>
 
 <script src="js/europe-data.js"></script>
+<script src="js/immigration-data.js"></script>
 <script src="js/app.js"></script>
 <script src="js/intro.js"></script>
 </body>
