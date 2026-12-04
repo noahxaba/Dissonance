@@ -1,0 +1,14 @@
+public_issue,cap_topic,cap_code,confidence,note
+Immigration,Immigration,9,high,Same concept in both sources
+Economy,Macroeconomics,1,high,CAP 1 covers growth inflation budget and public debt
+Unemployment,Labor,5,medium,CAP 5 is broader (employment rights pensions unions)
+Health,Health,3,high,Same concept
+Housing,Housing,14,high,Same concept
+Environment,Environment,7,high,YouGov item is Environment and climate change
+Energy supplies,Energy,8,high,Same concept (prices and supply)
+Crime,Law and Crime,12,high,Same concept
+Education,Education,6,high,Same concept
+Threat of terrorism,Defense,16,low,CAP files counter-terrorism under Defense (homeland security) and partly under Law and Crime
+Rich-poor gap,Social Welfare,13,low,Inequality has no single CAP topic; Social Welfare is the closest
+Relationship with EU,International Affairs,19,low,EU relations sit in CAP 19; in the UK this is mostly Brexit
+Infrastructure,Transportation,10,low,CAP 10 covers roads rail and public works; digital infrastructure is elsewhere

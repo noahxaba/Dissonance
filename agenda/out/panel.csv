@@ -1,0 +1,560 @@
+country,half,public_issue,cap_topic,confidence,pub_pct,n_waves,n_speeches,parl_pct,n_total,pub_norm,parl_norm
+DK,2016H2,Threat of terrorism,Defense,low,13.0,2,77,1.292,5958,6.952,1.516
+DK,2016H2,Education,Education,high,20.5,2,647,10.859,5958,10.963,12.741
+DK,2016H2,Energy supplies,Energy,high,3.5,2,320,5.371,5958,1.872,6.302
+DK,2016H2,Environment,Environment,high,16.5,2,304,5.102,5958,8.824,5.987
+DK,2016H2,Health,Health,high,28.0,2,333,5.589,5958,14.973,6.558
+DK,2016H2,Housing,Housing,high,2.5,2,259,4.347,5958,1.337,5.1
+DK,2016H2,Immigration,Immigration,high,33.0,2,410,6.882,5958,17.647,8.074
+DK,2016H2,Relationship with EU,International Affairs,low,12.5,2,499,8.375,5958,6.684,9.827
+DK,2016H2,Unemployment,Labor,medium,7.0,2,457,7.67,5958,3.743,9.0
+DK,2016H2,Crime,Law and Crime,high,8.0,2,463,7.771,5958,4.278,9.118
+DK,2016H2,Economy,Macroeconomics,high,16.5,2,694,11.648,5958,8.824,13.667
+DK,2016H2,Rich-poor gap,Social Welfare,low,21.5,2,428,7.184,5958,11.497,8.429
+DK,2016H2,Infrastructure,Transportation,low,4.5,2,187,3.139,5958,2.406,3.683
+DK,2017H1,Threat of terrorism,Defense,low,16.5,2,128,1.048,12211,9.167,1.282
+DK,2017H1,Education,Education,high,17.5,2,882,7.223,12211,9.722,8.835
+DK,2017H1,Energy supplies,Energy,high,3.0,2,400,3.276,12211,1.667,4.007
+DK,2017H1,Environment,Environment,high,12.5,2,558,4.57,12211,6.944,5.59
+DK,2017H1,Health,Health,high,27.0,2,964,7.895,12211,15.0,9.656
+DK,2017H1,Housing,Housing,high,2.0,2,671,5.495,12211,1.111,6.721
+DK,2017H1,Immigration,Immigration,high,30.0,2,940,7.698,12211,16.667,9.416
+DK,2017H1,Relationship with EU,International Affairs,low,15.0,2,897,7.346,12211,8.333,8.985
+DK,2017H1,Unemployment,Labor,medium,5.0,2,1051,8.607,12211,2.778,10.528
+DK,2017H1,Crime,Law and Crime,high,11.0,2,858,7.026,12211,6.111,8.595
+DK,2017H1,Economy,Macroeconomics,high,12.5,2,1163,9.524,12211,6.944,11.65
+DK,2017H1,Rich-poor gap,Social Welfare,low,21.5,2,921,7.542,12211,11.944,9.226
+DK,2017H1,Infrastructure,Transportation,low,6.5,2,550,4.504,12211,3.611,5.509
+DK,2017H2,Threat of terrorism,Defense,low,17.0,2,172,3.261,5274,9.14,3.911
+DK,2017H2,Education,Education,high,15.5,2,394,7.471,5274,8.333,8.959
+DK,2017H2,Energy supplies,Energy,high,3.0,2,218,4.133,5274,1.613,4.957
+DK,2017H2,Environment,Environment,high,18.0,2,331,6.276,5274,9.677,7.526
+DK,2017H2,Health,Health,high,34.0,2,244,4.626,5274,18.28,5.548
+DK,2017H2,Housing,Housing,high,2.5,2,201,3.811,5274,1.344,4.57
+DK,2017H2,Immigration,Immigration,high,31.0,2,533,10.106,5274,16.667,12.119
+DK,2017H2,Relationship with EU,International Affairs,low,8.5,2,255,4.835,5274,4.57,5.798
+DK,2017H2,Unemployment,Labor,medium,4.0,2,396,7.509,5274,2.151,9.004
+DK,2017H2,Crime,Law and Crime,high,18.0,2,306,5.802,5274,9.677,6.958
+DK,2017H2,Economy,Macroeconomics,high,8.5,2,806,15.283,5274,4.57,18.327
+DK,2017H2,Rich-poor gap,Social Welfare,low,19.0,2,274,5.195,5274,10.215,6.23
+DK,2017H2,Infrastructure,Transportation,low,7.0,2,268,5.082,5274,3.763,6.094
+DK,2018H1,Threat of terrorism,Defense,low,11.5,2,60,0.718,8361,6.425,0.935
+DK,2018H1,Education,Education,high,17.0,2,713,8.528,8361,9.497,11.115
+DK,2018H1,Energy supplies,Energy,high,3.5,2,353,4.222,8361,1.955,5.503
+DK,2018H1,Environment,Environment,high,20.5,2,506,6.052,8361,11.453,7.888
+DK,2018H1,Health,Health,high,34.5,2,622,7.439,8361,19.274,9.696
+DK,2018H1,Housing,Housing,high,2.0,2,225,2.691,8361,1.117,3.507
+DK,2018H1,Immigration,Immigration,high,30.5,2,962,11.506,8361,17.039,14.996
+DK,2018H1,Relationship with EU,International Affairs,low,8.0,2,583,6.973,8361,4.469,9.088
+DK,2018H1,Unemployment,Labor,medium,3.0,2,560,6.698,8361,1.676,8.73
+DK,2018H1,Crime,Law and Crime,high,12.0,2,593,7.092,8361,6.704,9.244
+DK,2018H1,Economy,Macroeconomics,high,8.5,2,456,5.454,8361,4.749,7.108
+DK,2018H1,Rich-poor gap,Social Welfare,low,21.5,2,414,4.952,8361,12.011,6.454
+DK,2018H1,Infrastructure,Transportation,low,6.5,2,368,4.401,8361,3.631,5.737
+DK,2018H2,Threat of terrorism,Defense,low,7.5,2,98,1.54,6364,4.132,1.844
+DK,2018H2,Education,Education,high,17.0,2,596,9.365,6364,9.366,11.214
+DK,2018H2,Energy supplies,Energy,high,5.0,2,212,3.331,6364,2.755,3.989
+DK,2018H2,Environment,Environment,high,29.5,2,303,4.761,6364,16.253,5.701
+DK,2018H2,Health,Health,high,36.0,2,416,6.537,6364,19.835,7.827
+DK,2018H2,Housing,Housing,high,1.5,2,365,5.735,6364,0.826,6.867
+DK,2018H2,Immigration,Immigration,high,28.0,2,750,11.785,6364,15.427,14.111
+DK,2018H2,Relationship with EU,International Affairs,low,8.5,2,349,5.484,6364,4.683,6.566
+DK,2018H2,Unemployment,Labor,medium,2.5,2,582,9.145,6364,1.377,10.95
+DK,2018H2,Crime,Law and Crime,high,12.5,2,520,8.171,6364,6.887,9.784
+DK,2018H2,Economy,Macroeconomics,high,8.0,2,533,8.375,6364,4.408,10.028
+DK,2018H2,Rich-poor gap,Social Welfare,low,18.5,2,370,5.814,6364,10.193,6.961
+DK,2018H2,Infrastructure,Transportation,low,7.0,2,221,3.473,6364,3.857,4.158
+DK,2019H1,Threat of terrorism,Defense,low,9.0,2,77,1.073,7173,4.945,1.375
+DK,2019H1,Education,Education,high,14.0,2,371,5.172,7173,7.692,6.627
+DK,2019H1,Energy supplies,Energy,high,5.0,2,340,4.74,7173,2.747,6.074
+DK,2019H1,Environment,Environment,high,37.5,2,584,8.142,7173,20.604,10.432
+DK,2019H1,Health,Health,high,42.5,2,774,10.79,7173,23.352,13.826
+DK,2019H1,Housing,Housing,high,1.5,2,172,2.398,7173,0.824,3.073
+DK,2019H1,Immigration,Immigration,high,23.5,2,599,8.351,7173,12.912,10.7
+DK,2019H1,Relationship with EU,International Affairs,low,6.5,2,415,5.786,7173,3.571,7.413
+DK,2019H1,Unemployment,Labor,medium,3.0,2,615,8.574,7173,1.648,10.986
+DK,2019H1,Crime,Law and Crime,high,8.0,2,433,6.037,7173,4.396,7.735
+DK,2019H1,Economy,Macroeconomics,high,8.0,2,510,7.11,7173,4.396,9.11
+DK,2019H1,Rich-poor gap,Social Welfare,low,18.0,2,429,5.981,7173,9.89,7.663
+DK,2019H1,Infrastructure,Transportation,low,5.5,2,279,3.89,7173,3.022,4.984
+DK,2019H2,Threat of terrorism,Defense,low,8.5,2,78,1.248,6252,4.607,1.45
+DK,2019H2,Education,Education,high,13.5,2,456,7.294,6252,7.317,8.476
+DK,2019H2,Energy supplies,Energy,high,4.5,2,80,1.28,6252,2.439,1.487
+DK,2019H2,Environment,Environment,high,34.0,2,344,5.502,6252,18.428,6.394
+DK,2019H2,Health,Health,high,39.0,2,252,4.031,6252,21.138,4.684
+DK,2019H2,Housing,Housing,high,2.0,2,185,2.959,6252,1.084,3.439
+DK,2019H2,Immigration,Immigration,high,26.0,2,868,13.884,6252,14.092,16.134
+DK,2019H2,Relationship with EU,International Affairs,low,6.0,2,438,7.006,6252,3.252,8.141
+DK,2019H2,Unemployment,Labor,medium,2.0,2,316,5.054,6252,1.084,5.874
+DK,2019H2,Crime,Law and Crime,high,12.0,2,413,6.606,6252,6.504,7.677
+DK,2019H2,Economy,Macroeconomics,high,14.5,2,1086,17.37,6252,7.859,20.186
+DK,2019H2,Rich-poor gap,Social Welfare,low,14.5,2,593,9.485,6252,7.859,11.022
+DK,2019H2,Infrastructure,Transportation,low,8.0,2,271,4.335,6252,4.336,5.037
+DK,2020H1,Threat of terrorism,Defense,low,7.5,2,113,1.029,10980,4.202,1.32
+DK,2020H1,Education,Education,high,9.5,2,686,6.248,10980,5.322,8.016
+DK,2020H1,Energy supplies,Energy,high,4.0,2,143,1.302,10980,2.241,1.671
+DK,2020H1,Environment,Environment,high,26.5,2,720,6.557,10980,14.846,8.413
+DK,2020H1,Health,Health,high,34.0,2,952,8.67,10980,19.048,11.124
+DK,2020H1,Housing,Housing,high,2.0,2,293,2.668,10980,1.12,3.424
+DK,2020H1,Immigration,Immigration,high,18.0,2,1729,15.747,10980,10.084,20.203
+DK,2020H1,Relationship with EU,International Affairs,low,7.5,2,609,5.546,10980,4.202,7.116
+DK,2020H1,Unemployment,Labor,medium,13.5,2,537,4.891,10980,7.563,6.275
+DK,2020H1,Crime,Law and Crime,high,8.0,2,788,7.177,10980,4.482,9.208
+DK,2020H1,Economy,Macroeconomics,high,28.0,2,869,7.914,10980,15.686,10.154
+DK,2020H1,Rich-poor gap,Social Welfare,low,12.0,2,630,5.738,10980,6.723,7.362
+DK,2020H1,Infrastructure,Transportation,low,8.0,2,489,4.454,10980,4.482,5.714
+DK,2020H2,Threat of terrorism,Defense,low,6.5,2,164,2.345,6995,3.704,3.077
+DK,2020H2,Education,Education,high,5.5,2,316,4.518,6995,3.134,5.929
+DK,2020H2,Energy supplies,Energy,high,5.0,2,60,0.858,6995,2.849,1.126
+DK,2020H2,Environment,Environment,high,25.0,2,445,6.362,6995,14.245,8.349
+DK,2020H2,Health,Health,high,38.0,2,666,9.521,6995,21.652,12.495
+DK,2020H2,Housing,Housing,high,1.0,2,156,2.23,6995,0.57,2.927
+DK,2020H2,Immigration,Immigration,high,20.5,2,926,13.238,6995,11.681,17.373
+DK,2020H2,Relationship with EU,International Affairs,low,6.0,2,359,5.132,6995,3.419,6.735
+DK,2020H2,Unemployment,Labor,medium,9.5,2,413,5.904,6995,5.413,7.749
+DK,2020H2,Crime,Law and Crime,high,6.5,2,530,7.577,6995,3.704,9.944
+DK,2020H2,Economy,Macroeconomics,high,38.0,2,751,10.736,6995,21.652,14.09
+DK,2020H2,Rich-poor gap,Social Welfare,low,10.0,2,354,5.061,6995,5.698,6.642
+DK,2020H2,Infrastructure,Transportation,low,4.0,2,190,2.716,6995,2.279,3.565
+DK,2021H1,Threat of terrorism,Defense,low,9.333,3,177,1.486,11915,5.263,1.87
+DK,2021H1,Education,Education,high,8.0,3,959,8.049,11915,4.511,10.134
+DK,2021H1,Energy supplies,Energy,high,3.667,3,158,1.326,11915,2.068,1.67
+DK,2021H1,Environment,Environment,high,25.333,3,463,3.886,11915,14.286,4.893
+DK,2021H1,Health,Health,high,37.333,3,1230,10.323,11915,21.053,12.998
+DK,2021H1,Housing,Housing,high,2.333,3,307,2.577,11915,1.316,3.244
+DK,2021H1,Immigration,Immigration,high,21.667,3,1383,11.607,11915,12.218,14.615
+DK,2021H1,Relationship with EU,International Affairs,low,5.333,3,693,5.816,11915,3.008,7.323
+DK,2021H1,Unemployment,Labor,medium,6.0,3,536,4.499,11915,3.383,5.664
+DK,2021H1,Crime,Law and Crime,high,7.0,3,1312,11.011,11915,3.947,13.865
+DK,2021H1,Economy,Macroeconomics,high,34.667,3,873,7.327,11915,19.549,9.225
+DK,2021H1,Rich-poor gap,Social Welfare,low,11.667,3,823,6.907,11915,6.579,8.697
+DK,2021H1,Infrastructure,Transportation,low,5.0,3,549,4.608,11915,2.82,5.802
+DK,2021H2,Threat of terrorism,Defense,low,8.0,2,132,2.902,4549,4.507,3.52
+DK,2021H2,Education,Education,high,7.0,2,325,7.144,4549,3.944,8.667
+DK,2021H2,Energy supplies,Energy,high,8.5,2,108,2.374,4549,4.789,2.88
+DK,2021H2,Environment,Environment,high,33.5,2,231,5.078,4549,18.873,6.16
+DK,2021H2,Health,Health,high,46.0,2,327,7.188,4549,25.915,8.72
+DK,2021H2,Housing,Housing,high,3.5,2,81,1.781,4549,1.972,2.16
+DK,2021H2,Immigration,Immigration,high,22.5,2,576,12.662,4549,12.676,15.36
+DK,2021H2,Relationship with EU,International Affairs,low,5.5,2,252,5.54,4549,3.099,6.72
+DK,2021H2,Unemployment,Labor,medium,3.0,2,346,7.606,4549,1.69,9.227
+DK,2021H2,Crime,Law and Crime,high,7.5,2,349,7.672,4549,4.225,9.307
+DK,2021H2,Economy,Macroeconomics,high,15.0,2,483,10.618,4549,8.451,12.88
+DK,2021H2,Rich-poor gap,Social Welfare,low,11.0,2,406,8.925,4549,6.197,10.827
+DK,2021H2,Infrastructure,Transportation,low,6.5,2,134,2.946,4549,3.662,3.573
+DK,2022H1,Threat of terrorism,Defense,low,16.0,2,343,4.413,7772,9.014,5.395
+DK,2022H1,Education,Education,high,5.5,2,695,8.942,7772,3.099,10.931
+DK,2022H1,Energy supplies,Energy,high,32.5,2,348,4.478,7772,18.31,5.473
+DK,2022H1,Environment,Environment,high,23.0,2,413,5.314,7772,12.958,6.496
+DK,2022H1,Health,Health,high,30.5,2,689,8.865,7772,17.183,10.837
+DK,2022H1,Housing,Housing,high,2.5,2,207,2.663,7772,1.408,3.256
+DK,2022H1,Immigration,Immigration,high,14.5,2,943,12.133,7772,8.169,14.832
+DK,2022H1,Relationship with EU,International Affairs,low,8.0,2,541,6.961,7772,4.507,8.509
+DK,2022H1,Unemployment,Labor,medium,1.0,2,360,4.632,7772,0.563,5.662
+DK,2022H1,Crime,Law and Crime,high,5.5,2,659,8.479,7772,3.099,10.365
+DK,2022H1,Economy,Macroeconomics,high,22.0,2,497,6.395,7772,12.394,7.817
+DK,2022H1,Rich-poor gap,Social Welfare,low,11.5,2,464,5.97,7772,6.479,7.298
+DK,2022H1,Infrastructure,Transportation,low,5.0,2,199,2.56,7772,2.817,3.13
+ES,2021H1,Threat of terrorism,Defense,low,1.0,1,34,1.478,2301,0.524,2.25
+ES,2021H1,Education,Education,high,6.0,1,25,1.086,2301,3.141,1.655
+ES,2021H1,Energy supplies,Energy,high,7.0,1,72,3.129,2301,3.665,4.765
+ES,2021H1,Environment,Environment,high,8.0,1,73,3.173,2301,4.188,4.831
+ES,2021H1,Health,Health,high,27.0,1,198,8.605,2301,14.136,13.104
+ES,2021H1,Housing,Housing,high,9.0,1,110,4.781,2301,4.712,7.28
+ES,2021H1,Immigration,Immigration,high,16.0,1,45,1.956,2301,8.377,2.978
+ES,2021H1,Relationship with EU,International Affairs,low,3.0,1,98,4.259,2301,1.571,6.486
+ES,2021H1,Unemployment,Labor,medium,47.0,1,129,5.606,2301,24.607,8.537
+ES,2021H1,Crime,Law and Crime,high,3.0,1,266,11.56,2301,1.571,17.604
+ES,2021H1,Economy,Macroeconomics,high,47.0,1,358,15.558,2301,24.607,23.693
+ES,2021H1,Rich-poor gap,Social Welfare,low,16.0,1,57,2.477,2301,8.377,3.772
+ES,2021H1,Infrastructure,Transportation,low,1.0,1,46,1.999,2301,0.524,3.044
+ES,2021H2,Threat of terrorism,Defense,low,1.5,2,12,0.625,1921,0.783,0.865
+ES,2021H2,Education,Education,high,10.0,2,80,4.164,1921,5.222,5.768
+ES,2021H2,Energy supplies,Energy,high,18.0,2,135,7.028,1921,9.399,9.733
+ES,2021H2,Environment,Environment,high,11.5,2,37,1.926,1921,6.005,2.668
+ES,2021H2,Health,Health,high,29.5,2,117,6.091,1921,15.405,8.435
+ES,2021H2,Housing,Housing,high,9.5,2,93,4.841,1921,4.961,6.705
+ES,2021H2,Immigration,Immigration,high,16.0,2,16,0.833,1921,8.355,1.154
+ES,2021H2,Relationship with EU,International Affairs,low,1.5,2,53,2.759,1921,0.783,3.821
+ES,2021H2,Unemployment,Labor,medium,34.0,2,151,7.86,1921,17.755,10.887
+ES,2021H2,Crime,Law and Crime,high,4.5,2,162,8.433,1921,2.35,11.68
+ES,2021H2,Economy,Macroeconomics,high,40.0,2,391,20.354,1921,20.888,28.19
+ES,2021H2,Rich-poor gap,Social Welfare,low,13.0,2,49,2.551,1921,6.789,3.533
+ES,2021H2,Infrastructure,Transportation,low,2.5,2,91,4.737,1921,1.305,6.561
+ES,2022H1,Threat of terrorism,Defense,low,3.5,2,19,1.171,1622,1.823,1.518
+ES,2022H1,Education,Education,high,8.0,2,29,1.788,1622,4.167,2.316
+ES,2022H1,Energy supplies,Energy,high,33.5,2,186,11.467,1622,17.448,14.856
+ES,2022H1,Environment,Environment,high,9.0,2,54,3.329,1622,4.688,4.313
+ES,2022H1,Health,Health,high,21.5,2,79,4.871,1622,11.198,6.31
+ES,2022H1,Housing,Housing,high,8.0,2,42,2.589,1622,4.167,3.355
+ES,2022H1,Immigration,Immigration,high,12.0,2,92,5.672,1622,6.25,7.348
+ES,2022H1,Relationship with EU,International Affairs,low,3.0,2,102,6.289,1622,1.562,8.147
+ES,2022H1,Unemployment,Labor,medium,23.0,2,111,6.843,1622,11.979,8.866
+ES,2022H1,Crime,Law and Crime,high,5.0,2,125,7.707,1622,2.604,9.984
+ES,2022H1,Economy,Macroeconomics,high,50.0,2,314,19.359,1622,26.042,25.08
+ES,2022H1,Rich-poor gap,Social Welfare,low,13.5,2,58,3.576,1622,7.031,4.633
+ES,2022H1,Infrastructure,Transportation,low,2.0,2,41,2.528,1622,1.042,3.275
+ES,2022H2,Threat of terrorism,Defense,low,1.5,2,28,1.299,2155,0.789,1.889
+ES,2022H2,Education,Education,high,8.0,2,71,3.295,2155,4.211,4.791
+ES,2022H2,Energy supplies,Energy,high,23.5,2,161,7.471,2155,12.368,10.864
+ES,2022H2,Environment,Environment,high,11.5,2,51,2.367,2155,6.053,3.441
+ES,2022H2,Health,Health,high,27.0,2,86,3.991,2155,14.211,5.803
+ES,2022H2,Housing,Housing,high,13.5,2,58,2.691,2155,7.105,3.914
+ES,2022H2,Immigration,Immigration,high,10.0,2,60,2.784,2155,5.263,4.049
+ES,2022H2,Relationship with EU,International Affairs,low,2.0,2,111,5.151,2155,1.053,7.49
+ES,2022H2,Unemployment,Labor,medium,22.0,2,120,5.568,2155,11.579,8.097
+ES,2022H2,Crime,Law and Crime,high,6.0,2,189,8.77,2155,3.158,12.753
+ES,2022H2,Economy,Macroeconomics,high,48.5,2,443,20.557,2155,25.526,29.892
+ES,2022H2,Rich-poor gap,Social Welfare,low,14.5,2,35,1.624,2155,7.632,2.362
+ES,2022H2,Infrastructure,Transportation,low,2.0,2,69,3.202,2155,1.053,4.656
+ES,2023H1,Threat of terrorism,Defense,low,1.0,2,4,0.697,574,0.521,1.084
+ES,2023H1,Education,Education,high,9.5,2,1,0.174,574,4.948,0.271
+ES,2023H1,Energy supplies,Energy,high,7.0,2,11,1.916,574,3.646,2.981
+ES,2023H1,Environment,Environment,high,11.0,2,21,3.659,574,5.729,5.691
+ES,2023H1,Health,Health,high,31.0,2,75,13.066,574,16.146,20.325
+ES,2023H1,Housing,Housing,high,22.5,2,3,0.523,574,11.719,0.813
+ES,2023H1,Immigration,Immigration,high,13.5,2,13,2.265,574,7.031,3.523
+ES,2023H1,Relationship with EU,International Affairs,low,1.5,2,37,6.446,574,0.781,10.027
+ES,2023H1,Unemployment,Labor,medium,25.5,2,48,8.362,574,13.281,13.008
+ES,2023H1,Crime,Law and Crime,high,6.0,2,58,10.105,574,3.125,15.718
+ES,2023H1,Economy,Macroeconomics,high,45.0,2,77,13.415,574,23.438,20.867
+ES,2023H1,Rich-poor gap,Social Welfare,low,17.0,2,8,1.394,574,8.854,2.168
+ES,2023H1,Infrastructure,Transportation,low,1.5,2,13,2.265,574,0.781,3.523
+FR,2017H2,Threat of terrorism,Defense,low,31.0,2,291,2.544,11439,16.94,3.419
+FR,2017H2,Education,Education,high,9.0,2,530,4.633,11439,4.918,6.227
+FR,2017H2,Energy supplies,Energy,high,2.5,2,273,2.387,11439,1.366,3.207
+FR,2017H2,Environment,Environment,high,14.0,2,451,3.943,11439,7.65,5.298
+FR,2017H2,Health,Health,high,8.0,2,788,6.889,11439,4.372,9.258
+FR,2017H2,Housing,Housing,high,5.0,2,467,4.083,11439,2.732,5.486
+FR,2017H2,Immigration,Immigration,high,27.5,2,214,1.871,11439,15.027,2.514
+FR,2017H2,Relationship with EU,International Affairs,low,2.5,2,363,3.173,11439,1.366,4.265
+FR,2017H2,Unemployment,Labor,medium,28.5,2,1316,11.505,11439,15.574,15.461
+FR,2017H2,Crime,Law and Crime,high,4.5,2,893,7.807,11439,2.459,10.491
+FR,2017H2,Economy,Macroeconomics,high,26.5,2,2233,19.521,11439,14.481,26.234
+FR,2017H2,Rich-poor gap,Social Welfare,low,22.0,2,482,4.214,11439,12.022,5.663
+FR,2017H2,Infrastructure,Transportation,low,2.0,2,211,1.845,11439,1.093,2.479
+FR,2018H1,Threat of terrorism,Defense,low,24.0,2,993,6.82,14561,13.115,9.526
+FR,2018H1,Education,Education,high,8.0,2,865,5.941,14561,4.372,8.298
+FR,2018H1,Energy supplies,Energy,high,1.5,2,167,1.147,14561,0.82,1.602
+FR,2018H1,Environment,Environment,high,13.5,2,576,3.956,14561,7.377,5.526
+FR,2018H1,Health,Health,high,14.0,2,493,3.386,14561,7.65,4.729
+FR,2018H1,Housing,Housing,high,5.5,2,1522,10.453,14561,3.005,14.601
+FR,2018H1,Immigration,Immigration,high,31.0,2,1176,8.076,14561,16.94,11.282
+FR,2018H1,Relationship with EU,International Affairs,low,2.5,2,639,4.388,14561,1.366,6.13
+FR,2018H1,Unemployment,Labor,medium,22.5,2,696,4.78,14561,12.295,6.677
+FR,2018H1,Crime,Law and Crime,high,6.0,2,1078,7.403,14561,3.279,10.342
+FR,2018H1,Economy,Macroeconomics,high,24.0,2,943,6.476,14561,13.115,9.046
+FR,2018H1,Rich-poor gap,Social Welfare,low,27.5,2,311,2.136,14561,15.027,2.983
+FR,2018H1,Infrastructure,Transportation,low,3.0,2,965,6.627,14561,1.639,9.257
+FR,2018H2,Threat of terrorism,Defense,low,17.5,2,466,3.451,13503,9.589,5.17
+FR,2018H2,Education,Education,high,8.5,2,468,3.466,13503,4.658,5.192
+FR,2018H2,Energy supplies,Energy,high,2.0,2,202,1.496,13503,1.096,2.241
+FR,2018H2,Environment,Environment,high,18.5,2,609,4.51,13503,10.137,6.757
+FR,2018H2,Health,Health,high,11.5,2,979,7.25,13503,6.301,10.862
+FR,2018H2,Housing,Housing,high,4.5,2,249,1.844,13503,2.466,2.763
+FR,2018H2,Immigration,Immigration,high,29.5,2,294,2.177,13503,16.164,3.262
+FR,2018H2,Relationship with EU,International Affairs,low,2.5,2,346,2.562,13503,1.37,3.839
+FR,2018H2,Unemployment,Labor,medium,23.5,2,801,5.932,13503,12.877,8.887
+FR,2018H2,Crime,Law and Crime,high,5.0,2,1652,12.234,13503,2.74,18.329
+FR,2018H2,Economy,Macroeconomics,high,26.5,2,2164,16.026,13503,14.521,24.01
+FR,2018H2,Rich-poor gap,Social Welfare,low,29.0,2,489,3.621,13503,15.89,5.425
+FR,2018H2,Infrastructure,Transportation,low,4.0,2,294,2.177,13503,2.192,3.262
+FR,2019H1,Threat of terrorism,Defense,low,14.0,2,359,2.954,12152,7.568,4.171
+FR,2019H1,Education,Education,high,8.5,2,1048,8.624,12152,4.595,12.176
+FR,2019H1,Energy supplies,Energy,high,2.0,2,460,3.785,12152,1.081,5.344
+FR,2019H1,Environment,Environment,high,23.5,2,859,7.069,12152,12.703,9.98
+FR,2019H1,Health,Health,high,12.5,2,1165,9.587,12152,6.757,13.535
+FR,2019H1,Housing,Housing,high,5.0,2,205,1.687,12152,2.703,2.382
+FR,2019H1,Immigration,Immigration,high,25.5,2,81,0.667,12152,13.784,0.941
+FR,2019H1,Relationship with EU,International Affairs,low,3.0,2,327,2.691,12152,1.622,3.799
+FR,2019H1,Unemployment,Labor,medium,18.5,2,460,3.785,12152,10.0,5.344
+FR,2019H1,Crime,Law and Crime,high,4.5,2,956,7.867,12152,2.432,11.107
+FR,2019H1,Economy,Macroeconomics,high,34.5,2,1028,8.46,12152,18.649,11.944
+FR,2019H1,Rich-poor gap,Social Welfare,low,31.5,2,317,2.609,12152,17.027,3.683
+FR,2019H1,Infrastructure,Transportation,low,2.0,2,1342,11.043,12152,1.081,15.592
+FR,2019H2,Threat of terrorism,Defense,low,17.0,2,158,1.696,9318,9.392,2.57
+FR,2019H2,Education,Education,high,8.5,2,218,2.34,9318,4.696,3.546
+FR,2019H2,Energy supplies,Energy,high,2.5,2,148,1.588,9318,1.381,2.408
+FR,2019H2,Environment,Environment,high,28.0,2,982,10.539,9318,15.47,15.975
+FR,2019H2,Health,Health,high,19.0,2,1407,15.1,9318,10.497,22.889
+FR,2019H2,Housing,Housing,high,4.5,2,273,2.93,9318,2.486,4.441
+FR,2019H2,Immigration,Immigration,high,23.0,2,110,1.181,9318,12.707,1.789
+FR,2019H2,Relationship with EU,International Affairs,low,2.0,2,354,3.799,9318,1.105,5.759
+FR,2019H2,Unemployment,Labor,medium,15.5,2,261,2.801,9318,8.564,4.246
+FR,2019H2,Crime,Law and Crime,high,6.5,2,367,3.939,9318,3.591,5.97
+FR,2019H2,Economy,Macroeconomics,high,25.0,2,980,10.517,9318,13.812,15.943
+FR,2019H2,Rich-poor gap,Social Welfare,low,26.0,2,344,3.692,9318,14.365,5.596
+FR,2019H2,Infrastructure,Transportation,low,3.5,2,545,5.849,9318,1.934,8.866
+FR,2020H1,Threat of terrorism,Defense,low,12.5,2,99,1.382,7163,6.702,1.811
+FR,2020H1,Education,Education,high,9.5,2,356,4.97,7163,5.094,6.513
+FR,2020H1,Energy supplies,Energy,high,2.0,2,40,0.558,7163,1.072,0.732
+FR,2020H1,Environment,Environment,high,26.0,2,180,2.513,7163,13.941,3.293
+FR,2020H1,Health,Health,high,28.5,2,1130,15.776,7163,15.282,20.673
+FR,2020H1,Housing,Housing,high,4.5,2,98,1.368,7163,2.413,1.793
+FR,2020H1,Immigration,Immigration,high,23.0,2,36,0.503,7163,12.332,0.659
+FR,2020H1,Relationship with EU,International Affairs,low,4.0,2,141,1.968,7163,2.145,2.58
+FR,2020H1,Unemployment,Labor,medium,14.5,2,1358,18.959,7163,7.775,24.844
+FR,2020H1,Crime,Law and Crime,high,4.5,2,624,8.711,7163,2.413,11.416
+FR,2020H1,Economy,Macroeconomics,high,29.0,2,932,13.011,7163,15.55,17.051
+FR,2020H1,Rich-poor gap,Social Welfare,low,25.5,2,336,4.691,7163,13.673,6.147
+FR,2020H1,Infrastructure,Transportation,low,3.0,2,136,1.899,7163,1.609,2.488
+FR,2020H2,Threat of terrorism,Defense,low,21.5,2,148,1.422,10411,11.316,1.995
+FR,2020H2,Education,Education,high,8.5,2,386,3.708,10411,4.474,5.204
+FR,2020H2,Energy supplies,Energy,high,1.5,2,246,2.363,10411,0.789,3.316
+FR,2020H2,Environment,Environment,high,20.0,2,477,4.582,10411,10.526,6.43
+FR,2020H2,Health,Health,high,23.5,2,1352,12.986,10411,12.368,18.226
+FR,2020H2,Housing,Housing,high,4.0,2,283,2.718,10411,2.105,3.815
+FR,2020H2,Immigration,Immigration,high,24.0,2,92,0.884,10411,12.632,1.24
+FR,2020H2,Relationship with EU,International Affairs,low,2.5,2,281,2.699,10411,1.316,3.788
+FR,2020H2,Unemployment,Labor,medium,16.5,2,387,3.717,10411,8.684,5.217
+FR,2020H2,Crime,Law and Crime,high,10.5,2,1420,13.639,10411,5.526,19.143
+FR,2020H2,Economy,Macroeconomics,high,36.0,2,1676,16.098,10411,18.947,22.594
+FR,2020H2,Rich-poor gap,Social Welfare,low,19.0,2,455,4.37,10411,10.0,6.134
+FR,2020H2,Infrastructure,Transportation,low,2.5,2,215,2.065,10411,1.316,2.898
+FR,2021H1,Threat of terrorism,Defense,low,15.0,3,202,1.871,10797,7.979,2.873
+FR,2021H1,Education,Education,high,9.667,3,710,6.576,10797,5.142,10.098
+FR,2021H1,Energy supplies,Energy,high,2.667,3,192,1.778,10797,1.418,2.731
+FR,2021H1,Environment,Environment,high,21.667,3,1076,9.966,10797,11.525,15.304
+FR,2021H1,Health,Health,high,25.333,3,1272,11.781,10797,13.475,18.091
+FR,2021H1,Housing,Housing,high,5.0,3,246,2.278,10797,2.66,3.499
+FR,2021H1,Immigration,Immigration,high,24.667,3,83,0.769,10797,13.121,1.18
+FR,2021H1,Relationship with EU,International Affairs,low,1.667,3,468,4.335,10797,0.887,6.656
+FR,2021H1,Unemployment,Labor,medium,13.667,3,289,2.677,10797,7.27,4.11
+FR,2021H1,Crime,Law and Crime,high,12.333,3,1436,13.3,10797,6.56,20.424
+FR,2021H1,Economy,Macroeconomics,high,33.667,3,483,4.473,10797,17.908,6.87
+FR,2021H1,Rich-poor gap,Social Welfare,low,20.0,3,371,3.436,10797,10.638,5.277
+FR,2021H1,Infrastructure,Transportation,low,2.667,3,203,1.88,10797,1.418,2.887
+FR,2021H2,Threat of terrorism,Defense,low,17.0,2,141,1.94,7267,8.971,2.522
+FR,2021H2,Education,Education,high,10.5,2,452,6.22,7267,5.541,8.084
+FR,2021H2,Energy supplies,Energy,high,4.5,2,220,3.027,7267,2.375,3.935
+FR,2021H2,Environment,Environment,high,23.0,2,336,4.624,7267,12.137,6.01
+FR,2021H2,Health,Health,high,25.5,2,1088,14.972,7267,13.456,19.46
+FR,2021H2,Housing,Housing,high,5.5,2,351,4.83,7267,2.902,6.278
+FR,2021H2,Immigration,Immigration,high,31.5,2,83,1.142,7267,16.623,1.485
+FR,2021H2,Relationship with EU,International Affairs,low,1.5,2,205,2.821,7267,0.792,3.667
+FR,2021H2,Unemployment,Labor,medium,7.5,2,304,4.183,7267,3.958,5.437
+FR,2021H2,Crime,Law and Crime,high,13.5,2,662,9.11,7267,7.124,11.84
+FR,2021H2,Economy,Macroeconomics,high,25.0,2,1121,15.426,7267,13.193,20.05
+FR,2021H2,Rich-poor gap,Social Welfare,low,20.5,2,452,6.22,7267,10.818,8.084
+FR,2021H2,Infrastructure,Transportation,low,4.0,2,176,2.422,7267,2.111,3.148
+FR,2022H1,Threat of terrorism,Defense,low,9.5,2,33,1.298,2542,5.053,1.901
+FR,2022H1,Education,Education,high,11.0,2,137,5.389,2542,5.851,7.892
+FR,2022H1,Energy supplies,Energy,high,14.5,2,59,2.321,2542,7.713,3.399
+FR,2022H1,Environment,Environment,high,24.0,2,88,3.462,2542,12.766,5.069
+FR,2022H1,Health,Health,high,24.0,2,637,25.059,2542,12.766,36.694
+FR,2022H1,Housing,Housing,high,5.0,2,50,1.967,2542,2.66,2.88
+FR,2022H1,Immigration,Immigration,high,23.0,2,25,0.983,2542,12.234,1.44
+FR,2022H1,Relationship with EU,International Affairs,low,4.0,2,156,6.137,2542,2.128,8.986
+FR,2022H1,Unemployment,Labor,medium,5.0,2,64,2.518,2542,2.66,3.687
+FR,2022H1,Crime,Law and Crime,high,8.5,2,186,7.317,2542,4.521,10.714
+FR,2022H1,Economy,Macroeconomics,high,35.0,2,117,4.603,2542,18.617,6.74
+FR,2022H1,Rich-poor gap,Social Welfare,low,22.0,2,117,4.603,2542,11.702,6.74
+FR,2022H1,Infrastructure,Transportation,low,2.5,2,67,2.636,2542,1.33,3.859
+IT,2021H1,Threat of terrorism,Defense,low,2.0,1,10,0.963,1038,1.064,1.335
+IT,2021H1,Education,Education,high,9.0,1,26,2.505,1038,4.787,3.471
+IT,2021H1,Energy supplies,Energy,high,2.0,1,8,0.771,1038,1.064,1.068
+IT,2021H1,Environment,Environment,high,18.0,1,55,5.299,1038,9.574,7.343
+IT,2021H1,Health,Health,high,34.0,1,195,18.786,1038,18.085,26.035
+IT,2021H1,Housing,Housing,high,1.0,1,5,0.482,1038,0.532,0.668
+IT,2021H1,Immigration,Immigration,high,13.0,1,11,1.06,1038,6.915,1.469
+IT,2021H1,Relationship with EU,International Affairs,low,4.0,1,72,6.936,1038,2.128,9.613
+IT,2021H1,Unemployment,Labor,medium,36.0,1,28,2.697,1038,19.149,3.738
+IT,2021H1,Crime,Law and Crime,high,8.0,1,81,7.803,1038,4.255,10.814
+IT,2021H1,Economy,Macroeconomics,high,34.0,1,206,19.846,1038,18.085,27.503
+IT,2021H1,Rich-poor gap,Social Welfare,low,14.0,1,22,2.119,1038,7.447,2.937
+IT,2021H1,Infrastructure,Transportation,low,13.0,1,30,2.89,1038,6.915,4.005
+IT,2021H2,Threat of terrorism,Defense,low,3.0,2,15,1.695,885,1.596,2.708
+IT,2021H2,Education,Education,high,9.5,2,16,1.808,885,5.053,2.888
+IT,2021H2,Energy supplies,Energy,high,4.5,2,17,1.921,885,2.394,3.069
+IT,2021H2,Environment,Environment,high,21.0,2,53,5.989,885,11.17,9.567
+IT,2021H2,Health,Health,high,38.5,2,95,10.734,885,20.479,17.148
+IT,2021H2,Housing,Housing,high,1.0,2,4,0.452,885,0.532,0.722
+IT,2021H2,Immigration,Immigration,high,16.0,2,6,0.678,885,8.511,1.083
+IT,2021H2,Relationship with EU,International Affairs,low,3.5,2,42,4.746,885,1.862,7.581
+IT,2021H2,Unemployment,Labor,medium,31.0,2,18,2.034,885,16.489,3.249
+IT,2021H2,Crime,Law and Crime,high,6.5,2,93,10.508,885,3.457,16.787
+IT,2021H2,Economy,Macroeconomics,high,27.5,2,138,15.593,885,14.628,24.91
+IT,2021H2,Rich-poor gap,Social Welfare,low,15.5,2,31,3.503,885,8.245,5.596
+IT,2021H2,Infrastructure,Transportation,low,10.5,2,26,2.938,885,5.585,4.693
+IT,2022H1,Threat of terrorism,Defense,low,7.0,2,24,2.892,830,3.743,4.082
+IT,2022H1,Education,Education,high,7.0,2,34,4.096,830,3.743,5.782
+IT,2022H1,Energy supplies,Energy,high,22.0,2,42,5.06,830,11.765,7.143
+IT,2022H1,Environment,Environment,high,18.0,2,24,2.892,830,9.626,4.082
+IT,2022H1,Health,Health,high,23.5,2,113,13.614,830,12.567,19.218
+IT,2022H1,Housing,Housing,high,1.0,2,8,0.964,830,0.535,1.361
+IT,2022H1,Immigration,Immigration,high,10.0,2,10,1.205,830,5.348,1.701
+IT,2022H1,Relationship with EU,International Affairs,low,6.0,2,117,14.096,830,3.209,19.898
+IT,2022H1,Unemployment,Labor,medium,24.0,2,15,1.807,830,12.834,2.551
+IT,2022H1,Crime,Law and Crime,high,7.0,2,76,9.157,830,3.743,12.925
+IT,2022H1,Economy,Macroeconomics,high,37.5,2,89,10.723,830,20.053,15.136
+IT,2022H1,Rich-poor gap,Social Welfare,low,16.5,2,18,2.169,830,8.824,3.061
+IT,2022H1,Infrastructure,Transportation,low,7.5,2,18,2.169,830,4.011,3.061
+UK,2016H2,Threat of terrorism,Defense,low,18.0,2,295,3.948,7472,9.73,4.965
+UK,2016H2,Education,Education,high,5.0,2,656,8.779,7472,2.703,11.042
+UK,2016H2,Energy supplies,Energy,high,2.5,2,130,1.74,7472,1.351,2.188
+UK,2016H2,Environment,Environment,high,5.0,2,124,1.66,7472,2.703,2.087
+UK,2016H2,Health,Health,high,29.0,2,862,11.536,7472,15.676,14.509
+UK,2016H2,Housing,Housing,high,10.0,2,345,4.617,7472,5.405,5.807
+UK,2016H2,Immigration,Immigration,high,32.5,2,324,4.336,7472,17.568,5.454
+UK,2016H2,Relationship with EU,International Affairs,low,34.0,2,1003,13.423,7472,18.378,16.883
+UK,2016H2,Unemployment,Labor,medium,3.0,2,305,4.082,7472,1.622,5.134
+UK,2016H2,Crime,Law and Crime,high,3.5,2,745,9.971,7472,1.892,12.54
+UK,2016H2,Economy,Macroeconomics,high,17.5,2,339,4.537,7472,9.459,5.706
+UK,2016H2,Rich-poor gap,Social Welfare,low,18.5,2,394,5.273,7472,10.0,6.632
+UK,2016H2,Infrastructure,Transportation,low,6.5,2,419,5.608,7472,3.514,7.053
+UK,2017H1,Threat of terrorism,Defense,low,13.0,2,170,2.433,6988,7.084,3.074
+UK,2017H1,Education,Education,high,7.5,2,683,9.774,6988,4.087,12.349
+UK,2017H1,Energy supplies,Energy,high,2.0,2,105,1.503,6988,1.09,1.898
+UK,2017H1,Environment,Environment,high,4.0,2,114,1.631,6988,2.18,2.061
+UK,2017H1,Health,Health,high,46.0,2,646,9.244,6988,25.068,11.68
+UK,2017H1,Housing,Housing,high,9.0,2,334,4.78,6988,4.905,6.039
+UK,2017H1,Immigration,Immigration,high,24.0,2,317,4.536,6988,13.079,5.731
+UK,2017H1,Relationship with EU,International Affairs,low,35.0,2,1259,18.017,6988,19.074,22.763
+UK,2017H1,Unemployment,Labor,medium,2.0,2,241,3.449,6988,1.09,4.357
+UK,2017H1,Crime,Law and Crime,high,3.5,2,539,7.713,6988,1.907,9.745
+UK,2017H1,Economy,Macroeconomics,high,15.5,2,363,5.195,6988,8.447,6.563
+UK,2017H1,Rich-poor gap,Social Welfare,low,16.5,2,351,5.023,6988,8.992,6.346
+UK,2017H1,Infrastructure,Transportation,low,5.5,2,409,5.853,6988,2.997,7.395
+UK,2017H2,Threat of terrorism,Defense,low,23.0,2,335,3.858,8683,12.432,5.017
+UK,2017H2,Education,Education,high,6.0,2,421,4.849,8683,3.243,6.305
+UK,2017H2,Energy supplies,Energy,high,2.0,2,132,1.52,8683,1.081,1.977
+UK,2017H2,Environment,Environment,high,5.0,2,160,1.843,8683,2.703,2.396
+UK,2017H2,Health,Health,high,35.0,2,753,8.672,8683,18.919,11.278
+UK,2017H2,Housing,Housing,high,10.0,2,522,6.012,8683,5.405,7.818
+UK,2017H2,Immigration,Immigration,high,22.0,2,197,2.269,8683,11.892,2.95
+UK,2017H2,Relationship with EU,International Affairs,low,38.5,2,1527,17.586,8683,20.811,22.87
+UK,2017H2,Unemployment,Labor,medium,1.5,2,406,4.676,8683,0.811,6.081
+UK,2017H2,Crime,Law and Crime,high,6.0,2,647,7.451,8683,3.243,9.69
+UK,2017H2,Economy,Macroeconomics,high,15.0,2,575,6.622,8683,8.108,8.612
+UK,2017H2,Rich-poor gap,Social Welfare,low,16.5,2,609,7.014,8683,8.919,9.121
+UK,2017H2,Infrastructure,Transportation,low,4.5,2,393,4.526,8683,2.432,5.886
+UK,2018H1,Threat of terrorism,Defense,low,13.0,2,476,4.043,11773,6.971,5.384
+UK,2018H1,Education,Education,high,6.0,2,497,4.222,11773,3.217,5.622
+UK,2018H1,Energy supplies,Energy,high,2.5,2,239,2.03,11773,1.34,2.703
+UK,2018H1,Environment,Environment,high,5.5,2,286,2.429,11773,2.949,3.235
+UK,2018H1,Health,Health,high,40.0,2,1212,10.295,11773,21.448,13.709
+UK,2018H1,Housing,Housing,high,9.5,2,616,5.232,11773,5.094,6.968
+UK,2018H1,Immigration,Immigration,high,17.5,2,527,4.476,11773,9.383,5.961
+UK,2018H1,Relationship with EU,International Affairs,low,39.5,2,1827,15.519,11773,21.18,20.665
+UK,2018H1,Unemployment,Labor,medium,2.0,2,332,2.82,11773,1.072,3.755
+UK,2018H1,Crime,Law and Crime,high,12.5,2,1097,9.318,11773,6.702,12.408
+UK,2018H1,Economy,Macroeconomics,high,14.5,2,326,2.769,11773,7.775,3.687
+UK,2018H1,Rich-poor gap,Social Welfare,low,15.0,2,594,5.045,11773,8.043,6.719
+UK,2018H1,Infrastructure,Transportation,low,9.0,2,812,6.897,11773,4.826,9.184
+UK,2018H2,Threat of terrorism,Defense,low,11.0,2,306,3.883,7881,5.946,4.901
+UK,2018H2,Education,Education,high,4.0,2,427,5.418,7881,2.162,6.839
+UK,2018H2,Energy supplies,Energy,high,2.0,2,72,0.914,7881,1.081,1.153
+UK,2018H2,Environment,Environment,high,8.0,2,127,1.611,7881,4.324,2.034
+UK,2018H2,Health,Health,high,32.0,2,694,8.806,7881,17.297,11.115
+UK,2018H2,Housing,Housing,high,9.0,2,292,3.705,7881,4.865,4.676
+UK,2018H2,Immigration,Immigration,high,18.5,2,311,3.946,7881,10.0,4.981
+UK,2018H2,Relationship with EU,International Affairs,low,44.0,2,1543,19.579,7881,23.784,24.712
+UK,2018H2,Unemployment,Labor,medium,2.5,2,207,2.627,7881,1.351,3.315
+UK,2018H2,Crime,Law and Crime,high,16.5,2,997,12.651,7881,8.919,15.967
+UK,2018H2,Economy,Macroeconomics,high,14.5,2,381,4.834,7881,7.838,6.102
+UK,2018H2,Rich-poor gap,Social Welfare,low,15.5,2,587,7.448,7881,8.378,9.401
+UK,2018H2,Infrastructure,Transportation,low,7.5,2,300,3.807,7881,4.054,4.805
+UK,2019H1,Threat of terrorism,Defense,low,9.5,2,307,2.774,11067,5.177,3.571
+UK,2019H1,Education,Education,high,5.0,2,508,4.59,11067,2.725,5.908
+UK,2019H1,Energy supplies,Energy,high,2.0,2,150,1.355,11067,1.09,1.745
+UK,2019H1,Environment,Environment,high,17.0,2,455,4.111,11067,9.264,5.292
+UK,2019H1,Health,Health,high,28.0,2,970,8.765,11067,15.259,11.282
+UK,2019H1,Housing,Housing,high,7.0,2,452,4.084,11067,3.815,5.257
+UK,2019H1,Immigration,Immigration,high,15.5,2,387,3.497,11067,8.447,4.501
+UK,2019H1,Relationship with EU,International Affairs,low,45.5,2,2341,21.153,11067,24.796,27.227
+UK,2019H1,Unemployment,Labor,medium,2.0,2,389,3.515,11067,1.09,4.524
+UK,2019H1,Crime,Law and Crime,high,17.0,2,1005,9.081,11067,9.264,11.689
+UK,2019H1,Economy,Macroeconomics,high,13.5,2,361,3.262,11067,7.357,4.199
+UK,2019H1,Rich-poor gap,Social Welfare,low,15.0,2,783,7.075,11067,8.174,9.107
+UK,2019H1,Infrastructure,Transportation,low,6.5,2,490,4.428,11067,3.542,5.699
+UK,2019H2,Threat of terrorism,Defense,low,6.0,2,122,2.554,4776,3.288,3.336
+UK,2019H2,Education,Education,high,5.5,2,188,3.936,4776,3.014,5.141
+UK,2019H2,Energy supplies,Energy,high,1.5,2,57,1.193,4776,0.822,1.559
+UK,2019H2,Environment,Environment,high,16.5,2,233,4.879,4776,9.041,6.371
+UK,2019H2,Health,Health,high,32.5,2,482,10.092,4776,17.808,13.18
+UK,2019H2,Housing,Housing,high,7.5,2,195,4.083,4776,4.11,5.332
+UK,2019H2,Immigration,Immigration,high,12.5,2,144,3.015,4776,6.849,3.938
+UK,2019H2,Relationship with EU,International Affairs,low,44.0,2,975,20.415,4776,24.11,26.661
+UK,2019H2,Unemployment,Labor,medium,1.5,2,175,3.664,4776,0.822,4.785
+UK,2019H2,Crime,Law and Crime,high,18.5,2,408,8.543,4776,10.137,11.157
+UK,2019H2,Economy,Macroeconomics,high,15.0,2,186,3.894,4776,8.219,5.086
+UK,2019H2,Rich-poor gap,Social Welfare,low,13.5,2,263,5.507,4776,7.397,7.192
+UK,2019H2,Infrastructure,Transportation,low,8.0,2,229,4.795,4776,4.384,6.262
+UK,2020H1,Threat of terrorism,Defense,low,10.5,2,137,1.89,7247,5.833,2.5
+UK,2020H1,Education,Education,high,5.0,2,316,4.36,7247,2.778,5.767
+UK,2020H1,Energy supplies,Energy,high,2.0,2,60,0.828,7247,1.111,1.095
+UK,2020H1,Environment,Environment,high,15.0,2,242,3.339,7247,8.333,4.417
+UK,2020H1,Health,Health,high,40.0,2,1095,15.11,7247,22.222,19.985
+UK,2020H1,Housing,Housing,high,6.0,2,344,4.747,7247,3.333,6.279
+UK,2020H1,Immigration,Immigration,high,11.0,2,281,3.877,7247,6.111,5.129
+UK,2020H1,Relationship with EU,International Affairs,low,23.5,2,720,9.935,7247,13.056,13.141
+UK,2020H1,Unemployment,Labor,medium,5.5,2,346,4.774,7247,3.056,6.315
+UK,2020H1,Crime,Law and Crime,high,12.0,2,612,8.445,7247,6.667,11.17
+UK,2020H1,Economy,Macroeconomics,high,26.0,2,359,4.954,7247,14.444,6.552
+UK,2020H1,Rich-poor gap,Social Welfare,low,15.0,2,594,8.196,7247,8.333,10.841
+UK,2020H1,Infrastructure,Transportation,low,8.5,2,373,5.147,7247,4.722,6.808
+UK,2020H2,Threat of terrorism,Defense,low,6.0,2,229,3.033,7550,3.343,4.102
+UK,2020H2,Education,Education,high,6.5,2,356,4.715,7550,3.621,6.377
+UK,2020H2,Energy supplies,Energy,high,0.5,2,89,1.179,7550,0.279,1.594
+UK,2020H2,Environment,Environment,high,13.5,2,227,3.007,7550,7.521,4.066
+UK,2020H2,Health,Health,high,35.0,2,1390,18.411,7550,19.499,24.897
+UK,2020H2,Housing,Housing,high,4.0,2,332,4.397,7550,2.228,5.947
+UK,2020H2,Immigration,Immigration,high,17.5,2,268,3.55,7550,9.749,4.8
+UK,2020H2,Relationship with EU,International Affairs,low,23.5,2,764,10.119,7550,13.092,13.684
+UK,2020H2,Unemployment,Labor,medium,12.0,2,393,5.205,7550,6.685,7.039
+UK,2020H2,Crime,Law and Crime,high,7.0,2,614,8.132,7550,3.9,10.998
+UK,2020H2,Economy,Macroeconomics,high,34.5,2,324,4.291,7550,19.22,5.803
+UK,2020H2,Rich-poor gap,Social Welfare,low,15.5,2,347,4.596,7550,8.635,6.215
+UK,2020H2,Infrastructure,Transportation,low,4.0,2,250,3.311,7550,2.228,4.478
+UK,2021H1,Threat of terrorism,Defense,low,3.333,3,257,4.612,5572,1.855,5.787
+UK,2021H1,Education,Education,high,8.333,3,431,7.735,5572,4.638,9.705
+UK,2021H1,Energy supplies,Energy,high,2.0,3,63,1.131,5572,1.113,1.419
+UK,2021H1,Environment,Environment,high,16.333,3,251,4.505,5572,9.091,5.652
+UK,2021H1,Health,Health,high,37.0,3,831,14.914,5572,20.594,18.712
+UK,2021H1,Housing,Housing,high,6.0,3,362,6.497,5572,3.34,8.151
+UK,2021H1,Immigration,Immigration,high,13.333,3,146,2.62,5572,7.421,3.288
+UK,2021H1,Relationship with EU,International Affairs,low,16.333,3,537,9.637,5572,9.091,12.092
+UK,2021H1,Unemployment,Labor,medium,9.0,3,194,3.482,5572,5.009,4.368
+UK,2021H1,Crime,Law and Crime,high,8.667,3,615,11.037,5572,4.824,13.848
+UK,2021H1,Economy,Macroeconomics,high,34.333,3,201,3.607,5572,19.109,4.526
+UK,2021H1,Rich-poor gap,Social Welfare,low,19.667,3,374,6.712,5572,10.946,8.422
+UK,2021H1,Infrastructure,Transportation,low,5.333,3,179,3.212,5572,2.968,4.031
+UK,2021H2,Threat of terrorism,Defense,low,9.0,2,145,2.318,6256,4.905,2.893
+UK,2021H2,Education,Education,high,5.0,2,296,4.731,6256,2.725,5.906
+UK,2021H2,Energy supplies,Energy,high,8.0,2,149,2.382,6256,4.36,2.973
+UK,2021H2,Environment,Environment,high,21.0,2,349,5.579,6256,11.444,6.963
+UK,2021H2,Health,Health,high,42.0,2,1038,16.592,6256,22.888,20.71
+UK,2021H2,Housing,Housing,high,7.0,2,245,3.916,6256,3.815,4.888
+UK,2021H2,Immigration,Immigration,high,20.5,2,287,4.588,6256,11.172,5.726
+UK,2021H2,Relationship with EU,International Affairs,low,13.5,2,564,9.015,6256,7.357,11.253
+UK,2021H2,Unemployment,Labor,medium,2.5,2,224,3.581,6256,1.362,4.469
+UK,2021H2,Crime,Law and Crime,high,9.0,2,604,9.655,6256,4.905,12.051
+UK,2021H2,Economy,Macroeconomics,high,19.5,2,311,4.971,6256,10.627,6.205
+UK,2021H2,Rich-poor gap,Social Welfare,low,21.5,2,468,7.481,6256,11.717,9.338
+UK,2021H2,Infrastructure,Transportation,low,5.0,2,332,5.307,6256,2.725,6.624
+UK,2022H1,Threat of terrorism,Defense,low,9.5,2,243,2.885,8423,5.234,3.655
+UK,2022H1,Education,Education,high,3.0,2,368,4.369,8423,1.653,5.535
+UK,2022H1,Energy supplies,Energy,high,29.0,2,302,3.585,8423,15.978,4.542
+UK,2022H1,Environment,Environment,high,14.0,2,138,1.638,8423,7.713,2.076
+UK,2022H1,Health,Health,high,29.5,2,1032,12.252,8423,16.253,15.521
+UK,2022H1,Housing,Housing,high,7.0,2,392,4.654,8423,3.857,5.896
+UK,2022H1,Immigration,Immigration,high,12.5,2,631,7.491,8423,6.887,9.49
+UK,2022H1,Relationship with EU,International Affairs,low,9.0,2,1070,12.703,8423,4.959,16.093
+UK,2022H1,Unemployment,Labor,medium,1.5,2,284,3.372,8423,0.826,4.271
+UK,2022H1,Crime,Law and Crime,high,6.0,2,844,10.02,8423,3.306,12.694
+UK,2022H1,Economy,Macroeconomics,high,34.0,2,518,6.15,8423,18.733,7.791
+UK,2022H1,Rich-poor gap,Social Welfare,low,22.5,2,452,5.366,8423,12.397,6.798
+UK,2022H1,Infrastructure,Transportation,low,4.0,2,375,4.452,8423,2.204,5.64
+UK,2022H2,Threat of terrorism,Defense,low,2.0,2,59,4.832,1221,1.075,6.448
+UK,2022H2,Education,Education,high,3.0,2,62,5.078,1221,1.613,6.776
+UK,2022H2,Energy supplies,Energy,high,29.5,2,49,4.013,1221,15.86,5.355
+UK,2022H2,Environment,Environment,high,12.0,2,76,6.224,1221,6.452,8.306
+UK,2022H2,Health,Health,high,34.0,2,112,9.173,1221,18.28,12.24
+UK,2022H2,Housing,Housing,high,5.5,2,24,1.966,1221,2.957,2.623
+UK,2022H2,Immigration,Immigration,high,18.5,2,36,2.948,1221,9.946,3.934
+UK,2022H2,Relationship with EU,International Affairs,low,5.5,2,158,12.94,1221,2.957,17.268
+UK,2022H2,Unemployment,Labor,medium,0.5,2,68,5.569,1221,0.269,7.432
+UK,2022H2,Crime,Law and Crime,high,6.0,2,92,7.535,1221,3.226,10.055
+UK,2022H2,Economy,Macroeconomics,high,45.0,2,67,5.487,1221,24.194,7.322
+UK,2022H2,Rich-poor gap,Social Welfare,low,21.5,2,77,6.306,1221,11.559,8.415
+UK,2022H2,Infrastructure,Transportation,low,3.0,2,35,2.867,1221,1.613,3.825

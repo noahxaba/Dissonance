@@ -1,0 +1,1576 @@
+country,half,cap_topic,n_speeches
+DK,2016H1,Energy,342
+DK,2016H1,Civil Rights,607
+DK,2016H1,International Affairs,1329
+DK,2016H1,Transportation,619
+DK,2016H1,Culture,86
+DK,2016H1,Health,418
+DK,2016H1,Public Lands,42
+DK,2016H1,Social Welfare,811
+DK,2016H1,Macroeconomics,1030
+DK,2016H1,Technology,118
+DK,2016H1,Environment,805
+DK,2016H1,Government Operations,605
+DK,2016H1,Labor,1064
+DK,2016H1,Law and Crime,665
+DK,2016H1,Immigration,1507
+DK,2016H1,Defense,308
+DK,2016H1,Foreign Trade,35
+DK,2016H1,Agriculture,449
+DK,2016H1,Education,467
+DK,2016H1,Domestic Commerce,285
+DK,2016H1,Housing,335
+DK,2016H2,Energy,320
+DK,2016H2,Civil Rights,332
+DK,2016H2,International Affairs,499
+DK,2016H2,Transportation,187
+DK,2016H2,Culture,22
+DK,2016H2,Health,333
+DK,2016H2,Public Lands,6
+DK,2016H2,Social Welfare,428
+DK,2016H2,Macroeconomics,694
+DK,2016H2,Technology,35
+DK,2016H2,Environment,304
+DK,2016H2,Government Operations,224
+DK,2016H2,Labor,457
+DK,2016H2,Law and Crime,463
+DK,2016H2,Immigration,410
+DK,2016H2,Defense,77
+DK,2016H2,Foreign Trade,43
+DK,2016H2,Agriculture,101
+DK,2016H2,Education,647
+DK,2016H2,Domestic Commerce,117
+DK,2016H2,Housing,259
+DK,2017H1,Energy,400
+DK,2017H1,Civil Rights,617
+DK,2017H1,International Affairs,897
+DK,2017H1,Transportation,550
+DK,2017H1,Culture,58
+DK,2017H1,Health,964
+DK,2017H1,Public Lands,119
+DK,2017H1,Social Welfare,921
+DK,2017H1,Macroeconomics,1163
+DK,2017H1,Technology,114
+DK,2017H1,Environment,558
+DK,2017H1,Government Operations,560
+DK,2017H1,Labor,1051
+DK,2017H1,Law and Crime,858
+DK,2017H1,Immigration,940
+DK,2017H1,Defense,128
+DK,2017H1,Foreign Trade,103
+DK,2017H1,Agriculture,264
+DK,2017H1,Education,882
+DK,2017H1,Domestic Commerce,393
+DK,2017H1,Housing,671
+DK,2017H2,Energy,218
+DK,2017H2,Civil Rights,263
+DK,2017H2,International Affairs,255
+DK,2017H2,Transportation,268
+DK,2017H2,Culture,26
+DK,2017H2,Health,244
+DK,2017H2,Public Lands,49
+DK,2017H2,Social Welfare,274
+DK,2017H2,Macroeconomics,806
+DK,2017H2,Technology,68
+DK,2017H2,Environment,331
+DK,2017H2,Government Operations,205
+DK,2017H2,Labor,396
+DK,2017H2,Law and Crime,306
+DK,2017H2,Immigration,533
+DK,2017H2,Defense,172
+DK,2017H2,Foreign Trade,17
+DK,2017H2,Agriculture,62
+DK,2017H2,Education,394
+DK,2017H2,Domestic Commerce,186
+DK,2017H2,Housing,201
+DK,2018H1,Energy,353
+DK,2018H1,Civil Rights,592
+DK,2018H1,International Affairs,583
+DK,2018H1,Transportation,368
+DK,2018H1,Culture,145
+DK,2018H1,Health,622
+DK,2018H1,Public Lands,87
+DK,2018H1,Social Welfare,414
+DK,2018H1,Macroeconomics,456
+DK,2018H1,Technology,152
+DK,2018H1,Environment,506
+DK,2018H1,Government Operations,424
+DK,2018H1,Labor,560
+DK,2018H1,Law and Crime,593
+DK,2018H1,Immigration,962
+DK,2018H1,Defense,60
+DK,2018H1,Foreign Trade,45
+DK,2018H1,Agriculture,203
+DK,2018H1,Education,713
+DK,2018H1,Domestic Commerce,298
+DK,2018H1,Housing,225
+DK,2018H2,Energy,212
+DK,2018H2,Civil Rights,274
+DK,2018H2,International Affairs,349
+DK,2018H2,Transportation,221
+DK,2018H2,Culture,69
+DK,2018H2,Health,416
+DK,2018H2,Public Lands,15
+DK,2018H2,Social Welfare,370
+DK,2018H2,Macroeconomics,533
+DK,2018H2,Technology,104
+DK,2018H2,Environment,303
+DK,2018H2,Government Operations,207
+DK,2018H2,Labor,582
+DK,2018H2,Law and Crime,520
+DK,2018H2,Immigration,750
+DK,2018H2,Defense,98
+DK,2018H2,Foreign Trade,8
+DK,2018H2,Agriculture,181
+DK,2018H2,Education,596
+DK,2018H2,Domestic Commerce,191
+DK,2018H2,Housing,365
+DK,2019H1,Energy,340
+DK,2019H1,Civil Rights,415
+DK,2019H1,International Affairs,415
+DK,2019H1,Transportation,279
+DK,2019H1,Culture,10
+DK,2019H1,Health,774
+DK,2019H1,Public Lands,123
+DK,2019H1,Social Welfare,429
+DK,2019H1,Macroeconomics,510
+DK,2019H1,Technology,51
+DK,2019H1,Environment,584
+DK,2019H1,Government Operations,216
+DK,2019H1,Labor,615
+DK,2019H1,Law and Crime,433
+DK,2019H1,Immigration,599
+DK,2019H1,Defense,77
+DK,2019H1,Foreign Trade,17
+DK,2019H1,Agriculture,306
+DK,2019H1,Education,371
+DK,2019H1,Domestic Commerce,437
+DK,2019H1,Housing,172
+DK,2019H2,Energy,80
+DK,2019H2,Civil Rights,148
+DK,2019H2,International Affairs,438
+DK,2019H2,Transportation,271
+DK,2019H2,Culture,33
+DK,2019H2,Health,252
+DK,2019H2,Public Lands,8
+DK,2019H2,Social Welfare,593
+DK,2019H2,Macroeconomics,1086
+DK,2019H2,Technology,57
+DK,2019H2,Environment,344
+DK,2019H2,Government Operations,264
+DK,2019H2,Labor,316
+DK,2019H2,Law and Crime,413
+DK,2019H2,Immigration,868
+DK,2019H2,Defense,78
+DK,2019H2,Foreign Trade,23
+DK,2019H2,Agriculture,234
+DK,2019H2,Education,456
+DK,2019H2,Domestic Commerce,105
+DK,2019H2,Housing,185
+DK,2020H1,Energy,143
+DK,2020H1,Civil Rights,1015
+DK,2020H1,International Affairs,609
+DK,2020H1,Transportation,489
+DK,2020H1,Culture,156
+DK,2020H1,Health,952
+DK,2020H1,Public Lands,38
+DK,2020H1,Social Welfare,630
+DK,2020H1,Macroeconomics,869
+DK,2020H1,Technology,84
+DK,2020H1,Environment,720
+DK,2020H1,Government Operations,452
+DK,2020H1,Labor,537
+DK,2020H1,Law and Crime,788
+DK,2020H1,Immigration,1729
+DK,2020H1,Defense,113
+DK,2020H1,Foreign Trade,36
+DK,2020H1,Agriculture,225
+DK,2020H1,Education,686
+DK,2020H1,Domestic Commerce,416
+DK,2020H1,Housing,293
+DK,2020H2,Energy,60
+DK,2020H2,Civil Rights,489
+DK,2020H2,International Affairs,359
+DK,2020H2,Transportation,190
+DK,2020H2,Culture,54
+DK,2020H2,Health,666
+DK,2020H2,Public Lands,35
+DK,2020H2,Social Welfare,354
+DK,2020H2,Macroeconomics,751
+DK,2020H2,Technology,64
+DK,2020H2,Environment,445
+DK,2020H2,Government Operations,220
+DK,2020H2,Labor,413
+DK,2020H2,Law and Crime,530
+DK,2020H2,Immigration,926
+DK,2020H2,Defense,164
+DK,2020H2,Foreign Trade,27
+DK,2020H2,Agriculture,607
+DK,2020H2,Education,316
+DK,2020H2,Domestic Commerce,169
+DK,2020H2,Housing,156
+DK,2021H1,Energy,158
+DK,2021H1,Civil Rights,885
+DK,2021H1,International Affairs,693
+DK,2021H1,Transportation,549
+DK,2021H1,Culture,184
+DK,2021H1,Health,1230
+DK,2021H1,Public Lands,121
+DK,2021H1,Social Welfare,823
+DK,2021H1,Macroeconomics,873
+DK,2021H1,Technology,135
+DK,2021H1,Environment,463
+DK,2021H1,Government Operations,511
+DK,2021H1,Labor,536
+DK,2021H1,Law and Crime,1312
+DK,2021H1,Immigration,1383
+DK,2021H1,Defense,177
+DK,2021H1,Foreign Trade,41
+DK,2021H1,Agriculture,285
+DK,2021H1,Education,959
+DK,2021H1,Domestic Commerce,290
+DK,2021H1,Housing,307
+DK,2021H2,Energy,108
+DK,2021H2,Civil Rights,254
+DK,2021H2,International Affairs,252
+DK,2021H2,Transportation,134
+DK,2021H2,Culture,15
+DK,2021H2,Health,327
+DK,2021H2,Public Lands,11
+DK,2021H2,Social Welfare,406
+DK,2021H2,Macroeconomics,483
+DK,2021H2,Technology,51
+DK,2021H2,Environment,231
+DK,2021H2,Government Operations,283
+DK,2021H2,Labor,346
+DK,2021H2,Law and Crime,349
+DK,2021H2,Immigration,576
+DK,2021H2,Defense,132
+DK,2021H2,Foreign Trade,15
+DK,2021H2,Agriculture,103
+DK,2021H2,Education,325
+DK,2021H2,Domestic Commerce,67
+DK,2021H2,Housing,81
+DK,2022H1,Energy,348
+DK,2022H1,Civil Rights,409
+DK,2022H1,International Affairs,541
+DK,2022H1,Transportation,199
+DK,2022H1,Culture,71
+DK,2022H1,Health,689
+DK,2022H1,Public Lands,136
+DK,2022H1,Social Welfare,464
+DK,2022H1,Macroeconomics,497
+DK,2022H1,Technology,89
+DK,2022H1,Environment,413
+DK,2022H1,Government Operations,264
+DK,2022H1,Labor,360
+DK,2022H1,Law and Crime,659
+DK,2022H1,Immigration,943
+DK,2022H1,Defense,343
+DK,2022H1,Foreign Trade,17
+DK,2022H1,Agriculture,215
+DK,2022H1,Education,695
+DK,2022H1,Domestic Commerce,213
+DK,2022H1,Housing,207
+ES,2016H1,Energy,4
+ES,2016H1,Civil Rights,63
+ES,2016H1,International Affairs,32
+ES,2016H1,Transportation,11
+ES,2016H1,Culture,0
+ES,2016H1,Health,2
+ES,2016H1,Public Lands,0
+ES,2016H1,Social Welfare,17
+ES,2016H1,Macroeconomics,53
+ES,2016H1,Technology,0
+ES,2016H1,Environment,11
+ES,2016H1,Government Operations,102
+ES,2016H1,Labor,66
+ES,2016H1,Law and Crime,20
+ES,2016H1,Immigration,17
+ES,2016H1,Defense,0
+ES,2016H1,Foreign Trade,1
+ES,2016H1,Agriculture,0
+ES,2016H1,Education,28
+ES,2016H1,Domestic Commerce,0
+ES,2016H1,Housing,3
+ES,2016H2,Energy,34
+ES,2016H2,Civil Rights,128
+ES,2016H2,International Affairs,29
+ES,2016H2,Transportation,24
+ES,2016H2,Culture,9
+ES,2016H2,Health,22
+ES,2016H2,Public Lands,0
+ES,2016H2,Social Welfare,34
+ES,2016H2,Macroeconomics,192
+ES,2016H2,Technology,8
+ES,2016H2,Environment,26
+ES,2016H2,Government Operations,139
+ES,2016H2,Labor,129
+ES,2016H2,Law and Crime,83
+ES,2016H2,Immigration,27
+ES,2016H2,Defense,10
+ES,2016H2,Foreign Trade,11
+ES,2016H2,Agriculture,5
+ES,2016H2,Education,60
+ES,2016H2,Domestic Commerce,10
+ES,2016H2,Housing,7
+ES,2017H1,Energy,56
+ES,2017H1,Civil Rights,210
+ES,2017H1,International Affairs,70
+ES,2017H1,Transportation,62
+ES,2017H1,Culture,22
+ES,2017H1,Health,57
+ES,2017H1,Public Lands,11
+ES,2017H1,Social Welfare,61
+ES,2017H1,Macroeconomics,266
+ES,2017H1,Technology,16
+ES,2017H1,Environment,48
+ES,2017H1,Government Operations,178
+ES,2017H1,Labor,174
+ES,2017H1,Law and Crime,234
+ES,2017H1,Immigration,30
+ES,2017H1,Defense,18
+ES,2017H1,Foreign Trade,11
+ES,2017H1,Agriculture,50
+ES,2017H1,Education,42
+ES,2017H1,Domestic Commerce,82
+ES,2017H1,Housing,51
+ES,2017H2,Energy,44
+ES,2017H2,Civil Rights,289
+ES,2017H2,International Affairs,79
+ES,2017H2,Transportation,54
+ES,2017H2,Culture,25
+ES,2017H2,Health,49
+ES,2017H2,Public Lands,16
+ES,2017H2,Social Welfare,58
+ES,2017H2,Macroeconomics,186
+ES,2017H2,Technology,35
+ES,2017H2,Environment,39
+ES,2017H2,Government Operations,144
+ES,2017H2,Labor,191
+ES,2017H2,Law and Crime,207
+ES,2017H2,Immigration,51
+ES,2017H2,Defense,18
+ES,2017H2,Foreign Trade,3
+ES,2017H2,Agriculture,41
+ES,2017H2,Education,103
+ES,2017H2,Domestic Commerce,69
+ES,2017H2,Housing,31
+ES,2018H1,Energy,23
+ES,2018H1,Civil Rights,316
+ES,2018H1,International Affairs,79
+ES,2018H1,Transportation,57
+ES,2018H1,Culture,24
+ES,2018H1,Health,53
+ES,2018H1,Public Lands,9
+ES,2018H1,Social Welfare,48
+ES,2018H1,Macroeconomics,330
+ES,2018H1,Technology,53
+ES,2018H1,Environment,59
+ES,2018H1,Government Operations,185
+ES,2018H1,Labor,222
+ES,2018H1,Law and Crime,183
+ES,2018H1,Immigration,48
+ES,2018H1,Defense,15
+ES,2018H1,Foreign Trade,0
+ES,2018H1,Agriculture,54
+ES,2018H1,Education,100
+ES,2018H1,Domestic Commerce,47
+ES,2018H1,Housing,42
+ES,2018H2,Energy,68
+ES,2018H2,Civil Rights,357
+ES,2018H2,International Affairs,99
+ES,2018H2,Transportation,71
+ES,2018H2,Culture,18
+ES,2018H2,Health,72
+ES,2018H2,Public Lands,3
+ES,2018H2,Social Welfare,65
+ES,2018H2,Macroeconomics,362
+ES,2018H2,Technology,30
+ES,2018H2,Environment,62
+ES,2018H2,Government Operations,178
+ES,2018H2,Labor,133
+ES,2018H2,Law and Crime,288
+ES,2018H2,Immigration,80
+ES,2018H2,Defense,24
+ES,2018H2,Foreign Trade,1
+ES,2018H2,Agriculture,10
+ES,2018H2,Education,124
+ES,2018H2,Domestic Commerce,73
+ES,2018H2,Housing,49
+ES,2019H1,Energy,32
+ES,2019H1,Civil Rights,100
+ES,2019H1,International Affairs,49
+ES,2019H1,Transportation,15
+ES,2019H1,Culture,12
+ES,2019H1,Health,0
+ES,2019H1,Public Lands,7
+ES,2019H1,Social Welfare,3
+ES,2019H1,Macroeconomics,107
+ES,2019H1,Technology,10
+ES,2019H1,Environment,15
+ES,2019H1,Government Operations,61
+ES,2019H1,Labor,45
+ES,2019H1,Law and Crime,42
+ES,2019H1,Immigration,7
+ES,2019H1,Defense,0
+ES,2019H1,Foreign Trade,2
+ES,2019H1,Agriculture,16
+ES,2019H1,Education,60
+ES,2019H1,Domestic Commerce,17
+ES,2019H1,Housing,44
+ES,2019H2,Energy,0
+ES,2019H2,Civil Rights,54
+ES,2019H2,International Affairs,23
+ES,2019H2,Transportation,14
+ES,2019H2,Culture,0
+ES,2019H2,Health,12
+ES,2019H2,Public Lands,8
+ES,2019H2,Social Welfare,0
+ES,2019H2,Macroeconomics,61
+ES,2019H2,Technology,4
+ES,2019H2,Environment,24
+ES,2019H2,Government Operations,85
+ES,2019H2,Labor,10
+ES,2019H2,Law and Crime,51
+ES,2019H2,Immigration,7
+ES,2019H2,Defense,1
+ES,2019H2,Foreign Trade,0
+ES,2019H2,Agriculture,3
+ES,2019H2,Education,25
+ES,2019H2,Domestic Commerce,0
+ES,2019H2,Housing,4
+ES,2020H1,Energy,16
+ES,2020H1,Civil Rights,291
+ES,2020H1,International Affairs,76
+ES,2020H1,Transportation,31
+ES,2020H1,Culture,15
+ES,2020H1,Health,319
+ES,2020H1,Public Lands,9
+ES,2020H1,Social Welfare,71
+ES,2020H1,Macroeconomics,396
+ES,2020H1,Technology,7
+ES,2020H1,Environment,25
+ES,2020H1,Government Operations,190
+ES,2020H1,Labor,145
+ES,2020H1,Law and Crime,212
+ES,2020H1,Immigration,14
+ES,2020H1,Defense,18
+ES,2020H1,Foreign Trade,4
+ES,2020H1,Agriculture,78
+ES,2020H1,Education,46
+ES,2020H1,Domestic Commerce,46
+ES,2020H1,Housing,23
+ES,2020H2,Energy,28
+ES,2020H2,Civil Rights,308
+ES,2020H2,International Affairs,46
+ES,2020H2,Transportation,19
+ES,2020H2,Culture,20
+ES,2020H2,Health,185
+ES,2020H2,Public Lands,5
+ES,2020H2,Social Welfare,61
+ES,2020H2,Macroeconomics,477
+ES,2020H2,Technology,15
+ES,2020H2,Environment,36
+ES,2020H2,Government Operations,164
+ES,2020H2,Labor,133
+ES,2020H2,Law and Crime,168
+ES,2020H2,Immigration,34
+ES,2020H2,Defense,32
+ES,2020H2,Foreign Trade,0
+ES,2020H2,Agriculture,18
+ES,2020H2,Education,94
+ES,2020H2,Domestic Commerce,47
+ES,2020H2,Housing,63
+ES,2021H1,Energy,72
+ES,2021H1,Civil Rights,480
+ES,2021H1,International Affairs,98
+ES,2021H1,Transportation,46
+ES,2021H1,Culture,24
+ES,2021H1,Health,198
+ES,2021H1,Public Lands,4
+ES,2021H1,Social Welfare,57
+ES,2021H1,Macroeconomics,358
+ES,2021H1,Technology,26
+ES,2021H1,Environment,73
+ES,2021H1,Government Operations,155
+ES,2021H1,Labor,129
+ES,2021H1,Law and Crime,266
+ES,2021H1,Immigration,45
+ES,2021H1,Defense,34
+ES,2021H1,Foreign Trade,1
+ES,2021H1,Agriculture,46
+ES,2021H1,Education,25
+ES,2021H1,Domestic Commerce,54
+ES,2021H1,Housing,110
+ES,2021H2,Energy,135
+ES,2021H2,Civil Rights,286
+ES,2021H2,International Affairs,53
+ES,2021H2,Transportation,91
+ES,2021H2,Culture,29
+ES,2021H2,Health,117
+ES,2021H2,Public Lands,13
+ES,2021H2,Social Welfare,49
+ES,2021H2,Macroeconomics,391
+ES,2021H2,Technology,10
+ES,2021H2,Environment,37
+ES,2021H2,Government Operations,108
+ES,2021H2,Labor,151
+ES,2021H2,Law and Crime,162
+ES,2021H2,Immigration,16
+ES,2021H2,Defense,12
+ES,2021H2,Foreign Trade,1
+ES,2021H2,Agriculture,34
+ES,2021H2,Education,80
+ES,2021H2,Domestic Commerce,53
+ES,2021H2,Housing,93
+ES,2022H1,Energy,186
+ES,2022H1,Civil Rights,141
+ES,2022H1,International Affairs,102
+ES,2022H1,Transportation,41
+ES,2022H1,Culture,2
+ES,2022H1,Health,79
+ES,2022H1,Public Lands,4
+ES,2022H1,Social Welfare,58
+ES,2022H1,Macroeconomics,314
+ES,2022H1,Technology,32
+ES,2022H1,Environment,54
+ES,2022H1,Government Operations,69
+ES,2022H1,Labor,111
+ES,2022H1,Law and Crime,125
+ES,2022H1,Immigration,92
+ES,2022H1,Defense,19
+ES,2022H1,Foreign Trade,0
+ES,2022H1,Agriculture,73
+ES,2022H1,Education,29
+ES,2022H1,Domestic Commerce,49
+ES,2022H1,Housing,42
+ES,2022H2,Energy,161
+ES,2022H2,Civil Rights,349
+ES,2022H2,International Affairs,111
+ES,2022H2,Transportation,69
+ES,2022H2,Culture,14
+ES,2022H2,Health,86
+ES,2022H2,Public Lands,15
+ES,2022H2,Social Welfare,35
+ES,2022H2,Macroeconomics,443
+ES,2022H2,Technology,37
+ES,2022H2,Environment,51
+ES,2022H2,Government Operations,105
+ES,2022H2,Labor,120
+ES,2022H2,Law and Crime,189
+ES,2022H2,Immigration,60
+ES,2022H2,Defense,28
+ES,2022H2,Foreign Trade,1
+ES,2022H2,Agriculture,91
+ES,2022H2,Education,71
+ES,2022H2,Domestic Commerce,61
+ES,2022H2,Housing,58
+ES,2023H1,Energy,11
+ES,2023H1,Civil Rights,122
+ES,2023H1,International Affairs,37
+ES,2023H1,Transportation,13
+ES,2023H1,Culture,7
+ES,2023H1,Health,75
+ES,2023H1,Public Lands,11
+ES,2023H1,Social Welfare,8
+ES,2023H1,Macroeconomics,77
+ES,2023H1,Technology,2
+ES,2023H1,Environment,21
+ES,2023H1,Government Operations,22
+ES,2023H1,Labor,48
+ES,2023H1,Law and Crime,58
+ES,2023H1,Immigration,13
+ES,2023H1,Defense,4
+ES,2023H1,Foreign Trade,2
+ES,2023H1,Agriculture,26
+ES,2023H1,Education,1
+ES,2023H1,Domestic Commerce,13
+ES,2023H1,Housing,3
+FR,2017H1,Energy,0
+FR,2017H1,Civil Rights,2
+FR,2017H1,International Affairs,0
+FR,2017H1,Transportation,0
+FR,2017H1,Culture,0
+FR,2017H1,Health,0
+FR,2017H1,Public Lands,0
+FR,2017H1,Social Welfare,0
+FR,2017H1,Macroeconomics,2
+FR,2017H1,Technology,0
+FR,2017H1,Environment,0
+FR,2017H1,Government Operations,11
+FR,2017H1,Labor,0
+FR,2017H1,Law and Crime,0
+FR,2017H1,Immigration,0
+FR,2017H1,Defense,0
+FR,2017H1,Foreign Trade,0
+FR,2017H1,Agriculture,0
+FR,2017H1,Education,0
+FR,2017H1,Domestic Commerce,0
+FR,2017H1,Housing,0
+FR,2017H2,Energy,273
+FR,2017H2,Civil Rights,447
+FR,2017H2,International Affairs,363
+FR,2017H2,Transportation,211
+FR,2017H2,Culture,137
+FR,2017H2,Health,788
+FR,2017H2,Public Lands,116
+FR,2017H2,Social Welfare,482
+FR,2017H2,Macroeconomics,2233
+FR,2017H2,Technology,91
+FR,2017H2,Environment,451
+FR,2017H2,Government Operations,1436
+FR,2017H2,Labor,1316
+FR,2017H2,Law and Crime,893
+FR,2017H2,Immigration,214
+FR,2017H2,Defense,291
+FR,2017H2,Foreign Trade,26
+FR,2017H2,Agriculture,339
+FR,2017H2,Education,530
+FR,2017H2,Domestic Commerce,335
+FR,2017H2,Housing,467
+FR,2018H1,Energy,167
+FR,2018H1,Civil Rights,814
+FR,2018H1,International Affairs,639
+FR,2018H1,Transportation,965
+FR,2018H1,Culture,49
+FR,2018H1,Health,493
+FR,2018H1,Public Lands,85
+FR,2018H1,Social Welfare,311
+FR,2018H1,Macroeconomics,943
+FR,2018H1,Technology,232
+FR,2018H1,Environment,576
+FR,2018H1,Government Operations,1268
+FR,2018H1,Labor,696
+FR,2018H1,Law and Crime,1078
+FR,2018H1,Immigration,1176
+FR,2018H1,Defense,993
+FR,2018H1,Foreign Trade,38
+FR,2018H1,Agriculture,1258
+FR,2018H1,Education,865
+FR,2018H1,Domestic Commerce,393
+FR,2018H1,Housing,1522
+FR,2018H2,Energy,202
+FR,2018H2,Civil Rights,755
+FR,2018H2,International Affairs,346
+FR,2018H2,Transportation,294
+FR,2018H2,Culture,147
+FR,2018H2,Health,979
+FR,2018H2,Public Lands,37
+FR,2018H2,Social Welfare,489
+FR,2018H2,Macroeconomics,2164
+FR,2018H2,Technology,239
+FR,2018H2,Environment,609
+FR,2018H2,Government Operations,1696
+FR,2018H2,Labor,801
+FR,2018H2,Law and Crime,1652
+FR,2018H2,Immigration,294
+FR,2018H2,Defense,466
+FR,2018H2,Foreign Trade,61
+FR,2018H2,Agriculture,721
+FR,2018H2,Education,468
+FR,2018H2,Domestic Commerce,834
+FR,2018H2,Housing,249
+FR,2019H1,Energy,460
+FR,2019H1,Civil Rights,536
+FR,2019H1,International Affairs,327
+FR,2019H1,Transportation,1342
+FR,2019H1,Culture,175
+FR,2019H1,Health,1165
+FR,2019H1,Public Lands,137
+FR,2019H1,Social Welfare,317
+FR,2019H1,Macroeconomics,1028
+FR,2019H1,Technology,145
+FR,2019H1,Environment,859
+FR,2019H1,Government Operations,1720
+FR,2019H1,Labor,460
+FR,2019H1,Law and Crime,956
+FR,2019H1,Immigration,81
+FR,2019H1,Defense,359
+FR,2019H1,Foreign Trade,39
+FR,2019H1,Agriculture,352
+FR,2019H1,Education,1048
+FR,2019H1,Domestic Commerce,441
+FR,2019H1,Housing,205
+FR,2019H2,Energy,148
+FR,2019H2,Civil Rights,897
+FR,2019H2,International Affairs,354
+FR,2019H2,Transportation,545
+FR,2019H2,Culture,119
+FR,2019H2,Health,1407
+FR,2019H2,Public Lands,109
+FR,2019H2,Social Welfare,344
+FR,2019H2,Macroeconomics,980
+FR,2019H2,Technology,177
+FR,2019H2,Environment,982
+FR,2019H2,Government Operations,846
+FR,2019H2,Labor,261
+FR,2019H2,Law and Crime,367
+FR,2019H2,Immigration,110
+FR,2019H2,Defense,158
+FR,2019H2,Foreign Trade,107
+FR,2019H2,Agriculture,516
+FR,2019H2,Education,218
+FR,2019H2,Domestic Commerce,400
+FR,2019H2,Housing,273
+FR,2020H1,Energy,40
+FR,2020H1,Civil Rights,394
+FR,2020H1,International Affairs,141
+FR,2020H1,Transportation,136
+FR,2020H1,Culture,65
+FR,2020H1,Health,1130
+FR,2020H1,Public Lands,18
+FR,2020H1,Social Welfare,336
+FR,2020H1,Macroeconomics,932
+FR,2020H1,Technology,123
+FR,2020H1,Environment,180
+FR,2020H1,Government Operations,489
+FR,2020H1,Labor,1358
+FR,2020H1,Law and Crime,624
+FR,2020H1,Immigration,36
+FR,2020H1,Defense,99
+FR,2020H1,Foreign Trade,6
+FR,2020H1,Agriculture,280
+FR,2020H1,Education,356
+FR,2020H1,Domestic Commerce,322
+FR,2020H1,Housing,98
+FR,2020H2,Energy,246
+FR,2020H2,Civil Rights,768
+FR,2020H2,International Affairs,281
+FR,2020H2,Transportation,215
+FR,2020H2,Culture,258
+FR,2020H2,Health,1352
+FR,2020H2,Public Lands,101
+FR,2020H2,Social Welfare,455
+FR,2020H2,Macroeconomics,1676
+FR,2020H2,Technology,263
+FR,2020H2,Environment,477
+FR,2020H2,Government Operations,626
+FR,2020H2,Labor,387
+FR,2020H2,Law and Crime,1420
+FR,2020H2,Immigration,92
+FR,2020H2,Defense,148
+FR,2020H2,Foreign Trade,41
+FR,2020H2,Agriculture,467
+FR,2020H2,Education,386
+FR,2020H2,Domestic Commerce,469
+FR,2020H2,Housing,283
+FR,2021H1,Energy,192
+FR,2021H1,Civil Rights,1381
+FR,2021H1,International Affairs,468
+FR,2021H1,Transportation,203
+FR,2021H1,Culture,129
+FR,2021H1,Health,1272
+FR,2021H1,Public Lands,98
+FR,2021H1,Social Welfare,371
+FR,2021H1,Macroeconomics,483
+FR,2021H1,Technology,174
+FR,2021H1,Environment,1076
+FR,2021H1,Government Operations,795
+FR,2021H1,Labor,289
+FR,2021H1,Law and Crime,1436
+FR,2021H1,Immigration,83
+FR,2021H1,Defense,202
+FR,2021H1,Foreign Trade,40
+FR,2021H1,Agriculture,750
+FR,2021H1,Education,710
+FR,2021H1,Domestic Commerce,399
+FR,2021H1,Housing,246
+FR,2021H2,Energy,220
+FR,2021H2,Civil Rights,413
+FR,2021H2,International Affairs,205
+FR,2021H2,Transportation,176
+FR,2021H2,Culture,83
+FR,2021H2,Health,1088
+FR,2021H2,Public Lands,87
+FR,2021H2,Social Welfare,452
+FR,2021H2,Macroeconomics,1121
+FR,2021H2,Technology,91
+FR,2021H2,Environment,336
+FR,2021H2,Government Operations,542
+FR,2021H2,Labor,304
+FR,2021H2,Law and Crime,662
+FR,2021H2,Immigration,83
+FR,2021H2,Defense,141
+FR,2021H2,Foreign Trade,8
+FR,2021H2,Agriculture,208
+FR,2021H2,Education,452
+FR,2021H2,Domestic Commerce,244
+FR,2021H2,Housing,351
+FR,2022H1,Energy,59
+FR,2022H1,Civil Rights,334
+FR,2022H1,International Affairs,156
+FR,2022H1,Transportation,67
+FR,2022H1,Culture,6
+FR,2022H1,Health,637
+FR,2022H1,Public Lands,4
+FR,2022H1,Social Welfare,117
+FR,2022H1,Macroeconomics,117
+FR,2022H1,Technology,23
+FR,2022H1,Environment,88
+FR,2022H1,Government Operations,126
+FR,2022H1,Labor,64
+FR,2022H1,Law and Crime,186
+FR,2022H1,Immigration,25
+FR,2022H1,Defense,33
+FR,2022H1,Foreign Trade,13
+FR,2022H1,Agriculture,151
+FR,2022H1,Education,137
+FR,2022H1,Domestic Commerce,149
+FR,2022H1,Housing,50
+GB,2015H1,Energy,669
+GB,2015H1,Civil Rights,1177
+GB,2015H1,International Affairs,1988
+GB,2015H1,Transportation,897
+GB,2015H1,Culture,149
+GB,2015H1,Health,2712
+GB,2015H1,Public Lands,150
+GB,2015H1,Social Welfare,705
+GB,2015H1,Macroeconomics,2109
+GB,2015H1,Technology,449
+GB,2015H1,Environment,351
+GB,2015H1,Government Operations,2122
+GB,2015H1,Labor,1037
+GB,2015H1,Law and Crime,2207
+GB,2015H1,Immigration,554
+GB,2015H1,Defense,1050
+GB,2015H1,Foreign Trade,182
+GB,2015H1,Agriculture,305
+GB,2015H1,Education,1263
+GB,2015H1,Domestic Commerce,948
+GB,2015H1,Housing,918
+GB,2015H2,Energy,255
+GB,2015H2,Civil Rights,503
+GB,2015H2,International Affairs,760
+GB,2015H2,Transportation,376
+GB,2015H2,Culture,45
+GB,2015H2,Health,708
+GB,2015H2,Public Lands,82
+GB,2015H2,Social Welfare,640
+GB,2015H2,Macroeconomics,708
+GB,2015H2,Technology,113
+GB,2015H2,Environment,172
+GB,2015H2,Government Operations,718
+GB,2015H2,Labor,590
+GB,2015H2,Law and Crime,581
+GB,2015H2,Immigration,369
+GB,2015H2,Defense,306
+GB,2015H2,Foreign Trade,82
+GB,2015H2,Agriculture,59
+GB,2015H2,Education,394
+GB,2015H2,Domestic Commerce,251
+GB,2015H2,Housing,448
+GB,2016H1,Energy,269
+GB,2016H1,Civil Rights,480
+GB,2016H1,International Affairs,822
+GB,2016H1,Transportation,456
+GB,2016H1,Culture,69
+GB,2016H1,Health,797
+GB,2016H1,Public Lands,173
+GB,2016H1,Social Welfare,639
+GB,2016H1,Macroeconomics,730
+GB,2016H1,Technology,159
+GB,2016H1,Environment,145
+GB,2016H1,Government Operations,650
+GB,2016H1,Labor,637
+GB,2016H1,Law and Crime,976
+GB,2016H1,Immigration,382
+GB,2016H1,Defense,216
+GB,2016H1,Foreign Trade,165
+GB,2016H1,Agriculture,55
+GB,2016H1,Education,643
+GB,2016H1,Domestic Commerce,344
+GB,2016H1,Housing,1158
+GB,2016H2,Energy,130
+GB,2016H2,Civil Rights,339
+GB,2016H2,International Affairs,1003
+GB,2016H2,Transportation,419
+GB,2016H2,Culture,54
+GB,2016H2,Health,862
+GB,2016H2,Public Lands,46
+GB,2016H2,Social Welfare,394
+GB,2016H2,Macroeconomics,339
+GB,2016H2,Technology,183
+GB,2016H2,Environment,124
+GB,2016H2,Government Operations,407
+GB,2016H2,Labor,305
+GB,2016H2,Law and Crime,745
+GB,2016H2,Immigration,324
+GB,2016H2,Defense,295
+GB,2016H2,Foreign Trade,166
+GB,2016H2,Agriculture,91
+GB,2016H2,Education,656
+GB,2016H2,Domestic Commerce,245
+GB,2016H2,Housing,345
+GB,2017H1,Energy,105
+GB,2017H1,Civil Rights,317
+GB,2017H1,International Affairs,1259
+GB,2017H1,Transportation,409
+GB,2017H1,Culture,32
+GB,2017H1,Health,646
+GB,2017H1,Public Lands,48
+GB,2017H1,Social Welfare,351
+GB,2017H1,Macroeconomics,363
+GB,2017H1,Technology,161
+GB,2017H1,Environment,114
+GB,2017H1,Government Operations,401
+GB,2017H1,Labor,241
+GB,2017H1,Law and Crime,539
+GB,2017H1,Immigration,317
+GB,2017H1,Defense,170
+GB,2017H1,Foreign Trade,222
+GB,2017H1,Agriculture,79
+GB,2017H1,Education,683
+GB,2017H1,Domestic Commerce,197
+GB,2017H1,Housing,334
+GB,2017H2,Energy,132
+GB,2017H2,Civil Rights,505
+GB,2017H2,International Affairs,1527
+GB,2017H2,Transportation,393
+GB,2017H2,Culture,26
+GB,2017H2,Health,753
+GB,2017H2,Public Lands,41
+GB,2017H2,Social Welfare,609
+GB,2017H2,Macroeconomics,575
+GB,2017H2,Technology,123
+GB,2017H2,Environment,160
+GB,2017H2,Government Operations,596
+GB,2017H2,Labor,406
+GB,2017H2,Law and Crime,647
+GB,2017H2,Immigration,197
+GB,2017H2,Defense,335
+GB,2017H2,Foreign Trade,338
+GB,2017H2,Agriculture,104
+GB,2017H2,Education,421
+GB,2017H2,Domestic Commerce,273
+GB,2017H2,Housing,522
+GB,2018H1,Energy,239
+GB,2018H1,Civil Rights,883
+GB,2018H1,International Affairs,1827
+GB,2018H1,Transportation,812
+GB,2018H1,Culture,47
+GB,2018H1,Health,1212
+GB,2018H1,Public Lands,60
+GB,2018H1,Social Welfare,594
+GB,2018H1,Macroeconomics,326
+GB,2018H1,Technology,132
+GB,2018H1,Environment,286
+GB,2018H1,Government Operations,677
+GB,2018H1,Labor,332
+GB,2018H1,Law and Crime,1097
+GB,2018H1,Immigration,527
+GB,2018H1,Defense,476
+GB,2018H1,Foreign Trade,552
+GB,2018H1,Agriculture,128
+GB,2018H1,Education,497
+GB,2018H1,Domestic Commerce,453
+GB,2018H1,Housing,616
+GB,2018H2,Energy,72
+GB,2018H2,Civil Rights,390
+GB,2018H2,International Affairs,1543
+GB,2018H2,Transportation,300
+GB,2018H2,Culture,32
+GB,2018H2,Health,694
+GB,2018H2,Public Lands,43
+GB,2018H2,Social Welfare,587
+GB,2018H2,Macroeconomics,381
+GB,2018H2,Technology,88
+GB,2018H2,Environment,127
+GB,2018H2,Government Operations,428
+GB,2018H2,Labor,207
+GB,2018H2,Law and Crime,997
+GB,2018H2,Immigration,311
+GB,2018H2,Defense,306
+GB,2018H2,Foreign Trade,295
+GB,2018H2,Agriculture,148
+GB,2018H2,Education,427
+GB,2018H2,Domestic Commerce,213
+GB,2018H2,Housing,292
+GB,2019H1,Energy,150
+GB,2019H1,Civil Rights,691
+GB,2019H1,International Affairs,2341
+GB,2019H1,Transportation,490
+GB,2019H1,Culture,31
+GB,2019H1,Health,970
+GB,2019H1,Public Lands,70
+GB,2019H1,Social Welfare,783
+GB,2019H1,Macroeconomics,361
+GB,2019H1,Technology,154
+GB,2019H1,Environment,455
+GB,2019H1,Government Operations,640
+GB,2019H1,Labor,389
+GB,2019H1,Law and Crime,1005
+GB,2019H1,Immigration,387
+GB,2019H1,Defense,307
+GB,2019H1,Foreign Trade,401
+GB,2019H1,Agriculture,175
+GB,2019H1,Education,508
+GB,2019H1,Domestic Commerce,307
+GB,2019H1,Housing,452
+GB,2019H2,Energy,57
+GB,2019H2,Civil Rights,302
+GB,2019H2,International Affairs,975
+GB,2019H2,Transportation,229
+GB,2019H2,Culture,12
+GB,2019H2,Health,482
+GB,2019H2,Public Lands,50
+GB,2019H2,Social Welfare,263
+GB,2019H2,Macroeconomics,186
+GB,2019H2,Technology,52
+GB,2019H2,Environment,233
+GB,2019H2,Government Operations,349
+GB,2019H2,Labor,175
+GB,2019H2,Law and Crime,408
+GB,2019H2,Immigration,144
+GB,2019H2,Defense,122
+GB,2019H2,Foreign Trade,154
+GB,2019H2,Agriculture,88
+GB,2019H2,Education,188
+GB,2019H2,Domestic Commerce,112
+GB,2019H2,Housing,195
+GB,2020H1,Energy,60
+GB,2020H1,Civil Rights,393
+GB,2020H1,International Affairs,720
+GB,2020H1,Transportation,373
+GB,2020H1,Culture,42
+GB,2020H1,Health,1095
+GB,2020H1,Public Lands,113
+GB,2020H1,Social Welfare,594
+GB,2020H1,Macroeconomics,359
+GB,2020H1,Technology,146
+GB,2020H1,Environment,242
+GB,2020H1,Government Operations,422
+GB,2020H1,Labor,346
+GB,2020H1,Law and Crime,612
+GB,2020H1,Immigration,281
+GB,2020H1,Defense,137
+GB,2020H1,Foreign Trade,145
+GB,2020H1,Agriculture,227
+GB,2020H1,Education,316
+GB,2020H1,Domestic Commerce,280
+GB,2020H1,Housing,344
+GB,2020H2,Energy,89
+GB,2020H2,Civil Rights,348
+GB,2020H2,International Affairs,764
+GB,2020H2,Transportation,250
+GB,2020H2,Culture,74
+GB,2020H2,Health,1390
+GB,2020H2,Public Lands,61
+GB,2020H2,Social Welfare,347
+GB,2020H2,Macroeconomics,324
+GB,2020H2,Technology,84
+GB,2020H2,Environment,227
+GB,2020H2,Government Operations,438
+GB,2020H2,Labor,393
+GB,2020H2,Law and Crime,614
+GB,2020H2,Immigration,268
+GB,2020H2,Defense,229
+GB,2020H2,Foreign Trade,326
+GB,2020H2,Agriculture,303
+GB,2020H2,Education,356
+GB,2020H2,Domestic Commerce,333
+GB,2020H2,Housing,332
+GB,2021H1,Energy,63
+GB,2021H1,Civil Rights,273
+GB,2021H1,International Affairs,537
+GB,2021H1,Transportation,179
+GB,2021H1,Culture,30
+GB,2021H1,Health,831
+GB,2021H1,Public Lands,35
+GB,2021H1,Social Welfare,374
+GB,2021H1,Macroeconomics,201
+GB,2021H1,Technology,54
+GB,2021H1,Environment,251
+GB,2021H1,Government Operations,301
+GB,2021H1,Labor,194
+GB,2021H1,Law and Crime,615
+GB,2021H1,Immigration,146
+GB,2021H1,Defense,257
+GB,2021H1,Foreign Trade,172
+GB,2021H1,Agriculture,88
+GB,2021H1,Education,431
+GB,2021H1,Domestic Commerce,178
+GB,2021H1,Housing,362
+GB,2021H2,Energy,149
+GB,2021H2,Civil Rights,377
+GB,2021H2,International Affairs,564
+GB,2021H2,Transportation,332
+GB,2021H2,Culture,27
+GB,2021H2,Health,1038
+GB,2021H2,Public Lands,45
+GB,2021H2,Social Welfare,468
+GB,2021H2,Macroeconomics,311
+GB,2021H2,Technology,51
+GB,2021H2,Environment,349
+GB,2021H2,Government Operations,416
+GB,2021H2,Labor,224
+GB,2021H2,Law and Crime,604
+GB,2021H2,Immigration,287
+GB,2021H2,Defense,145
+GB,2021H2,Foreign Trade,74
+GB,2021H2,Agriculture,82
+GB,2021H2,Education,296
+GB,2021H2,Domestic Commerce,172
+GB,2021H2,Housing,245
+GB,2022H1,Energy,302
+GB,2022H1,Civil Rights,548
+GB,2022H1,International Affairs,1070
+GB,2022H1,Transportation,375
+GB,2022H1,Culture,58
+GB,2022H1,Health,1032
+GB,2022H1,Public Lands,31
+GB,2022H1,Social Welfare,452
+GB,2022H1,Macroeconomics,518
+GB,2022H1,Technology,112
+GB,2022H1,Environment,138
+GB,2022H1,Government Operations,611
+GB,2022H1,Labor,284
+GB,2022H1,Law and Crime,844
+GB,2022H1,Immigration,631
+GB,2022H1,Defense,243
+GB,2022H1,Foreign Trade,95
+GB,2022H1,Agriculture,120
+GB,2022H1,Education,368
+GB,2022H1,Domestic Commerce,199
+GB,2022H1,Housing,392
+GB,2022H2,Energy,49
+GB,2022H2,Civil Rights,71
+GB,2022H2,International Affairs,158
+GB,2022H2,Transportation,35
+GB,2022H2,Culture,2
+GB,2022H2,Health,112
+GB,2022H2,Public Lands,13
+GB,2022H2,Social Welfare,77
+GB,2022H2,Macroeconomics,67
+GB,2022H2,Technology,19
+GB,2022H2,Environment,76
+GB,2022H2,Government Operations,114
+GB,2022H2,Labor,68
+GB,2022H2,Law and Crime,92
+GB,2022H2,Immigration,36
+GB,2022H2,Defense,59
+GB,2022H2,Foreign Trade,38
+GB,2022H2,Agriculture,16
+GB,2022H2,Education,62
+GB,2022H2,Domestic Commerce,33
+GB,2022H2,Housing,24
+IT,2013H1,Energy,9
+IT,2013H1,Civil Rights,58
+IT,2013H1,International Affairs,34
+IT,2013H1,Transportation,31
+IT,2013H1,Culture,8
+IT,2013H1,Health,31
+IT,2013H1,Public Lands,25
+IT,2013H1,Social Welfare,20
+IT,2013H1,Macroeconomics,178
+IT,2013H1,Technology,3
+IT,2013H1,Environment,50
+IT,2013H1,Government Operations,86
+IT,2013H1,Labor,36
+IT,2013H1,Law and Crime,48
+IT,2013H1,Immigration,6
+IT,2013H1,Defense,4
+IT,2013H1,Foreign Trade,1
+IT,2013H1,Agriculture,45
+IT,2013H1,Education,4
+IT,2013H1,Domestic Commerce,13
+IT,2013H1,Housing,14
+IT,2013H2,Energy,70
+IT,2013H2,Civil Rights,119
+IT,2013H2,International Affairs,87
+IT,2013H2,Transportation,45
+IT,2013H2,Culture,93
+IT,2013H2,Health,54
+IT,2013H2,Public Lands,32
+IT,2013H2,Social Welfare,47
+IT,2013H2,Macroeconomics,387
+IT,2013H2,Technology,21
+IT,2013H2,Environment,116
+IT,2013H2,Government Operations,382
+IT,2013H2,Labor,127
+IT,2013H2,Law and Crime,278
+IT,2013H2,Immigration,47
+IT,2013H2,Defense,68
+IT,2013H2,Foreign Trade,3
+IT,2013H2,Agriculture,26
+IT,2013H2,Education,95
+IT,2013H2,Domestic Commerce,59
+IT,2013H2,Housing,60
+IT,2014H1,Energy,58
+IT,2014H1,Civil Rights,144
+IT,2014H1,International Affairs,108
+IT,2014H1,Transportation,70
+IT,2014H1,Culture,55
+IT,2014H1,Health,69
+IT,2014H1,Public Lands,36
+IT,2014H1,Social Welfare,17
+IT,2014H1,Macroeconomics,252
+IT,2014H1,Technology,12
+IT,2014H1,Environment,122
+IT,2014H1,Government Operations,277
+IT,2014H1,Labor,61
+IT,2014H1,Law and Crime,479
+IT,2014H1,Immigration,62
+IT,2014H1,Defense,33
+IT,2014H1,Foreign Trade,10
+IT,2014H1,Agriculture,44
+IT,2014H1,Education,70
+IT,2014H1,Domestic Commerce,75
+IT,2014H1,Housing,89
+IT,2014H2,Energy,32
+IT,2014H2,Civil Rights,158
+IT,2014H2,International Affairs,119
+IT,2014H2,Transportation,35
+IT,2014H2,Culture,34
+IT,2014H2,Health,45
+IT,2014H2,Public Lands,27
+IT,2014H2,Social Welfare,20
+IT,2014H2,Macroeconomics,235
+IT,2014H2,Technology,3
+IT,2014H2,Environment,79
+IT,2014H2,Government Operations,601
+IT,2014H2,Labor,143
+IT,2014H2,Law and Crime,220
+IT,2014H2,Immigration,34
+IT,2014H2,Defense,34
+IT,2014H2,Foreign Trade,7
+IT,2014H2,Agriculture,34
+IT,2014H2,Education,23
+IT,2014H2,Domestic Commerce,40
+IT,2014H2,Housing,6
+IT,2015H1,Energy,21
+IT,2015H1,Civil Rights,107
+IT,2015H1,International Affairs,94
+IT,2015H1,Transportation,41
+IT,2015H1,Culture,15
+IT,2015H1,Health,40
+IT,2015H1,Public Lands,24
+IT,2015H1,Social Welfare,30
+IT,2015H1,Macroeconomics,114
+IT,2015H1,Technology,29
+IT,2015H1,Environment,117
+IT,2015H1,Government Operations,413
+IT,2015H1,Labor,79
+IT,2015H1,Law and Crime,258
+IT,2015H1,Immigration,63
+IT,2015H1,Defense,34
+IT,2015H1,Foreign Trade,8
+IT,2015H1,Agriculture,133
+IT,2015H1,Education,111
+IT,2015H1,Domestic Commerce,53
+IT,2015H1,Housing,9
+IT,2015H2,Energy,28
+IT,2015H2,Civil Rights,102
+IT,2015H2,International Affairs,105
+IT,2015H2,Transportation,31
+IT,2015H2,Culture,42
+IT,2015H2,Health,45
+IT,2015H2,Public Lands,9
+IT,2015H2,Social Welfare,26
+IT,2015H2,Macroeconomics,196
+IT,2015H2,Technology,68
+IT,2015H2,Environment,125
+IT,2015H2,Government Operations,562
+IT,2015H2,Labor,48
+IT,2015H2,Law and Crime,69
+IT,2015H2,Immigration,52
+IT,2015H2,Defense,54
+IT,2015H2,Foreign Trade,7
+IT,2015H2,Agriculture,121
+IT,2015H2,Education,31
+IT,2015H2,Domestic Commerce,71
+IT,2015H2,Housing,11
+IT,2016H1,Energy,21
+IT,2016H1,Civil Rights,177
+IT,2016H1,International Affairs,124
+IT,2016H1,Transportation,34
+IT,2016H1,Culture,21
+IT,2016H1,Health,69
+IT,2016H1,Public Lands,8
+IT,2016H1,Social Welfare,66
+IT,2016H1,Macroeconomics,82
+IT,2016H1,Technology,8
+IT,2016H1,Environment,90
+IT,2016H1,Government Operations,266
+IT,2016H1,Labor,50
+IT,2016H1,Law and Crime,182
+IT,2016H1,Immigration,57
+IT,2016H1,Defense,50
+IT,2016H1,Foreign Trade,3
+IT,2016H1,Agriculture,29
+IT,2016H1,Education,22
+IT,2016H1,Domestic Commerce,83
+IT,2016H1,Housing,7
+IT,2016H2,Energy,6
+IT,2016H2,Civil Rights,59
+IT,2016H2,International Affairs,62
+IT,2016H2,Transportation,33
+IT,2016H2,Culture,61
+IT,2016H2,Health,59
+IT,2016H2,Public Lands,55
+IT,2016H2,Social Welfare,11
+IT,2016H2,Macroeconomics,131
+IT,2016H2,Technology,28
+IT,2016H2,Environment,65
+IT,2016H2,Government Operations,117
+IT,2016H2,Labor,53
+IT,2016H2,Law and Crime,158
+IT,2016H2,Immigration,40
+IT,2016H2,Defense,24
+IT,2016H2,Foreign Trade,8
+IT,2016H2,Agriculture,97
+IT,2016H2,Education,32
+IT,2016H2,Domestic Commerce,54
+IT,2016H2,Housing,22
+IT,2017H1,Energy,11
+IT,2017H1,Civil Rights,62
+IT,2017H1,International Affairs,91
+IT,2017H1,Transportation,18
+IT,2017H1,Culture,11
+IT,2017H1,Health,66
+IT,2017H1,Public Lands,38
+IT,2017H1,Social Welfare,56
+IT,2017H1,Macroeconomics,91
+IT,2017H1,Technology,28
+IT,2017H1,Environment,40
+IT,2017H1,Government Operations,128
+IT,2017H1,Labor,68
+IT,2017H1,Law and Crime,175
+IT,2017H1,Immigration,78
+IT,2017H1,Defense,47
+IT,2017H1,Foreign Trade,5
+IT,2017H1,Agriculture,54
+IT,2017H1,Education,35
+IT,2017H1,Domestic Commerce,98
+IT,2017H1,Housing,16
+IT,2017H2,Energy,2
+IT,2017H2,Civil Rights,59
+IT,2017H2,International Affairs,46
+IT,2017H2,Transportation,14
+IT,2017H2,Culture,67
+IT,2017H2,Health,183
+IT,2017H2,Public Lands,13
+IT,2017H2,Social Welfare,5
+IT,2017H2,Macroeconomics,152
+IT,2017H2,Technology,12
+IT,2017H2,Environment,17
+IT,2017H2,Government Operations,187
+IT,2017H2,Labor,31
+IT,2017H2,Law and Crime,102
+IT,2017H2,Immigration,41
+IT,2017H2,Defense,18
+IT,2017H2,Foreign Trade,1
+IT,2017H2,Agriculture,18
+IT,2017H2,Education,25
+IT,2017H2,Domestic Commerce,82
+IT,2017H2,Housing,5
+IT,2018H1,Energy,10
+IT,2018H1,Civil Rights,5
+IT,2018H1,International Affairs,34
+IT,2018H1,Transportation,10
+IT,2018H1,Culture,1
+IT,2018H1,Health,2
+IT,2018H1,Public Lands,12
+IT,2018H1,Social Welfare,9
+IT,2018H1,Macroeconomics,66
+IT,2018H1,Technology,2
+IT,2018H1,Environment,6
+IT,2018H1,Government Operations,33
+IT,2018H1,Labor,13
+IT,2018H1,Law and Crime,14
+IT,2018H1,Immigration,22
+IT,2018H1,Defense,3
+IT,2018H1,Foreign Trade,0
+IT,2018H1,Agriculture,5
+IT,2018H1,Education,0
+IT,2018H1,Domestic Commerce,10
+IT,2018H1,Housing,22
+IT,2018H2,Energy,4
+IT,2018H2,Civil Rights,105
+IT,2018H2,International Affairs,86
+IT,2018H2,Transportation,101
+IT,2018H2,Culture,29
+IT,2018H2,Health,83
+IT,2018H2,Public Lands,30
+IT,2018H2,Social Welfare,27
+IT,2018H2,Macroeconomics,276
+IT,2018H2,Technology,9
+IT,2018H2,Environment,71
+IT,2018H2,Government Operations,170
+IT,2018H2,Labor,83
+IT,2018H2,Law and Crime,238
+IT,2018H2,Immigration,86
+IT,2018H2,Defense,22
+IT,2018H2,Foreign Trade,4
+IT,2018H2,Agriculture,37
+IT,2018H2,Education,41
+IT,2018H2,Domestic Commerce,73
+IT,2018H2,Housing,51
+IT,2019H1,Energy,11
+IT,2019H1,Civil Rights,64
+IT,2019H1,International Affairs,125
+IT,2019H1,Transportation,67
+IT,2019H1,Culture,18
+IT,2019H1,Health,93
+IT,2019H1,Public Lands,9
+IT,2019H1,Social Welfare,84
+IT,2019H1,Macroeconomics,184
+IT,2019H1,Technology,14
+IT,2019H1,Environment,60
+IT,2019H1,Government Operations,208
+IT,2019H1,Labor,45
+IT,2019H1,Law and Crime,152
+IT,2019H1,Immigration,37
+IT,2019H1,Defense,15
+IT,2019H1,Foreign Trade,5
+IT,2019H1,Agriculture,53
+IT,2019H1,Education,35
+IT,2019H1,Domestic Commerce,57
+IT,2019H1,Housing,23
+IT,2019H2,Energy,14
+IT,2019H2,Civil Rights,96
+IT,2019H2,International Affairs,117
+IT,2019H2,Transportation,39
+IT,2019H2,Culture,59
+IT,2019H2,Health,32
+IT,2019H2,Public Lands,20
+IT,2019H2,Social Welfare,11
+IT,2019H2,Macroeconomics,195
+IT,2019H2,Technology,11
+IT,2019H2,Environment,89
+IT,2019H2,Government Operations,169
+IT,2019H2,Labor,54
+IT,2019H2,Law and Crime,97
+IT,2019H2,Immigration,32
+IT,2019H2,Defense,24
+IT,2019H2,Foreign Trade,6
+IT,2019H2,Agriculture,20
+IT,2019H2,Education,56
+IT,2019H2,Domestic Commerce,42
+IT,2019H2,Housing,5
+IT,2020H1,Energy,3
+IT,2020H1,Civil Rights,54
+IT,2020H1,International Affairs,47
+IT,2020H1,Transportation,32
+IT,2020H1,Culture,14
+IT,2020H1,Health,142
+IT,2020H1,Public Lands,4
+IT,2020H1,Social Welfare,12
+IT,2020H1,Macroeconomics,135
+IT,2020H1,Technology,11
+IT,2020H1,Environment,24
+IT,2020H1,Government Operations,58
+IT,2020H1,Labor,18
+IT,2020H1,Law and Crime,92
+IT,2020H1,Immigration,10
+IT,2020H1,Defense,10
+IT,2020H1,Foreign Trade,7
+IT,2020H1,Agriculture,26
+IT,2020H1,Education,72
+IT,2020H1,Domestic Commerce,34
+IT,2020H1,Housing,4
+IT,2020H2,Energy,4
+IT,2020H2,Civil Rights,66
+IT,2020H2,International Affairs,69
+IT,2020H2,Transportation,38
+IT,2020H2,Culture,24
+IT,2020H2,Health,203
+IT,2020H2,Public Lands,5
+IT,2020H2,Social Welfare,12
+IT,2020H2,Macroeconomics,245
+IT,2020H2,Technology,10
+IT,2020H2,Environment,38
+IT,2020H2,Government Operations,65
+IT,2020H2,Labor,19
+IT,2020H2,Law and Crime,42
+IT,2020H2,Immigration,37
+IT,2020H2,Defense,18
+IT,2020H2,Foreign Trade,3
+IT,2020H2,Agriculture,27
+IT,2020H2,Education,38
+IT,2020H2,Domestic Commerce,22
+IT,2020H2,Housing,4
+IT,2021H1,Energy,8
+IT,2021H1,Civil Rights,58
+IT,2021H1,International Affairs,72
+IT,2021H1,Transportation,30
+IT,2021H1,Culture,18
+IT,2021H1,Health,195
+IT,2021H1,Public Lands,10
+IT,2021H1,Social Welfare,22
+IT,2021H1,Macroeconomics,206
+IT,2021H1,Technology,8
+IT,2021H1,Environment,55
+IT,2021H1,Government Operations,98
+IT,2021H1,Labor,28
+IT,2021H1,Law and Crime,81
+IT,2021H1,Immigration,11
+IT,2021H1,Defense,10
+IT,2021H1,Foreign Trade,2
+IT,2021H1,Agriculture,61
+IT,2021H1,Education,26
+IT,2021H1,Domestic Commerce,34
+IT,2021H1,Housing,5
+IT,2021H2,Energy,17
+IT,2021H2,Civil Rights,140
+IT,2021H2,International Affairs,42
+IT,2021H2,Transportation,26
+IT,2021H2,Culture,16
+IT,2021H2,Health,95
+IT,2021H2,Public Lands,37
+IT,2021H2,Social Welfare,31
+IT,2021H2,Macroeconomics,138
+IT,2021H2,Technology,13
+IT,2021H2,Environment,53
+IT,2021H2,Government Operations,82
+IT,2021H2,Labor,18
+IT,2021H2,Law and Crime,93
+IT,2021H2,Immigration,6
+IT,2021H2,Defense,15
+IT,2021H2,Foreign Trade,0
+IT,2021H2,Agriculture,26
+IT,2021H2,Education,16
+IT,2021H2,Domestic Commerce,17
+IT,2021H2,Housing,4
+IT,2022H1,Energy,42
+IT,2022H1,Civil Rights,52
+IT,2022H1,International Affairs,117
+IT,2022H1,Transportation,18
+IT,2022H1,Culture,38
+IT,2022H1,Health,113
+IT,2022H1,Public Lands,5
+IT,2022H1,Social Welfare,18
+IT,2022H1,Macroeconomics,89
+IT,2022H1,Technology,4
+IT,2022H1,Environment,24
+IT,2022H1,Government Operations,68
+IT,2022H1,Labor,15
+IT,2022H1,Law and Crime,76
+IT,2022H1,Immigration,10
+IT,2022H1,Defense,24
+IT,2022H1,Foreign Trade,1
+IT,2022H1,Agriculture,46
+IT,2022H1,Education,34
+IT,2022H1,Domestic Commerce,28
+IT,2022H1,Housing,8
+IT,2022H2,Energy,7
+IT,2022H2,Civil Rights,10
+IT,2022H2,International Affairs,24
+IT,2022H2,Transportation,11
+IT,2022H2,Culture,14
+IT,2022H2,Health,17
+IT,2022H2,Public Lands,3
+IT,2022H2,Social Welfare,3
+IT,2022H2,Macroeconomics,72
+IT,2022H2,Technology,1
+IT,2022H2,Environment,9
+IT,2022H2,Government Operations,33
+IT,2022H2,Labor,4
+IT,2022H2,Law and Crime,7
+IT,2022H2,Immigration,3
+IT,2022H2,Defense,6
+IT,2022H2,Foreign Trade,0
+IT,2022H2,Agriculture,12
+IT,2022H2,Education,5
+IT,2022H2,Domestic Commerce,6
+IT,2022H2,Housing,3

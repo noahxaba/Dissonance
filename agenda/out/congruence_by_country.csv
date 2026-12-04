@@ -1,0 +1,11 @@
+country,topics,rho,p_value,n_topics,period,n_halves
+DK,all 13 topics,0.549,0.0518,13.0,2016H2 to 2022H1,12
+DK,high/medium mapping only,0.583,0.0992,9.0,2016H2 to 2022H1,12
+ES,all 13 topics,0.527,0.064,13.0,2021H1 to 2023H1,5
+ES,high/medium mapping only,0.467,0.2054,9.0,2021H1 to 2023H1,5
+FR,all 13 topics,0.28,0.3538,13.0,2017H2 to 2022H1,10
+FR,high/medium mapping only,0.317,0.4064,9.0,2017H2 to 2022H1,10
+IT,all 13 topics,0.44,0.1329,13.0,2021H1 to 2022H1,3
+IT,high/medium mapping only,0.55,0.125,9.0,2021H1 to 2022H1,3
+UK,all 13 topics,0.456,0.1173,13.0,2016H2 to 2022H2,13
+UK,high/medium mapping only,0.4,0.2861,9.0,2016H2 to 2022H2,13
